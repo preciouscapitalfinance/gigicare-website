@@ -284,3 +284,36 @@ create index if not exists idx_compliance_carer on compliance(carer_id);
 create index if not exists idx_compliance_expiry on compliance(expiry_date);
 create index if not exists idx_referrals_status on referrals(status);
 create index if not exists idx_notifications_target on notifications(target_role, target_id);
+
+-- ───────────────────────────────────────────────
+-- app_data  — key-value store used by all portals
+-- ───────────────────────────────────────────────
+create table if not exists app_data (
+  id uuid default gen_random_uuid() primary key,
+  portal text not null,           -- 'admin' | 'family' | 'carer' | 'referral'
+  section text not null,          -- logical group, e.g. 'accounts', 'shifts'
+  key text not null,
+  value jsonb not null default '{}',
+  created_at timestamptz default now(),
+  updated_at timestamptz default now()
+);
+create index if not exists idx_app_data_portal on app_data(portal);
+create index if not exists idx_app_data_section on app_data(portal, section);
+
+-- ───────────────────────────────────────────────
+-- audit_log  — immutable event log for compliance
+-- ───────────────────────────────────────────────
+create table if not exists audit_log (
+  id uuid default gen_random_uuid() primary key,
+  portal text not null,
+  actor text,                     -- email or system
+  action text not null,           -- e.g. 'login', 'create_account', 'update_shift'
+  target_type text,               -- e.g. 'carer', 'client', 'shift'
+  target_id text,
+  details jsonb default '{}',
+  ip_address text,
+  created_at timestamptz default now()
+);
+create index if not exists idx_audit_log_portal on audit_log(portal);
+create index if not exists idx_audit_log_actor on audit_log(actor);
+create index if not exists idx_audit_log_created on audit_log(created_at);

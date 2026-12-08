@@ -2371,9 +2371,9 @@ function createAccount(){
   if(role==='Family'&&newAcc.linkedClients)msg+=' with access to: '+newAcc.linkedClients.join(' & ');
   toast(msg);
   if(role==='Caregiver'){
-    sendEmail('carer_invite', email, {carerName:name, email:email, tempPassword:pw, portalUrl:'https://carer.gigicare.com.au'});
+    sendEmail('carer_invite', email, {carerName:name, email:email, tempPassword:pw, portalUrl:'https://gigicare.com.au/carer'});
   } else if(role==='Family'){
-    sendEmail('family_invite', email, {familyName:name, email:email, tempPassword:pw, portalUrl:'https://family.gigicare.com.au'});
+    sendEmail('family_invite', email, {familyName:name, email:email, tempPassword:pw, portalUrl:'https://gigicare.com.au/family'});
   }
   document.getElementById('createAccForm').style.display='none';go('accounts');
 }
@@ -3733,7 +3733,7 @@ function vDocuments() {
 function vSettings() {
   var settings=DB.get('bizSettings',{
     name:'Precious Solace Pty Ltd', trading:'Gigi Care Australia', abn:'28 691 586 099',
-    phone:'(03) 9999 0000', email:'hello@gigicare.com.au', address:'Melbourne VIC 3000',
+    phone:'(03) 5910 9999', email:'hello@gigicare.com.au', address:'Melbourne VIC 3000',
     gstRegistered:true, paymentTerms:'7 days', invoicePrefix:'INV-2026',
     weekdayRate:200, satRate:300, sunRate:400, phRate:500,
     superRate:12, workcoverRate:2.5, casualLoading:25
@@ -4273,7 +4273,7 @@ function tsAction(i, status) {
       hours: tsData.hours||'',
       rate: (tsData.rate||34.46).toFixed(2),
       total: (tsData.total||0).toFixed(2),
-      portalUrl: 'https://carer.gigicare.com.au'
+      portalUrl: 'https://gigicare.com.au/carer'
     });
   }
   go('timesheets');
@@ -5491,7 +5491,7 @@ function actionSvcReq(id,status){
       request: req.request||req.description||'Care request',
       status: status,
       adminNote: req.adminNote||'',
-      portalUrl: 'https://family.gigicare.com.au'
+      portalUrl: 'https://gigicare.com.au/family'
     });
   }
   go('familytrust');
