@@ -1,0 +1,1201 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Gigi Care — Referral Partner Portal</title>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gigi Referrals">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#3f1d3d">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Nunito+Sans:wght@300;400;600;700&display=swap">
+<script>
+(function(){
+  var m={name:'Gigi Care — Partner Portal',short_name:'Gigi Refer',display:'standalone',orientation:'portrait',background_color:'#fbf8f2',theme_color:'#3f1d3d',start_url:location.href,icons:[{src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%233f1d3d'/%3E%3Ccircle cx='96' cy='96' r='56' fill='none' stroke='%23b8955a' stroke-width='8'/%3E%3Ctext x='96' y='114' font-family='Georgia,serif' font-size='64' font-weight='bold' fill='%23b8955a' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E",sizes:'192x192',type:'image/svg+xml'},{src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%233f1d3d'/%3E%3Ccircle cx='256' cy='256' r='148' fill='none' stroke='%23b8955a' stroke-width='20'/%3E%3Ctext x='256' y='308' font-family='Georgia,serif' font-size='172' font-weight='bold' fill='%23b8955a' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E",sizes:'512x512',type:'image/svg+xml'}]};
+  try{var b=new Blob([JSON.stringify(m)],{type:'application/json'});var u=URL.createObjectURL(b);var l=document.createElement('link');l.rel='manifest';l.href=u;document.head.appendChild(l);}catch(e){}
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script><!-- pinned -->
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --plum:#3f1d3d;--plum-light:#5a2d58;--plum-mid:#7a4878;
+  --gold:#b8955a;--gold-light:#d4b07a;--gold-pale:#fdf6ec;
+  --ivory:#fbf8f2;--white:#ffffff;--surface2:#f7f3f0;
+  --fg:#1e0e1d;--fg-mid:#5a4a58;--fg-muted:#9a8898;
+  --border:#e8dfe6;--border-light:#f0e8ef;
+  --shadow:0 2px 10px rgba(63,29,61,.07);--shadow-md:0 6px 24px rgba(63,29,61,.12);
+  --success:#2d7a4a;--danger:#b83232;--warn:#c47a1a;
+  color-scheme:light;
+}
+body{font-family:'Nunito Sans',sans-serif;font-size:14px;background:var(--ivory);color:var(--fg);line-height:1.6}
+h1,h2,h3,.serif{font-family:'Bodoni Moda',serif}
+button{cursor:pointer;font-family:inherit}
+input,select,textarea{font-family:inherit}
+
+/* LOGIN */
+#login{position:fixed;inset:0;background:linear-gradient(135deg,var(--plum) 0%,var(--plum-mid) 100%);display:flex;align-items:center;justify-content:center;z-index:999;padding:20px}
+.login-box{background:var(--white);border-radius:18px;padding:40px;width:100%;max-width:420px;box-shadow:0 24px 64px rgba(0,0,0,.25)}
+.login-logo{text-align:center;margin-bottom:28px}
+.login-logo .ln{font-family:'Bodoni Moda',serif;font-size:28px;color:var(--plum)}
+.login-logo .ln em{color:var(--gold);font-style:italic}
+.login-logo .ls{font-size:10px;color:var(--fg-muted);letter-spacing:2.5px;text-transform:uppercase;margin-top:3px}
+.login-title{font-family:'Bodoni Moda',serif;font-size:20px;color:var(--fg);margin-bottom:6px}
+.login-sub{font-size:12.5px;color:var(--fg-muted);margin-bottom:24px}
+.login-err{background:#fce8e8;color:#8a1818;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:16px;display:none}
+.login-tagline{font-family:'Bodoni Moda',serif;font-size:13px;font-style:italic;color:var(--fg-muted);text-align:center;margin-top:12px}
+
+/* APP SHELL */
+#app{display:none;height:100dvh;overflow:hidden;flex-direction:row}
+#app.visible{display:flex}
+.sidebar{width:240px;background:var(--white);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.topbar{background:var(--white);border-bottom:1px solid var(--border);padding:10px 24px;display:flex;align-items:center;gap:12px;flex-shrink:0}
+.content{flex:1;overflow-y:auto;padding:28px;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}
+
+/* LOGO */
+.logo{padding:20px 18px 14px;border-bottom:1px solid var(--border)}
+.logo-name{font-family:'Bodoni Moda',serif;font-size:19px;color:var(--plum);line-height:1.1}
+.logo-name em{font-style:italic;color:var(--gold)}
+.logo-sub{font-size:9px;color:var(--fg-muted);letter-spacing:2.5px;text-transform:uppercase;margin-top:2px}
+
+/* NAV */
+.nav-section{padding:4px 0}
+.nav-label{font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--fg-muted);padding:10px 18px 4px;font-weight:700}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 18px;color:var(--fg-mid);border:none;background:none;width:100%;text-align:left;font-size:13px;font-weight:600;transition:all .15s;border-left:3px solid transparent;margin:1px 0}
+.nav-item:hover{background:rgba(63,29,61,.05);color:var(--plum)}
+.nav-item.active{background:var(--plum);color:#fff;border-left-color:var(--gold)}
+.nav-icon{width:20px;text-align:center;flex-shrink:0;font-size:14px;opacity:.7}
+.nav-item.active .nav-icon{opacity:1}
+.sidebar-footer{margin-top:auto;padding:14px 18px;border-top:1px solid var(--border);font-size:11px;color:var(--fg-muted)}
+
+/* TOPBAR */
+.topbar-title{font-family:'Bodoni Moda',serif;font-size:15px;color:var(--fg)}
+.topbar-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.pill{background:var(--gold-pale);color:var(--gold);border:1px solid #e8d4a0;border-radius:20px;padding:4px 12px;font-size:11.5px;font-weight:700}
+
+/* CARDS */
+.card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:22px;box-shadow:var(--shadow);transition:box-shadow .2s}
+.card:hover{box-shadow:var(--shadow-md)}
+.card-sm{padding:14px 18px}
+.card-title{font-family:'Bodoni Moda',serif;font-size:15px;color:var(--fg);margin-bottom:14px}
+
+/* STATS */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-bottom:24px}
+.stat-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:box-shadow .2s,transform .2s}
+.stat-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.stat-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--gold)}
+.stat-label{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--fg-muted);margin-bottom:6px;font-weight:700}
+.stat-value{font-family:'Bodoni Moda',serif;font-size:30px;color:var(--fg);line-height:1}
+.stat-sub{font-size:12px;color:var(--fg-muted);margin-top:4px}
+.stat-icon{position:absolute;right:16px;top:14px;font-size:26px;opacity:.1}
+
+/* PAGE HEADER */
+.ph{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:12px}
+.ph-title{font-family:'Bodoni Moda',serif;font-size:24px;color:var(--fg);line-height:1.1}
+.ph-sub{font-size:13px;color:var(--fg-muted);margin-top:2px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:8px;border:none;font-size:13px;font-weight:700;transition:all .15s;text-decoration:none;letter-spacing:.2px;cursor:pointer}
+.btn-primary{background:var(--plum);color:#fff}
+.btn-primary:hover{background:var(--plum-light)}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--fg)}
+.btn-outline:hover{border-color:var(--plum);color:var(--plum)}
+.btn-ghost{background:transparent;border:none;color:var(--fg-mid);padding:6px 10px}
+.btn-ghost:hover{color:var(--plum)}
+.btn-sm{padding:5px 12px;font-size:12px}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-success{background:var(--success);color:#fff}
+.btn:active{transform:scale(.97)}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;background:var(--white)}
+th{background:var(--surface2);font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--fg-muted);padding:11px 16px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap;font-weight:700}
+td{padding:11px 16px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(63,29,61,.02)}
+
+/* BADGES */
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:10.5px;font-weight:700;letter-spacing:.4px}
+.b-green{background:#e6f4ec;color:#1a5c33}
+.b-gold{background:#fdf3e3;color:#8a5a10}
+.b-plum{background:#f5eaf4;color:#5a1d58}
+.b-red{background:#fce8e8;color:#8a1818}
+.b-blue{background:#e8f0fc;color:#1a3a8a}
+.b-grey{background:var(--surface2);color:var(--fg-muted)}
+
+/* FORMS */
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.fg{display:flex;flex-direction:column;gap:5px}
+.fl{font-size:11.5px;font-weight:700;color:var(--fg-mid);letter-spacing:.4px}
+.fc{padding:9px 12px;border:1.5px solid var(--border);border-radius:7px;font-size:13px;background:var(--white);color:var(--fg);transition:border-color .15s;width:100%}
+.fc:focus{outline:none;border-color:var(--plum)}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.4);backdrop-filter:blur(3px);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal{background:var(--white);border-radius:14px;padding:28px;width:100%;max-width:580px;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.25);animation:scaleIn .2s cubic-bezier(.34,1.56,.64,1) both}
+.modal-title{font-family:'Bodoni Moda',serif;font-size:19px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;padding-top:14px;border-top:1px solid var(--border)}
+
+/* UTILITIES */
+.mt4{margin-top:4px}.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}.mt24{margin-top:24px}
+.mb4{margin-bottom:4px}.mb8{margin-bottom:8px}.mb12{margin-bottom:12px}.mb14{margin-bottom:14px}.mb16{margin-bottom:16px}.mb20{margin-bottom:20px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.muted{color:var(--fg-muted)}.bold{font-weight:700}.xs{font-size:11px}.sm{font-size:12px}
+.divider{border:none;border-top:1px solid var(--border);margin:16px 0}
+
+/* PROGRESS */
+.prog-bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;border-radius:3px;background:var(--gold)}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:'';position:absolute;left:8px;top:4px;bottom:4px;width:2px;background:var(--border)}
+.tl-item{position:relative;margin-bottom:14px}
+.tl-dot{position:absolute;left:-24px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid var(--white)}
+.tl-time{font-size:10.5px;color:var(--fg-muted);font-weight:700;letter-spacing:.4px}
+.tl-text{font-size:13px;color:var(--fg);margin-top:1px}
+
+/* KANBAN */
+.kanban{display:flex;gap:16px;overflow-x:auto;padding-bottom:8px}
+.kanban-col{flex:0 0 220px;background:var(--surface2);border-radius:12px;padding:12px}
+.kanban-col-header{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--fg-mid);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.kanban-count{background:var(--border);color:var(--fg-muted);border-radius:12px;padding:2px 8px;font-size:10px;font-weight:800}
+.kanban-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:8px;box-shadow:var(--shadow);cursor:pointer;transition:.15s}
+.kanban-card:hover{box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.kanban-card-name{font-weight:700;font-size:13px;margin-bottom:4px}
+.kanban-card-meta{font-size:11.5px;color:var(--fg-muted)}
+
+/* ACHIEVEMENT */
+.milestone-grid{display:flex;flex-direction:column;gap:10px}
+.milestone-row{display:flex;align-items:center;gap:14px;padding:12px 14px;background:var(--surface2);border-radius:10px}
+.milestone-row.earned{background:var(--gold-pale);border:1px solid #e8c87a}
+.milestone-icon{font-size:22px;width:42px;height:42px;background:var(--white);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.milestone-row.earned .milestone-icon{background:var(--gold-pale);box-shadow:0 2px 8px rgba(184,149,90,.25)}
+.milestone-info{flex:1;min-width:0}
+.milestone-title{font-weight:700;font-size:13px}
+.milestone-desc{font-size:11.5px;color:var(--fg-muted);margin-top:2px}
+.milestone-status{font-size:11px;font-weight:800;white-space:nowrap}
+
+/* GIFT CARDS */
+.gift-card{border-radius:14px;padding:22px;border:1.5px solid var(--border);background:var(--white);position:relative;overflow:hidden}
+.gift-card-accent{position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--plum),var(--gold))}
+.gift-icon{font-size:32px;margin-bottom:12px}
+.gift-title{font-family:'Bodoni Moda',serif;font-size:16px;margin-bottom:6px}
+.gift-desc{font-size:12.5px;color:var(--fg-muted);line-height:1.5;margin-bottom:14px}
+.gift-trigger{font-size:11px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:1px}
+
+/* EVENT CARDS */
+.event-card{background:var(--white);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.event-header{background:linear-gradient(135deg,var(--plum) 0%,var(--plum-mid) 100%);padding:16px 20px;color:#fff}
+.event-date{font-family:'Bodoni Moda',serif;font-size:28px;color:var(--gold);line-height:1}
+.event-month{font-size:11px;opacity:.7;letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
+.event-body{padding:16px 20px}
+.event-title{font-weight:700;font-size:14px;margin-bottom:4px}
+.event-meta{font-size:12px;color:var(--fg-muted)}
+
+/* MESSAGES */
+.msg-thread{display:flex;flex-direction:column;gap:14px}
+.msg{display:flex;gap:10px}
+.msg.outgoing{flex-direction:row-reverse}
+.msg-bubble{background:var(--surface2);border-radius:12px;padding:12px 14px;max-width:72%;font-size:13px;line-height:1.5}
+.msg.outgoing .msg-bubble{background:var(--plum);color:#fff}
+.msg-meta{font-size:10.5px;color:var(--fg-muted);margin-top:3px}
+.msg.outgoing .msg-meta{text-align:right}
+.msg-input-row{display:flex;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
+.msg-input{flex:1;padding:10px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:13.5px;font-family:inherit;resize:none;outline:none;transition:.15s}
+.msg-input:focus{border-color:var(--plum)}
+
+/* OUTCOMES CHART */
+.outcome-bar-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.outcome-bar-label{font-size:12px;color:var(--fg-mid);width:130px;flex-shrink:0}
+.outcome-bar-track{flex:1;height:16px;background:var(--surface2);border-radius:8px;overflow:hidden}
+.outcome-bar-fill{height:100%;border-radius:8px;background:var(--gold);display:flex;align-items:center;padding-left:8px;font-size:10px;font-weight:800;color:#fff}
+
+/* MOBILE */
+.mob-nav{display:none;position:fixed;bottom:0;left:0;right:0;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  background:var(--white);border-top:1px solid var(--border);
+  z-index:200;box-shadow:0 -2px 16px rgba(63,29,61,.08)}
+.mbn-wrap{display:flex}
+.mbn-btn{flex:1;border:none;background:none;padding:9px 4px 7px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--fg-muted);transition:.15s;-webkit-tap-highlight-color:transparent;min-height:54px}
+.mbn-btn .mic{font-size:18px;line-height:1}
+.mbn-btn.active{color:var(--plum)}
+.ham-btn{display:none;border:none;background:none;padding:8px;color:var(--fg-mid);font-size:20px;cursor:pointer}
+.mob-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:150}
+.mob-overlay.open{display:block}
+.sidebar.mob-open{display:flex !important;position:fixed;left:0;top:0;bottom:0;z-index:160;width:260px;box-shadow:4px 0 24px rgba(0,0,0,.2)}
+.avt{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;flex-shrink:0}
+.search-bar{display:flex;align-items:center;gap:8px;background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;padding:7px 12px;margin-bottom:16px;transition:.15s}
+.search-bar:focus-within{border-color:var(--plum);background:var(--white);box-shadow:0 0 0 3px rgba(63,29,61,.08)}
+.search-bar input{border:none;background:none;flex:1;font-size:13.5px;color:var(--fg);outline:none;font-family:inherit}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--fg);color:#fff;padding:12px 22px;border-radius:10px;font-size:13.5px;font-weight:600;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,.3);opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1}
+
+@media(max-width:700px){
+  body{padding-bottom:calc(54px + env(safe-area-inset-bottom,0px))}
+  .sidebar{display:none}
+  .mob-nav{display:block}
+  .ham-btn{display:flex;align-items:center}
+  .desk-only{display:none}
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .g2,.g3{grid-template-columns:1fr}
+  .content{padding:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .ph{flex-direction:column;gap:10px}
+  table{min-width:600px}
+  .topbar{padding:10px 16px}
+  .kanban{flex-direction:column}
+  .kanban-col{flex:none}
+  .modal{border-radius:20px 20px 0 0;max-height:92vh}
+  .modal-bg{align-items:flex-end;padding:0}
+}
+@media(min-width:701px){.mob-nav{display:none};body{padding-bottom:0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.content>*{animation:fadeUp .22s ease both}
+@keyframes scaleIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+</style>
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="ln">Gigi <em>Care</em></div>
+      <div class="ls">Referral Partner Portal</div>
+    </div>
+    <div class="login-title">Partner Sign In</div>
+    <div class="login-sub">Access your referral dashboard, track client progress, and stay connected with your Gigi Care team.</div>
+    <div class="login-err" id="login-err">Invalid email or password. Please try again.</div>
+    <div class="fg mb12">
+      <label class="fl">Email Address</label>
+      <input class="fc" id="l-email" type="email" placeholder="you@hospital.com.au" autocomplete="email">
+    </div>
+    <div class="fg mb16">
+      <label class="fl">Password</label>
+      <input class="fc" id="l-pass" type="password" placeholder="••••••••" autocomplete="current-password">
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;padding:11px" onclick="doLogin()">Sign In to Portal</button>
+    <div class="login-tagline" style="margin-top:16px">Caring for the ones you refer, every step of the way.</div>
+    <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border);font-size:11px;color:var(--fg-muted)">
+      <div style="font-weight:700;margin-bottom:4px">Demo Accounts</div>
+      <div>dr.sarah.mitchell@alfredhealth.com.au / partner123</div>
+      <div>j.okafor@rmh.org.au / partner123</div>
+      <div>p.sharma@fitzroymed.com.au / partner123</div>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="sidebar" id="sidebar">
+    <div class="logo" style="padding:20px 18px 14px;border-bottom:1px solid var(--border)">
+      <div class="logo-name">Gigi <em>Care</em></div>
+      <div class="logo-sub">Referral Partners</div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-label">Dashboard</div>
+      <button class="nav-item active" onclick="showView('overview')"><span class="nav-icon">🏠</span>Overview</button>
+      <button class="nav-item" onclick="showView('refer')"><span class="nav-icon">➕</span>New Referral</button>
+      <button class="nav-item" onclick="showView('pipeline')"><span class="nav-icon">📋</span>Pipeline</button>
+      <button class="nav-item" onclick="showView('referrals')"><span class="nav-icon">📁</span>All Referrals</button>
+    </div>
+    <div class="nav-section">
+      <div class="nav-label">Tools</div>
+      <button class="nav-item" onclick="showView('templates')"><span class="nav-icon">📄</span>Templates</button>
+      <button class="nav-item" onclick="showView('outcomes')"><span class="nav-icon">📊</span>Outcomes</button>
+      <button class="nav-item" onclick="showView('messages')"><span class="nav-icon">💬</span>Messages</button>
+    </div>
+    <div class="nav-section">
+      <div class="nav-label">Partner Benefits</div>
+      <button class="nav-item" onclick="showView('rewards')"><span class="nav-icon">🏆</span>Rewards</button>
+    </div>
+    <div class="sidebar-footer">
+      <div id="sf-name" style="font-weight:700;color:var(--fg-mid)"></div>
+      <div id="sf-org" style="font-size:10.5px;margin-top:1px"></div>
+      <button class="btn btn-ghost btn-sm" style="padding:4px 0;margin-top:8px;font-size:11px" onclick="doLogout()">Sign Out</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <button class="ham-btn" onclick="toggleMobileSidebar()">☰</button>
+      <div class="topbar-title" id="topbar-title">Overview</div>
+      <div class="topbar-actions">
+        <div id="tb-name" class="pill desk-only"></div>
+        <button class="btn btn-primary btn-sm" onclick="showView('refer')">+ New Referral</button>
+      </div>
+    </div>
+    <div class="content" id="content"></div>
+  </div>
+
+  <div class="mob-nav">
+    <div class="mbn-wrap">
+      <button class="mbn-btn active" onclick="showView('overview')"><span class="mic">🏠</span>Home</button>
+      <button class="mbn-btn" onclick="showView('refer')"><span class="mic">➕</span>Refer</button>
+      <button class="mbn-btn" onclick="showView('pipeline')"><span class="mic">📋</span>Pipeline</button>
+      <button class="mbn-btn" onclick="showView('rewards')"><span class="mic">🏆</span>Rewards</button>
+      <button class="mbn-btn" onclick="showView('messages')"><span class="mic">💬</span>Chat</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-bg" style="display:none" onclick="closeModal()">
+  <div class="modal" id="modal-box" onclick="event.stopPropagation()">
+    <div id="modal-content"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="mob-overlay" id="mob-overlay" onclick="toggleMobileSidebar()"></div>
+
+<script>
+var sb=null;
+try{sb=window.supabase.createClient('https://mcasfdvxuzcecfahjrym.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1jYXNmZHZ4dXpjZWNmYWhqcnltIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ0MDAwNTYsImV4cCI6MjEwOTk3NjA1Nn0.IbeaKEB_R4z_7IbsaX2puyyhwjaFKpdZ5qVVwxAcM-c');}catch(e){}
+
+var DB={
+  get:function(k,d){try{var v=localStorage.getItem('gc_ref_'+k);return v!==null?JSON.parse(v):d;}catch(e){return d;}},
+  set:function(k,v){
+    try{localStorage.setItem('gc_ref_'+k,JSON.stringify(v));}catch(e){}
+    if(sb){try{sb.from('app_data').upsert({key:k,value:v,portal:'referral',updated_at:new Date().toISOString()},{onConflict:'key'}).then(function(){}).catch(function(){});}catch(e){}}
+  }
+};
+
+var PARTNERS=[
+  {email:'dr.sarah.mitchell@alfredhealth.com.au',pass:'partner123',name:'Dr. Sarah Mitchell',title:'Rehabilitation Physician',org:'Alfred Health',refs:34},
+  {email:'j.okafor@rmh.org.au',pass:'partner123',name:'Dr. James Okafor',title:'Geriatrician',org:'Royal Melbourne Hospital',refs:18},
+  {email:'p.sharma@fitzroymed.com.au',pass:'partner123',name:'Dr. Priya Sharma',title:'General Practitioner',org:'Fitzroy Medical Centre',refs:7},
+  {email:'h.tran@monashhealth.org',pass:'partner123',name:'Dr. Hannah Tran',title:'Social Worker',org:'Monash Health',refs:4}
+];
+
+var currentUser=null;
+
+function doLogin(){
+  var e=document.getElementById('l-email').value.trim().toLowerCase();
+  var p=document.getElementById('l-pass').value;
+  var lockKey='refLock_'+e;
+  var lock={count:0,until:0};
+  try{var ls=localStorage.getItem(lockKey);if(ls)lock=JSON.parse(ls);}catch(err){}
+  if(lock.until>Date.now()){
+    document.getElementById('login-err').textContent='Too many attempts. Try again in '+Math.ceil((lock.until-Date.now())/60000)+' min.';
+    document.getElementById('login-err').style.display='block';return;
+  }
+  var u=PARTNERS.find(function(x){return x.email===e&&x.pass===p;});
+  if(!u){
+    lock.count=(lock.count||0)+1;
+    if(lock.count>=5){lock.until=Date.now()+15*60*1000;lock.count=0;}
+    try{localStorage.setItem(lockKey,JSON.stringify(lock));}catch(err){}
+    document.getElementById('login-err').textContent='Invalid email or password.'+(lock.count>=3?' '+(5-lock.count)+' attempts left.':'');
+    document.getElementById('login-err').style.display='block';return;
+  }
+  try{localStorage.setItem(lockKey,JSON.stringify({count:0,until:0}));}catch(err){}
+  document.getElementById('login-err').style.display='none';
+  currentUser=u;
+  document.getElementById('login').style.display='none';
+  document.getElementById('app').className='visible';
+  document.getElementById('sf-name').textContent=u.name;
+  document.getElementById('sf-org').textContent=u.org;
+  document.getElementById('tb-name').textContent=u.name;
+  showView('overview');
+}
+
+function doLogout(){
+  currentUser=null;
+  document.getElementById('app').className='';
+  document.getElementById('login').style.display='flex';
+  document.getElementById('l-pass').value='';
+}
+
+function showView(v){
+  var titles={overview:'Overview',refer:'New Referral',pipeline:'Client Pipeline',referrals:'All Referrals',templates:'Referral Templates',outcomes:'Outcomes Report',messages:'Secure Messages',rewards:'Partner Rewards'};
+  document.getElementById('topbar-title').textContent=titles[v]||v;
+  document.querySelectorAll('.nav-item').forEach(function(i){
+    i.className='nav-item'+(i.getAttribute('onclick')&&i.getAttribute('onclick').indexOf("'"+v+"'")>-1?' active':'');
+  });
+  document.querySelectorAll('.mbn-btn').forEach(function(b){
+    b.className='mbn-btn'+(b.getAttribute('onclick')&&b.getAttribute('onclick').indexOf("'"+v+"'")>-1?' active':'');
+  });
+  var c=document.getElementById('content');
+  if(v==='overview')c.innerHTML=renderOverview();
+  else if(v==='refer')c.innerHTML=renderRefer();
+  else if(v==='pipeline')c.innerHTML=renderPipeline();
+  else if(v==='referrals')c.innerHTML=renderReferrals();
+  else if(v==='templates')c.innerHTML=renderTemplates();
+  else if(v==='outcomes')c.innerHTML=renderOutcomes();
+  else if(v==='messages')c.innerHTML=renderMessages();
+  else if(v==='rewards')c.innerHTML=renderRewards();
+  c.scrollTop=0;
+  if(document.getElementById('sidebar').classList.contains('mob-open'))toggleMobileSidebar();
+}
+
+function fmt(d){return new Date(d).toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'});}
+function daysAgo(d){return Math.round((Date.now()-new Date(d))/(86400000));}
+
+var SAMPLE_REFS=[
+  {id:'R-2601',client:'Margaret Chen',dob:'1941-03-12',service:'Complex Home Care',funding:'Home Care Package L4',status:'Active',stage:'Onboarded',referred:'2024-10-15',updated:'2024-11-01',coordinator:'Amara Osei',notes:'Dementia care support and daily living assistance. OT report on file.'},
+  {id:'R-2589',client:'Robert Williams',dob:'1938-11-05',service:'Palliative Care',funding:'Private',status:'Active',stage:'Assessment',referred:'2024-10-28',updated:'2024-11-02',coordinator:'James Kimura',notes:'End-of-life care coordination. Advance care plan on file. Family involved.'},
+  {id:'R-2572',client:'Dorothy Hansen',dob:'1945-07-22',service:'Allied Health Support',funding:'Home Care Package L3',status:'Active',stage:'Waitlist',referred:'2024-11-01',updated:'2024-11-01',coordinator:'Amara Osei',notes:'Physiotherapy and OT assessment required post-hip replacement.'},
+  {id:'R-2560',client:'Henry Park',dob:'1950-02-18',service:'Personal Care',funding:'Home Care Package L2',status:'Completed',stage:'Onboarded',referred:'2024-09-10',updated:'2024-10-30',coordinator:'Sarah Vo',notes:'Established with regular carer team. Twice-weekly visits.'},
+  {id:'R-2544',client:'Susan Taylor',dob:'1943-09-30',service:'Complex Home Care',funding:'Private',status:'Active',stage:'Matching',referred:'2024-11-05',updated:'2024-11-05',coordinator:'Amara Osei',notes:'Complex medical history — T2DM and cardiac. Requires specialised care.'}
+];
+
+var TEMPLATES=[
+  {id:'t1',name:'Standard Home Care Referral',desc:'General referral for home care services including personal care, domestic assistance and social support',use:63,category:'Home Care',
+content:'GIGI CARE AUSTRALIA — REFERRAL FORM\nPrecious Solace Pty Ltd | ABN 28 691 586 099\nP: (03) 9000 1234 | E: referrals@gigicare.com.au\n\n─────────────────────────────────────\nCLIENT DETAILS\n─────────────────────────────────────\nFull Name:\nDate of Birth:\nGender:\nResidential Address:\nPhone:\nEmail (if applicable):\nLanguage / Interpreter Required:\n\nEmergency Contact:\n  Name & Relationship:\n  Phone:\n\n─────────────────────────────────────\nFUNDING & ELIGIBILITY\n─────────────────────────────────────\nFunding Type:  [ ] Home Care Package  [ ] Private  [ ] Commonwealth Home Support\nIf HCP — Package Level:  [ ] L1  [ ] L2  [ ] L3  [ ] L4\nMy Aged Care Reference Number:\nAged Care Assessment (ACAT) Date:\nCurrently on HCP Waitlist:  [ ] Yes  [ ] No\n\n─────────────────────────────────────\nCARE REQUIREMENTS\n─────────────────────────────────────\nServices Required (tick all that apply):\n  [ ] Personal Care (showering, dressing, grooming)\n  [ ] Domestic Assistance (cleaning, laundry)\n  [ ] Medication Management\n  [ ] Meal Preparation\n  [ ] Transport / Accompanied Outings\n  [ ] Social Support\n  [ ] Overnight / 24-hour Care\n  [ ] Other: ____________________\n\nFrequency Required:\nPreferred Start Date:\nPriority:  [ ] Routine  [ ] Urgent  [ ] Emergency\n\n─────────────────────────────────────\nCLINICAL SUMMARY\n─────────────────────────────────────\nPrimary Diagnosis:\nSecondary Conditions:\nCurrent Medications (or attach list):\nAllergies / Contraindications:\nFalls Risk:  [ ] Low  [ ] Medium  [ ] High\nCognitive Status:\nMobility Aids:\nSpecial Considerations:\n\n─────────────────────────────────────\nREFERRING CLINICIAN\n─────────────────────────────────────\nName:\nDesignation:\nOrganisation:\nProvider Number:\nPhone:\nEmail:\nSignature: ________________________  Date:'},
+
+  {id:'t2',name:'Home Care Package Coordination',desc:'Detailed referral for case management and care coordination under a Home Care Package',use:41,category:'Case Management',
+content:'GIGI CARE AUSTRALIA — HCP COORDINATION REFERRAL\nPrecious Solace Pty Ltd | ABN 28 691 586 099\n\n─────────────────────────────────────\nCLIENT DETAILS\n─────────────────────────────────────\nFull Name:\nDate of Birth:\nMy Aged Care ID:\nHome Care Package Level:  [ ] L1  [ ] L2  [ ] L3  [ ] L4\nCurrent Provider (if transferring):\nAddress:\nPhone:\nEmergency Contact (Name / Relationship / Phone):\n\n─────────────────────────────────────\nASSESSMENT DETAILS\n─────────────────────────────────────\nACAT Assessment Date:\nAssessed Needs:\nGoals of Care:\n  1.\n  2.\n  3.\n\n─────────────────────────────────────\nFUNCTIONAL STATUS\n─────────────────────────────────────\nActivities of Daily Living (ADLs):\nInstrumental ADLs (cooking, finances, transport):\nMobility — Indoor:\nMobility — Outdoor:\nFalls History (last 12 months):\nCognitive Function / MMSE:\nBehavioural Considerations:\nNutrition / Hydration Status:\n\n─────────────────────────────────────\nCARE PLAN REQUIREMENTS\n─────────────────────────────────────\nCore Services Required:\nAllied Health Input Required:  [ ] Physio  [ ] OT  [ ] Podiatry  [ ] Speech  [ ] Dietitian\nHours per Week (approx):\nPreferred Carer Gender (if applicable):\nLanguage / Cultural Requirements:\nReligious / Spiritual Considerations:\n\n─────────────────────────────────────\nMEDICAL SUMMARY\n─────────────────────────────────────\nGP Name & Contact:\nSpecialist Involvement:\nDiagnoses:\nMedications (or attach MedList):\nAHMC / Advance Care Directive on file:  [ ] Yes  [ ] No\nEPOA / Guardian:  Name: _______________  Phone: _______________\n\n─────────────────────────────────────\nREFERRER\n─────────────────────────────────────\nName:\nDesignation:\nOrganisation:\nProvider Number:\nPhone / Email:\nSignature: ________________________  Date:'},
+
+  {id:'t3',name:'Palliative & End-of-Life Care',desc:'Comprehensive referral for palliative and end-of-life home care coordination',use:28,category:'Palliative',
+content:'GIGI CARE AUSTRALIA — PALLIATIVE CARE REFERRAL\nPrecious Solace Pty Ltd | ABN 28 691 586 099\nConfidential — Sensitive Clinical Information\n\n─────────────────────────────────────\nCLIENT DETAILS\n─────────────────────────────────────\nFull Name:\nDate of Birth:\nAddress:\nPhone:\nPreferred Language:\nCultural / Spiritual Background:\n\nPrimary Carer:\n  Name & Relationship:\n  Phone:\n  Availability:\n\n─────────────────────────────────────\nCLINICAL DETAILS\n─────────────────────────────────────\nPrimary Diagnosis:\nPrognosis (approximate):\nCurrent Treating Team:\n  Palliative Physician:\n  GP:\n  Community Nurse:\n  Other:\n\nSymptom Management:\n  Pain Level (0–10):\n  Current Analgesia:\n  Other Symptoms:\n  Syringe Driver in situ:  [ ] Yes  [ ] No\n\n─────────────────────────────────────\nGOALS OF CARE\n─────────────────────────────────────\nPreferred Place of Care:\nPreferred Place of Death:\nResuscitation Status:  [ ] Full Active  [ ] NFR  [ ] ACD directs\nAdvance Care Directive:  [ ] On file  [ ] In progress  [ ] None\nEPOA / Medical Enduring Guardian:\n  Name: _______________  Phone: _______________\nAHMC / Medical Treatment Decision Maker:\n\n─────────────────────────────────────\nCARE REQUIREMENTS\n─────────────────────────────────────\nPersonal Care Hours Needed:\nOvernight / On-call Support Required:  [ ] Yes  [ ] No\nEquipment in Place (hospital bed, commode etc.):\nMedication Management:\nFamily / Carer Support Needs:\nBereavement Support Required:  [ ] Yes  [ ] No\n\n─────────────────────────────────────\nREFERRING CLINICIAN\n─────────────────────────────────────\nName:\nDesignation:\nOrganisation:\nProvider Number:\nPhone / Email:\nUrgency:  [ ] Routine  [ ] Urgent (48 hrs)  [ ] Emergency (24 hrs)\nSignature: ________________________  Date:'},
+
+  {id:'t4',name:'Transitional Care — Hospital Discharge',desc:'Hospital-to-home referral for post-discharge care and recovery support',use:35,category:'Discharge',
+content:'GIGI CARE AUSTRALIA — HOSPITAL DISCHARGE REFERRAL\nPrecious Solace Pty Ltd | ABN 28 691 586 099\n\n─────────────────────────────────────\nDISCHARGE DETAILS\n─────────────────────────────────────\nDischarging Hospital:\nWard / Unit:\nDischarge Date:\nDischarge Destination:\nDischarge Planner / Social Worker:\n  Name: _______________  Phone: _______________\n\n─────────────────────────────────────\nCLIENT DETAILS\n─────────────────────────────────────\nFull Name:\nDate of Birth:\nAddress (discharge to):\nPhone:\nHome Care Package Level (if applicable):\nMy Aged Care ID:\n\nSupport Person at Home:\n  Name & Relationship:\n  Phone:\n  Live-in:  [ ] Yes  [ ] No\n\n─────────────────────────────────────\nCLINICAL SUMMARY\n─────────────────────────────────────\nAdmission Diagnosis:\nProcedures Performed:\nDischarge Diagnosis:\nComplications / Precautions:\nWeight Bearing Status:\nWound Care Required:  [ ] Yes  [ ] No\n  Wound Description:\n  Dressing Frequency:\n\nFunctional Status at Discharge:\n  Mobility:\n  ADLs:\n  Cognition:\n  Pain Level (0–10):\n\nMedications on Discharge (or attach list):\nBlister Pack Required:  [ ] Yes  [ ] No\n\n─────────────────────────────────────\nPOST-DISCHARGE CARE REQUIRED\n─────────────────────────────────────\nPersonal Care:  [ ] Yes — Frequency: __________\nDomestic Assistance:  [ ] Yes\nMedication Management:  [ ] Yes\nAllied Health Follow-up:  [ ] Physio  [ ] OT  [ ] Other\nGP Follow-up: Booked  [ ] Yes  [ ] No — Date: __________\nOutpatient Review:\nSpecialist Follow-up:\n\n─────────────────────────────────────\nEQUIPMENT\n─────────────────────────────────────\nEquipment Provided on Discharge:\nEquipment Still Required:\nHome Modifications Recommended:\n\n─────────────────────────────────────\nREFERRING CLINICIAN\n─────────────────────────────────────\nName:\nDesignation:\nOrganisation:\nProvider Number:\nPhone / Email:\nUrgency:  [ ] Routine  [ ] Urgent (within 24 hrs of discharge)\nSignature: ________________________  Date:'},
+
+  {id:'t5',name:'Complex & High-Dependency Care',desc:'For clients with complex medical needs requiring skilled or high-frequency support',use:19,category:'Complex Care',
+content:'GIGI CARE AUSTRALIA — COMPLEX CARE REFERRAL\nPrecious Solace Pty Ltd | ABN 28 691 586 099\nFor clients requiring Level 3–4 HCP or high-acuity private care\n\n─────────────────────────────────────\nCLIENT DETAILS\n─────────────────────────────────────\nFull Name:\nDate of Birth:\nAddress:\nPhone:\nFunding:  [ ] HCP L3  [ ] HCP L4  [ ] Private  [ ] Other: ____________\nMy Aged Care ID:\n\n─────────────────────────────────────\nMEDICAL COMPLEXITY\n─────────────────────────────────────\nPrimary Diagnosis:\nSecondary Diagnoses:\nSpecialist Team:\nHospital Admissions (last 12 months):\nMedications — High Risk (tick):\n  [ ] Anticoagulants  [ ] Insulin  [ ] Opioids  [ ] Antiepileptics  [ ] Other: ____\nMedication Administration Route:  [ ] Oral  [ ] SC  [ ] IV  [ ] Enteral\nSyringe Driver:  [ ] Current  [ ] Past  [ ] No\n\n─────────────────────────────────────\nFUNCTIONAL PROFILE\n─────────────────────────────────────\nADL Independence:  [ ] Fully dependent  [ ] Partially  [ ] Supervision only\nMobility:  [ ] Bed-bound  [ ] Chair-bound  [ ] Ambulatory with aids\nTransfer Method:\nPressure Area Risk:  [ ] Low  [ ] Medium  [ ] High\nSkin Integrity:\nContinence:  [ ] Continent  [ ] Urinary incont.  [ ] Bowel incont.  [ ] IDC in situ\nNutrition:  [ ] Oral  [ ] PEG  [ ] NG  [ ] TPN\nCommunication / Cognition:\n\n─────────────────────────────────────\nCARE REQUIREMENTS\n─────────────────────────────────────\nHours Required per Day:\nOvernight Care:  [ ] Yes  [ ] No\n24-hour Care:  [ ] Yes  [ ] No\nSpecial Skills Required (e.g. tracheostomy, stoma, wound care):\nEquipment in Use:\nBehavioural Support Needs:\nLanguage / Cultural Requirements:\n\n─────────────────────────────────────\nSAFETY & RISK\n─────────────────────────────────────\nFalls Risk Assessment:\nHome Safety Concerns:\nSafeguarding Concerns:  [ ] None  [ ] Refer to social work\nPsychosocial / Mental Health:\n\n─────────────────────────────────────\nREFERRING CLINICIAN\n─────────────────────────────────────\nName:\nDesignation:\nOrganisation:\nProvider Number:\nPhone / Email:\nUrgency:  [ ] Routine  [ ] Urgent (48 hrs)  [ ] Emergency (24 hrs)\nSignature: ________________________  Date:'}
+];
+
+var MESSAGES=[
+  {from:'Gigi Care',dir:'in',text:'Hi Dr. Mitchell, your referral for Margaret Chen (R-2601) has been received. Intake assessment is scheduled within 24 hours. Care coordinator Amara Osei has been assigned.',time:'1 Nov 2024, 9:14 am'},
+  {from:'Me',dir:'out',text:'Thank you — Margaret has complex dementia care needs. Please ensure the assigned carer has memory care experience. I\'ve attached her last OT report to the referral.',time:'1 Nov 2024, 10:32 am'},
+  {from:'Gigi Care',dir:'in',text:'Understood. Amara is TAFE-certified in dementia care with 4 years of experience. The OT report has been reviewed and will inform the care plan. We\'ll share the initial care plan for your review within 5 business days.',time:'1 Nov 2024, 11:45 am'},
+  {from:'Gigi Care',dir:'in',text:'Update: Margaret\'s care plan is now live. Care commenced 4 November. Twice-weekly visits confirmed. The outcome report is now visible in your portal under Outcomes.',time:'4 Nov 2024, 3:20 pm'}
+];
+
+function renderOverview(){
+  var u=currentUser;
+  var refs=u.refs;
+  var milestones=[
+    {n:1,label:'First Referral',icon:'🌱',gift:'Personal welcome card from the Gigi Care team',earned:refs>=1},
+    {n:5,label:'5 Referrals',icon:'🌿',gift:'Artisan coffee & biscuits hamper',earned:refs>=5},
+    {n:10,label:'10 Referrals',icon:'🌳',gift:'Premium gift hamper (wine, chocolates & produce)',earned:refs>=10},
+    {n:25,label:'25 Referrals',icon:'🏆',gift:'$100 restaurant gift card of your choice',earned:refs>=25},
+    {n:50,label:'50 Referrals',icon:'💎',gift:'$250 luxury experience voucher',earned:refs>=50}
+  ];
+  var nextMilestone=milestones.find(function(m){return !m.earned;});
+  var html='<div class="ph">';
+  html+='<div><div class="ph-title">Welcome back, '+u.name.split(' ')[0]+'</div>';
+  html+='<div class="ph-sub">'+u.title+' &bull; '+u.org+'</div></div>';
+  html+='<div class="row"><button class="btn btn-primary" onclick="showView(\'refer\')">+ New Referral</button><button class="btn btn-outline" onclick="showView(\'outcomes\')">View Outcomes</button></div>';
+  html+='</div>';
+  html+='<div class="stat-grid">';
+  html+='<div class="stat-card"><div class="stat-icon">📁</div><div class="stat-label">Total Referrals</div><div class="stat-value">'+refs+'</div><div class="stat-sub">All time</div></div>';
+  html+='<div class="stat-card"><div class="stat-icon">✅</div><div class="stat-label">Active Clients</div><div class="stat-value">'+Math.round(refs*.65)+'</div><div class="stat-sub">Currently in care</div></div>';
+  html+='<div class="stat-card"><div class="stat-icon">📈</div><div class="stat-label">Conversion Rate</div><div class="stat-value">94%</div><div class="stat-sub">Referrals to active care</div></div>';
+  html+='<div class="stat-card"><div class="stat-icon">⚡</div><div class="stat-label">Our Response SLA</div><div class="stat-value">24 hrs</div><div class="stat-sub">Urgent intake for all partners</div></div>';
+  html+='</div>';
+  html+='<div class="g2 mb20">';
+  html+='<div class="card"><div class="card-title">Your Milestone Progress</div>';
+  if(nextMilestone){
+    var prog=Math.min(100,Math.round((refs/nextMilestone.n)*100));
+    html+='<div class="row mb8"><span class="bold sm">Next: '+nextMilestone.label+'</span><span class="muted xs" style="margin-left:auto">'+refs+' / '+nextMilestone.n+' referrals</span></div>';
+    html+='<div class="prog-bar mb8"><div class="prog-fill" style="width:'+prog+'%"></div></div>';
+    html+='<div style="background:var(--gold-pale);border:1px solid #e8c87a;border-radius:10px;padding:12px;margin-bottom:16px">';
+    html+='<div class="xs bold mb4">🎁 Reward at '+nextMilestone.n+' referrals:</div>';
+    html+='<div class="sm">'+nextMilestone.gift+'</div>';
+    html+='</div>';
+  } else {
+    html+='<div class="badge b-gold mb12">All milestones achieved!</div>';
+  }
+  html+='<div class="milestone-grid">';
+  milestones.forEach(function(m){
+    html+='<div class="milestone-row'+(m.earned?' earned':'')+'">';
+    html+='<div class="milestone-icon">'+m.icon+'</div>';
+    html+='<div class="milestone-info"><div class="milestone-title">'+m.label+'</div><div class="milestone-desc">'+m.gift+'</div></div>';
+    html+='<div class="milestone-status '+(m.earned?'':'muted')+'">'+( m.earned?'<span class="badge b-green">Earned</span>':''+m.n+' refs')+'</div>';
+    html+='</div>';
+  });
+  html+='</div></div>';
+  html+='<div class="card"><div class="card-title">Recent Referrals</div>';
+  SAMPLE_REFS.slice(0,4).forEach(function(r){
+    var sc=r.stage==='Onboarded'?'b-green':r.stage==='Assessment'?'b-blue':r.stage==='Matching'?'b-gold':'b-grey';
+    html+='<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)">';
+    html+='<div><div class="sm bold">'+r.client+'</div><div class="xs muted">'+r.service+' &bull; '+fmt(r.referred)+'</div></div>';
+    html+='<div class="row" style="gap:6px"><span class="badge '+sc+'">'+r.stage+'</span><button class="btn btn-outline btn-sm" onclick="openReRefer(\''+r.id+'\',\''+r.client+'\',\''+r.service+'\')">Re-Refer</button></div>';
+    html+='</div>';
+  });
+  html+='<button class="btn btn-ghost btn-sm mt12" onclick="showView(\'referrals\')">View All Referrals →</button>';
+  html+='</div></div>';
+  html+='<div class="card"><div class="card-title">Recent Documents Uploaded</div>';
+  var docs=JSON.parse(localStorage.getItem('gc_ref_docs_'+currentUser.email)||'[]');
+  if(!docs.length){html+='<div class="xs muted">No documents uploaded yet. When you submit a referral with attachments, they appear here.</div>';}
+  else{
+    docs.slice(0,5).forEach(function(d){
+      html+='<div class="row mb8" style="justify-content:space-between;padding:8px;background:var(--surface2);border-radius:8px"><div class="row" style="gap:8px"><span>📎</span><div><div class="sm bold">'+d.name+'</div><div class="xs muted">'+d.ref+' &bull; '+d.date+'</div></div></div><span class="badge b-plum">'+d.type+'</span></div>';
+    });
+  }
+  html+='<button class="btn btn-ghost btn-sm mt8" onclick="showView(\'refer\')">Upload a Document →</button>';
+  html+='</div>';
+  return html;
+}
+
+function renderRefer(){
+  var html='<div class="ph"><div><div class="ph-title">New Referral</div><div class="ph-sub">Complete the form below — we respond to all referrals within 24 hours.</div></div></div>';
+  html+='<div class="g2">';
+  html+='<div>';
+  html+='<div class="card mb16"><div class="card-title">Client Information</div>';
+  html+='<div class="form-grid">';
+  html+='<div class="fg"><label class="fl">Full Name *</label><input class="fc" id="rf-name" placeholder="Margaret Chen"></div>';
+  html+='<div class="fg"><label class="fl">Date of Birth *</label><input class="fc" id="rf-dob" type="date"></div>';
+  html+='<div class="fg"><label class="fl">Medicare Number</label><input class="fc" id="rf-medicare" placeholder="1234 56789 1"></div>';
+  html+='<div class="fg"><label class="fl">My Aged Care ID</label><input class="fc" id="rf-mac" placeholder="If applicable"></div>';
+  html+='<div class="fg" style="grid-column:1/-1"><label class="fl">Residential Address *</label><input class="fc" id="rf-addr" placeholder="123 Collins St, Melbourne VIC 3000"></div>';
+  html+='<div class="fg"><label class="fl">Client Phone</label><input class="fc" id="rf-phone" placeholder="04xx xxx xxx"></div>';
+  html+='<div class="fg"><label class="fl">Emergency Contact</label><input class="fc" id="rf-ec" placeholder="Name & relationship & phone"></div>';
+  html+='<div class="fg"><label class="fl">Language / Interpreter</label><input class="fc" id="rf-lang" placeholder="English / Mandarin / Vietnamese..."></div>';
+  html+='<div class="fg"><label class="fl">Cultural Background</label><input class="fc" id="rf-culture" placeholder="If relevant to care"></div>';
+  html+='</div></div>';
+  html+='<div class="card mb16"><div class="card-title">Funding & Eligibility</div>';
+  html+='<div class="form-grid">';
+  html+='<div class="fg"><label class="fl">Funding Type *</label><select class="fc" id="rf-funding"><option value="">Select...</option><option>Home Care Package — Level 1</option><option>Home Care Package — Level 2</option><option>Home Care Package — Level 3</option><option>Home Care Package — Level 4</option><option>Commonwealth Home Support (CHSP)</option><option>Department of Veterans Affairs (DVA)</option><option>Private / Self-funded</option><option>Subcontract Arrangement</option></select></div>';
+  html+='<div class="fg"><label class="fl">My Aged Care Ref No.</label><input class="fc" id="rf-macref" placeholder="MAC reference number"></div>';
+  html+='<div class="fg"><label class="fl">ACAT Assessment Date</label><input class="fc" id="rf-acat" type="date"></div>';
+  html+='<div class="fg"><label class="fl">Currently on HCP Waitlist</label><select class="fc" id="rf-waitlist"><option>Not applicable</option><option>Yes — still waiting</option><option>No — package assigned</option></select></div>';
+  html+='</div></div>';
+  html+='<div class="card mb16"><div class="card-title">Care Requirements</div>';
+  html+='<div class="form-grid">';
+  html+='<div class="fg"><label class="fl">Service Required *</label><select class="fc" id="rf-service"><option value="">Select service...</option><option>Complex Home Care</option><option>Personal Care</option><option>Palliative Care</option><option>Post-Surgical Recovery</option><option>Dementia Care</option><option>Transitional / Discharge Care</option><option>Allied Health Support</option><option>Respite Care</option><option>Domestic Assistance</option><option>Overnight / 24-hour Care</option><option>Social Support</option></select></div>';
+  html+='<div class="fg"><label class="fl">Priority</label><select class="fc" id="rf-priority"><option>Routine (5–10 days)</option><option>Urgent (24–48 hrs)</option><option>Emergency (same day)</option></select></div>';
+  html+='<div class="fg"><label class="fl">Preferred Start Date</label><input class="fc" id="rf-start" type="date"></div>';
+  html+='<div class="fg"><label class="fl">Approx. Hours / Week</label><input class="fc" id="rf-hours" placeholder="e.g. 10 hrs/week"></div>';
+  html+='<div class="fg"><label class="fl">Preferred Carer Gender</label><select class="fc" id="rf-gender"><option>No preference</option><option>Female preferred</option><option>Male preferred</option></select></div>';
+  html+='<div class="fg" style="grid-column:1/-1"><label class="fl">Clinical Summary / Key Needs</label><textarea class="fc" id="rf-notes" rows="4" placeholder="Primary diagnosis, relevant history, specific care requirements, contraindications, risk factors..."></textarea></div>';
+  html+='<div class="fg" style="grid-column:1/-1"><label class="fl">Goals of Care</label><textarea class="fc" id="rf-goals" rows="3" placeholder="What are the client\'s goals? What does \'good care\' look like for this person?"></textarea></div>';
+  html+='</div></div>';
+  html+='<div class="card mb16"><div class="card-title">Clinician Details</div>';
+  html+='<div class="form-grid">';
+  html+='<div class="fg"><label class="fl">Your Name</label><input class="fc" id="rf-clinname" value="'+currentUser.name+'" readonly style="background:var(--surface2)"></div>';
+  html+='<div class="fg"><label class="fl">Provider Number</label><input class="fc" id="rf-provnum" placeholder="Medicare Provider No."></div>';
+  html+='<div class="fg"><label class="fl">Your Organisation</label><input class="fc" id="rf-org" value="'+currentUser.org+'" readonly style="background:var(--surface2)"></div>';
+  html+='<div class="fg"><label class="fl">Best Contact Number</label><input class="fc" id="rf-clinphone" placeholder="Direct line or mobile"></div>';
+  html+='</div></div>';
+  html+='<div class="card mb16"><div class="card-title">Supporting Documents</div>';
+  html+='<div style="border:2px dashed var(--border);border-radius:10px;padding:20px;text-align:center;background:var(--surface2);transition:.2s;cursor:pointer" id="drop-zone" onclick="document.getElementById(\'doc-upload\').click()" ondragover="event.preventDefault();this.style.borderColor=\'var(--plum)\'" ondragleave="this.style.borderColor=\'var(--border)\'" ondrop="handleDrop(event)">';
+  html+='<div style="font-size:28px;margin-bottom:8px">📎</div>';
+  html+='<div class="sm bold mb4">Drag & drop files here, or click to browse</div>';
+  html+='<div class="xs muted">Referral letters, clinical summaries, OT reports, care plans, ID documents (PDF, JPG, PNG, DOC — max 10MB each)</div>';
+  html+='<input type="file" id="doc-upload" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" style="display:none" onchange="handleFileSelect(this)">';
+  html+='</div>';
+  html+='<div id="doc-list" style="margin-top:12px"></div>';
+  html+='</div>';
+  html+='<div class="row">';
+  html+='<button class="btn btn-primary" onclick="submitReferral()">✓ Submit Referral</button>';
+  html+='<button class="btn btn-outline" onclick="loadTemplate()">Load Template</button>';
+  html+='</div></div>';
+  // Right column
+  html+='<div>';
+  html+='<div class="card mb16" style="background:linear-gradient(135deg,var(--plum) 0%,var(--plum-mid) 100%);color:#fff;border:none">';
+  html+='<div class="card-title" style="color:#fff;margin-bottom:8px">Our Response Guarantee</div>';
+  html+='<div style="font-family:\'Bodoni Moda\',serif;font-size:36px;color:var(--gold)">24 hrs</div>';
+  html+='<div style="font-size:12.5px;opacity:.8;margin-top:4px">Every referral, every partner — urgent response.</div>';
+  html+='<div style="font-size:11.5px;opacity:.6;margin-top:8px">We treat all your patients as priority. No tiers, no waiting lists for assessment.</div>';
+  html+='</div>';
+  html+='<div class="card mb16"><div class="card-title">What Happens Next</div>';
+  html+='<div class="timeline">';
+  html+='<div class="tl-item"><div class="tl-dot"></div><div class="tl-time">IMMEDIATELY</div><div class="tl-text">Confirmation email sent to you with reference number. Client notified.</div></div>';
+  html+='<div class="tl-item"><div class="tl-dot"></div><div class="tl-time">WITHIN 24 HOURS</div><div class="tl-text">Care coordinator contacts your client for intake assessment.</div></div>';
+  html+='<div class="tl-item"><div class="tl-dot"></div><div class="tl-time">WITHIN 5 DAYS</div><div class="tl-text">Personalised care plan developed — shared with you for clinical review.</div></div>';
+  html+='<div class="tl-item"><div class="tl-dot"></div><div class="tl-time">ONGOING</div><div class="tl-text">Monthly outcome updates posted to your portal. Direct access to coordinator.</div></div>';
+  html+='</div></div>';
+  html+='<div class="card"><div class="card-title">Referral Checklist</div>';
+  ['Client full name and date of birth','Current residential address','Funding type or eligibility noted','Service type selected','Clinical summary completed','Provider number included','Emergency contact captured'].forEach(function(c){
+    html+='<div class="row mb8"><span style="color:var(--success);font-size:14px">☑</span><span class="sm">'+c+'</span></div>';
+  });
+  html+='</div></div>';
+  html+='</div>';
+  return html;
+}
+
+function sendEmail(type, to, data) {
+  if (!to || !type) return;
+  fetch('/.netlify/functions/send-email', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({type: type, to: to, data: data || {}})
+  }).then(function(r){ if(!r.ok) r.text().then(function(t){console.warn('Email send failed:',t);}); })
+    .catch(function(e){ console.warn('Email unavailable (not on Netlify yet):', e.message); });
+}
+
+function submitReferral(){
+  var name=document.getElementById('rf-name').value.trim();
+  var service=document.getElementById('rf-service').value;
+  var funding=document.getElementById('rf-funding').value;
+  if(!name||!service){showToast('Please fill in required fields (name, service).','error');return;}
+  var newRef={id:'R-'+Math.floor(2606+Math.random()*50),client:name,service:service,funding:funding||'Pending',status:'Active',stage:'Assessment',referred:new Date().toISOString().slice(0,10),updated:new Date().toISOString().slice(0,10),coordinator:'Amara Osei',notes:document.getElementById('rf-notes').value||'New referral'};
+  SAMPLE_REFS.unshift(newRef);
+  currentUser.refs++;
+  showToast('Referral submitted! Confirmation sent to '+currentUser.name+'.','success');
+  setTimeout(function(){showView('pipeline');},1500);
+}
+
+function renderPipeline(){
+  var cols=['Assessment','Matching','Waitlist','Onboarded'];
+  var html='<div class="ph"><div><div class="ph-title">Client Pipeline</div><div class="ph-sub">Track all your referred clients through the care journey in real time.</div></div><button class="btn btn-primary" onclick="showView(\'refer\')">+ New Referral</button></div>';
+  html+='<div class="stat-grid" style="grid-template-columns:repeat(4,1fr)">';
+  cols.forEach(function(stage){
+    var count=SAMPLE_REFS.filter(function(r){return r.stage===stage;}).length;
+    var icons={Assessment:'🔍',Matching:'🤝',Waitlist:'⏳',Onboarded:'✅'};
+    html+='<div class="stat-card"><div class="stat-icon">'+icons[stage]+'</div><div class="stat-label">'+stage+'</div><div class="stat-value">'+count+'</div></div>';
+  });
+  html+='</div><div class="kanban">';
+  cols.forEach(function(stage){
+    var items=SAMPLE_REFS.filter(function(r){return r.stage===stage;});
+    html+='<div class="kanban-col"><div class="kanban-col-header">'+stage+'<span class="kanban-count">'+items.length+'</span></div>';
+    if(!items.length)html+='<div style="color:var(--fg-muted);font-size:12px;text-align:center;padding:16px 8px">No clients here</div>';
+    items.forEach(function(r){
+      html+='<div class="kanban-card" onclick="openReferralDetail(\''+r.id+'\')">';
+      html+='<div class="kanban-card-name">'+r.client+'</div>';
+      html+='<div class="kanban-card-meta">'+r.service+'</div>';
+      html+='<div class="kanban-card-meta">'+r.funding+'</div>';
+      html+='<div class="kanban-card-meta" style="margin-top:4px">'+daysAgo(r.referred)+' days ago</div>';
+      html+='<button class="btn btn-outline btn-sm" style="margin-top:8px" onclick="event.stopPropagation();openReRefer(\''+r.id+'\',\''+r.client+'\',\''+r.service+'\')">Re-Refer</button>';
+      html+='</div>';
+    });
+    html+='</div>';
+  });
+  html+='</div>';
+  return html;
+}
+
+function renderReferrals(){
+  var html='<div class="ph"><div><div class="ph-title">All Referrals</div><div class="ph-sub">Complete history of all clients referred to Gigi Care.</div></div><button class="btn btn-primary" onclick="showView(\'refer\')">+ New Referral</button></div>';
+  html+='<div class="search-bar"><span>🔍</span><input placeholder="Search by name, service, funding or reference ID..." id="ref-search" oninput="filterReferrals()"></div>';
+  html+='<div class="table-wrap" id="ref-table-wrap">'+buildReferralTable(SAMPLE_REFS)+'</div>';
+  return html;
+}
+
+function buildReferralTable(refs){
+  var h='<table><thead><tr><th>Ref ID</th><th>Client</th><th>Service</th><th>Funding</th><th>Stage</th><th>Status</th><th>Coordinator</th><th>Referred</th><th>Actions</th></tr></thead><tbody>';
+  refs.forEach(function(r){
+    var sc=r.stage==='Onboarded'?'b-green':r.stage==='Assessment'?'b-blue':r.stage==='Matching'?'b-gold':'b-grey';
+    h+='<tr><td><span class="badge b-plum">'+r.id+'</span></td>';
+    h+='<td><div class="bold sm">'+r.client+'</div><div class="xs muted">DOB: '+(r.dob||'—')+'</div></td>';
+    h+='<td class="sm">'+r.service+'</td>';
+    h+='<td class="xs muted">'+( r.funding||'—')+'</td>';
+    h+='<td><span class="badge '+sc+'">'+r.stage+'</span></td>';
+    h+='<td><span class="badge '+(r.status==='Active'?'b-green':'b-grey')+'">'+r.status+'</span></td>';
+    h+='<td class="xs muted">'+(r.coordinator||'—')+'</td>';
+    h+='<td class="xs muted">'+fmt(r.referred)+'</td>';
+    h+='<td><div class="row" style="gap:6px"><button class="btn btn-outline btn-sm" onclick="openReferralDetail(\''+r.id+'\')">View</button><button class="btn btn-gold btn-sm" onclick="openReRefer(\''+r.id+'\',\''+r.client+'\',\''+r.service+'\')">Re-Refer</button></div></td></tr>';
+  });
+  return h+'</tbody></table>';
+}
+
+function filterReferrals(){
+  var q=document.getElementById('ref-search').value.toLowerCase();
+  var filtered=SAMPLE_REFS.filter(function(r){return r.client.toLowerCase().includes(q)||r.service.toLowerCase().includes(q)||r.id.toLowerCase().includes(q)||(r.funding||'').toLowerCase().includes(q);});
+  document.getElementById('ref-table-wrap').innerHTML=buildReferralTable(filtered);
+}
+
+function renderTemplates(){
+  var html='<div class="ph"><div><div class="ph-title">Referral Templates</div><div class="ph-sub">Professionally structured, clinically detailed templates — ready to use or customise.</div></div><button class="btn btn-primary" onclick="document.getElementById(\'new-tpl\').scrollIntoView({behavior:\'smooth\'})">+ New Template</button></div>';
+  html+='<div class="g2 mb20">';
+  TEMPLATES.forEach(function(t){
+    html+='<div class="card"><div class="row mb8"><span class="badge b-plum">'+t.category+'</span><span class="muted xs" style="margin-left:auto">Used '+t.use+' times</span></div>';
+    html+='<div class="bold mb4">'+t.name+'</div><div class="xs muted mb16">'+t.desc+'</div>';
+    html+='<div class="row"><button class="btn btn-primary btn-sm" onclick="useTemplate(\''+t.id+'\')">Use Template</button><button class="btn btn-outline btn-sm" onclick="previewTemplate(\''+t.id+'\')">Preview</button><button class="btn btn-ghost btn-sm" onclick="exportTemplate(\''+t.id+'\')">PDF</button></div></div>';
+  });
+  html+='</div>';
+  html+='<div class="card" id="new-tpl"><div class="card-title">Save Your Own Template</div>';
+  html+='<div class="form-grid mb16"><div class="fg"><label class="fl">Template Name</label><input class="fc" id="nt-name" placeholder="My Custom Referral Template"></div><div class="fg"><label class="fl">Category</label><select class="fc" id="nt-cat"><option>Custom</option><option>Home Care</option><option>Palliative</option><option>Discharge</option><option>Complex Care</option><option>Case Management</option></select></div></div>';
+  html+='<div class="fg mb16"><label class="fl">Template Content</label><textarea class="fc" id="nt-content" rows="10" placeholder="Write your referral template here..."></textarea></div>';
+  html+='<button class="btn btn-primary" onclick="saveNewTemplate()">Save Template</button></div>';
+  return html;
+}
+
+function renderOutcomes(){
+  var html='<div class="ph"><div><div class="ph-title">Outcomes Report</div><div class="ph-sub">Evidence-based outcomes across all your referred clients — updated monthly.</div></div>';
+  html+='<div class="row"><button class="btn btn-gold" onclick="exportOutcomesPDF()">Export PDF</button><button class="btn btn-outline" onclick="showToast(\'Report shared to your email.\',\'success\')">Email Report</button></div></div>';
+  html+='<div class="stat-grid mb20">';
+  html+='<div class="stat-card"><div class="stat-icon">🏠</div><div class="stat-label">Remaining in Home</div><div class="stat-value">91%</div><div class="stat-sub">Avoided residential placement</div></div>';
+  html+='<div class="stat-card"><div class="stat-icon">😊</div><div class="stat-label">Client Satisfaction</div><div class="stat-value">4.8</div><div class="stat-sub">Average rating out of 5.0</div></div>';
+  html+='<div class="stat-card"><div class="stat-icon">🏥</div><div class="stat-label">Readmission Rate</div><div class="stat-value">8%</div><div class="stat-sub">vs. 22% national benchmark</div></div>';
+  html+='<div class="stat-card"><div class="stat-icon">🎯</div><div class="stat-label">Goals Met</div><div class="stat-value">87%</div><div class="stat-sub">Client-defined care goals</div></div>';
+  html+='</div>';
+  html+='<div class="g2 mb20">';
+  html+='<div class="card"><div class="card-title">Functional Outcomes</div>';
+  [['ADL Independence',88],['Mobility Score',74],['Cognitive Stability',81],['Pain Management',79],['Nutrition & Hydration',93],['Social Engagement',71]].forEach(function(b){
+    html+='<div class="outcome-bar-row"><div class="outcome-bar-label">'+b[0]+'</div><div class="outcome-bar-track"><div class="outcome-bar-fill" style="width:'+b[1]+'%">'+b[1]+'%</div></div></div>';
+  });
+  html+='</div>';
+  html+='<div class="card"><div class="card-title">Care Continuity</div>';
+  [['Avg Care Duration','18 months','b-green'],['Carer Consistency','92%','b-plum'],['No Adverse Events','96%','b-gold'],['Advance Care Compliance','100%','b-blue']].forEach(function(b){
+    html+='<div class="row mb14" style="justify-content:space-between"><span class="sm">'+b[0]+'</span><span class="badge '+b[2]+'">'+b[1]+'</span></div>';
+  });
+  html+='<hr class="divider">';
+  html+='<div class="xs muted mb8 bold">Clinical Complexity Handled:</div>';
+  ['Dementia & Cognitive Decline','Post-surgical Recovery','Palliative & End-of-Life','Mental Health Co-morbidities','Acquired Brain Injury','Chronic Disease Management'].forEach(function(x){
+    html+='<div class="row mb6"><span style="color:var(--success)">✓</span><span class="sm">'+x+'</span></div>';
+  });
+  html+='</div></div>';
+  html+='<div class="card"><div class="card-title">Outcomes by Service Type</div>';
+  html+='<div class="table-wrap"><table><thead><tr><th>Service</th><th>Referrals</th><th>Active</th><th>Satisfaction</th><th>Goals Met</th></tr></thead><tbody>';
+  [['Complex Home Care',14,12,'4.9','91%'],['Personal Care',8,5,'4.7','88%'],['Palliative Care',6,2,'4.8','100%'],['Allied Health',4,4,'4.6','80%'],['Transitional Care',2,0,'5.0','100%']].forEach(function(r){
+    html+='<tr><td>'+r[0]+'</td><td><span class="badge b-plum">'+r[1]+'</span></td><td><span class="badge b-green">'+r[2]+'</span></td><td><span class="badge b-gold">'+r[3]+'</span></td><td><span class="badge b-blue">'+r[4]+'</span></td></tr>';
+  });
+  html+='</tbody></table></div></div>';
+  return html;
+}
+
+function renderMessages(){
+  var html='<div class="ph"><div><div class="ph-title">Secure Messages</div><div class="ph-sub">Direct, encrypted communication with your Gigi Care coordinator.</div></div></div>';
+  html+='<div class="g2">';
+  html+='<div class="card"><div class="card-title">'+currentUser.name+' &harr; Gigi Care Team</div>';
+  html+='<div class="msg-thread">';
+  MESSAGES.forEach(function(m){
+    var out=m.dir==='out';
+    html+='<div class="msg'+(out?' outgoing':'')+'"><div class="avt" style="background:'+(out?'var(--gold)':'var(--plum)')+';font-size:11px">'+(out?currentUser.name.split(' ').map(function(x){return x[0];}).join('').slice(0,2):'GC')+'</div>';
+    html+='<div><div class="msg-bubble">'+m.text+'</div><div class="msg-meta">'+m.from+' &bull; '+m.time+'</div></div></div>';
+  });
+  html+='</div>';
+  html+='<div class="msg-input-row"><textarea class="msg-input" id="msg-input" rows="2" placeholder="Message your Gigi Care coordinator..."></textarea><button class="btn btn-primary" onclick="sendMsg()">Send</button></div>';
+  html+='</div>';
+  html+='<div>';
+  html+='<div class="card mb16"><div class="card-title">Quick Messages</div>';
+  ['Request urgent intake review','Ask about a specific client','Request a care plan update','Schedule a clinical review call','Report a concern or feedback','Request a referral template'].forEach(function(a){
+    html+='<button class="btn btn-outline btn-sm mb8" style="width:100%;justify-content:flex-start" onclick="quickMsg(\''+a+'\')">'+a+'</button>';
+  });
+  html+='</div>';
+  html+='<div class="card"><div class="card-title">Your Care Coordinator</div>';
+  html+='<div class="row mb12"><div class="avt" style="background:var(--gold)">AO</div><div><div class="bold sm">Amara Osei</div><div class="xs muted">Senior Care Coordinator</div></div></div>';
+  html+='<div class="xs muted mb4">📞 (03) 9000 1234</div>';
+  html+='<div class="xs muted mb4">📧 amara@gigicare.com.au</div>';
+  html+='<div class="xs muted">🕐 Mon–Fri, 8am–5pm AEST</div>';
+  html+='<hr class="divider">';
+  html+='<div class="xs muted mb4 bold">After-hours urgent line:</div>';
+  html+='<div class="xs muted">📞 1800 GIG CARE (1800 444 273)</div>';
+  html+='</div></div>';
+  html+='</div>';
+  return html;
+}
+
+function renderRewards(){
+  var u=currentUser;
+  var refs=u.refs;
+  var milestones=[
+    {n:1,label:'First Referral',icon:'🌱',gift:'Personalised welcome card',desc:'A handwritten card from the Gigi Care founder, thanking you personally for your trust in us.',type:'Card',earned:refs>=1},
+    {n:5,label:'5 Referrals',icon:'🎁',gift:'Artisan Hamper',desc:'A curated selection of local Melbourne produce — artisan coffee, premium biscuits, and a handwritten thank-you note.',type:'Hamper',earned:refs>=5},
+    {n:10,label:'10 Referrals',icon:'🧺',gift:'Premium Gift Hamper',desc:'A luxury hamper featuring a bottle of Australian wine, fine chocolates, premium tea, and gourmet produce. Delivered to your practice.',type:'Luxury Hamper',earned:refs>=10},
+    {n:25,label:'25 Referrals',icon:'🍽️',gift:'$100 Restaurant Gift Card',desc:'A $100 gift card to a Melbourne restaurant of your choice — from a curated selection of fine dining, casual, or café experiences. No strings attached.',type:'Gift Card',earned:refs>=25},
+    {n:50,label:'50 Referrals',icon:'🌟',gift:'$250 Luxury Experience Voucher',desc:'A $250 voucher redeemable for a luxury experience — spa day, fine dining tasting menu, weekend getaway or cooking class. Your choice.',type:'Experience',earned:refs>=50}
+  ];
+  var nextM=milestones.find(function(m){return !m.earned;});
+  var earned=milestones.filter(function(m){return m.earned;});
+  var html='<div class="ph"><div><div class="ph-title">Partner Appreciation</div><div class="ph-sub">Our genuine thank-you to the clinicians who trust us with their patients.</div></div></div>';
+  // Hero banner
+  html+='<div class="card mb24" style="background:linear-gradient(135deg,var(--plum) 0%,var(--plum-mid) 100%);border:none;color:#fff">';
+  html+='<div class="g2" style="align-items:center">';
+  html+='<div><div style="font-family:\'Bodoni Moda\',serif;font-size:22px;color:#fff;margin-bottom:8px">Thank you, '+u.name.split(' ')[0]+'</div>';
+  html+='<div style="font-size:13px;opacity:.8;margin-bottom:16px">Every referral you make is a family\'s peace of mind and an older person\'s dignity preserved. We don\'t take that lightly — and we want to show our gratitude in a way that\'s meaningful.</div>';
+  html+='<div style="font-size:11.5px;opacity:.6;font-style:italic">All gifts and tokens of appreciation are modest, transparently disclosed, and compliant with AHPRA\'s guidelines on gifts and benefits. They are a sincere thank-you — never an inducement.</div></div>';
+  html+='<div style="text-align:center"><div style="font-family:\'Bodoni Moda\',serif;font-size:48px;color:var(--gold)">'+refs+'</div><div style="font-size:11px;opacity:.6;letter-spacing:2px;text-transform:uppercase;margin-top:4px">Total Referrals</div>';
+  html+='<div style="margin-top:16px"><span style="background:rgba(255,255,255,.15);border-radius:20px;padding:6px 16px;font-size:12px;font-weight:800">'+earned.length+' / '+milestones.length+' Milestones Reached</span></div></div>';
+  html+='</div></div>';
+  // Next milestone
+  if(nextM){
+    html+='<div class="card mb24" style="border:2px solid var(--gold);background:var(--gold-pale)">';
+    html+='<div class="row"><div style="font-size:36px">'+nextM.icon+'</div><div style="flex:1"><div class="bold" style="font-size:15px;margin-bottom:4px">Next milestone: '+nextM.label+'</div>';
+    html+='<div class="sm muted mb8">'+nextM.desc+'</div>';
+    var prog=Math.min(100,Math.round((refs/nextM.n)*100));
+    html+='<div class="prog-bar mb4"><div class="prog-fill" style="width:'+prog+'%"></div></div>';
+    html+='<div class="xs muted">'+refs+' of '+nextM.n+' referrals ('+prog+'%)</div></div>';
+    html+='<div style="text-align:center;min-width:80px"><div style="font-family:\'Bodoni Moda\',serif;font-size:28px;color:var(--gold)">'+(nextM.n-refs)+'</div><div class="xs muted">more to go</div></div></div>';
+    html+='</div>';
+  }
+  // All milestones
+  html+='<div class="card mb24"><div class="card-title">Referral Milestone Gifts</div>';
+  html+='<div style="display:flex;flex-direction:column;gap:14px">';
+  milestones.forEach(function(m){
+    html+='<div style="display:flex;align-items:center;gap:16px;padding:16px;border-radius:12px;border:1.5px solid '+(m.earned?'var(--gold)':'var(--border)')+';background:'+(m.earned?'var(--gold-pale)':'var(--white)')+'">';
+    html+='<div style="font-size:28px;width:52px;text-align:center">'+m.icon+'</div>';
+    html+='<div style="flex:1;min-width:0"><div style="font-weight:700;font-size:14px;margin-bottom:2px">'+m.label+' — '+m.gift+'</div>';
+    html+='<div style="font-size:12.5px;color:var(--fg-muted)">'+m.desc+'</div>';
+    html+='<div style="font-size:11px;color:var(--gold);font-weight:800;margin-top:6px;text-transform:uppercase;letter-spacing:.8px">'+m.type+'</div></div>';
+    html+='<div>'+( m.earned?'<span class="badge b-green">✓ Earned</span>':'<span class="badge b-grey">'+m.n+' refs</span>')+'</div>';
+    html+='</div>';
+  });
+  html+='</div></div>';
+  // Other gestures
+  html+='<div class="g2 mb20">';
+  html+='<div class="card"><div class="card-title">Year-Round Appreciation</div>';
+  html+='<div style="display:flex;flex-direction:column;gap:12px">';
+  [
+    {icon:'🎄',title:'Christmas / New Year Hamper',desc:'Every active partner receives a seasonal gift hamper each December. Locally sourced, thoughtfully curated.'},
+    {icon:'📬',title:'Personal Thank-You Notes',desc:'Handwritten cards from the Gigi Care team on key milestones — no printed letters, genuine notes.'},
+    {icon:'🏥',title:'Practice Drop-In',desc:'Our team visits your practice quarterly with morning tea and a short clinical update. No PowerPoints — just conversation.'},
+    {icon:'📰',title:'Monthly Outcomes Newsletter',desc:'Concise monthly summary of your clients\' progress, sector updates, and care insights. Delivered to your inbox.'}
+  ].forEach(function(g){
+    html+='<div style="display:flex;gap:12px;padding:12px;background:var(--surface2);border-radius:10px"><div style="font-size:22px">'+g.icon+'</div><div><div style="font-weight:700;font-size:13px;margin-bottom:3px">'+g.title+'</div><div style="font-size:12px;color:var(--fg-muted)">'+g.desc+'</div></div></div>';
+  });
+  html+='</div></div>';
+  html+='<div class="card"><div class="card-title">Compliance & Transparency</div>';
+  html+='<div class="sm mb12" style="color:var(--fg-mid)">Gigi Care takes its compliance obligations seriously. All partner appreciation gifts are:</div>';
+  [
+    ['✓','Modest in value — gifts under AHPRA\'s $1,000 annual threshold per referrer'],
+    ['✓','Not conditional on making referrals — given in genuine appreciation'],
+    ['✓','Transparently disclosed in our annual gifts register'],
+    ['✓','Not cash payments or financial inducements of any kind'],
+    ['✓','Compliant with the Health Practitioner Regulation National Law'],
+    ['✓','Consistent with AMA and RACGP guidelines on gifts and hospitality']
+  ].forEach(function(c){
+    html+='<div class="row mb8"><span style="color:var(--success);font-weight:800">'+c[0]+'</span><span class="sm">'+c[1]+'</span></div>';
+  });
+  html+='<hr class="divider">';
+  html+='<div class="xs muted">Questions about our gifts policy? Contact our compliance officer: <strong>compliance@gigicare.com.au</strong></div>';
+  html+='</div></div>';
+  return html;
+}
+
+
+function openReferralDetail(id){
+  var r=SAMPLE_REFS.find(function(x){return x.id===id;});
+  if(!r)return;
+  var sc=r.stage==='Onboarded'?'b-green':r.stage==='Assessment'?'b-blue':r.stage==='Matching'?'b-gold':'b-grey';
+  var html='<div class="modal-title">'+r.client+' &mdash; '+r.id+'</div>';
+  html+='<div class="row mb16"><span class="badge '+sc+'">'+r.stage+'</span><span class="badge '+(r.status==='Active'?'b-green':'b-grey')+'">'+r.status+'</span></div>';
+  html+='<div class="g2 mb16">';
+  html+='<div><div class="fl">Service</div><div class="sm mt4">'+r.service+'</div></div>';
+  html+='<div><div class="fl">Funding</div><div class="sm mt4">'+(r.funding||'—')+'</div></div>';
+  html+='<div><div class="fl">Referred</div><div class="sm mt4">'+fmt(r.referred)+'</div></div>';
+  html+='<div><div class="fl">Care Coordinator</div><div class="sm mt4">'+(r.coordinator||'—')+'</div></div>';
+  html+='</div>';
+  html+='<div class="fg mb16"><div class="fl">Clinical Notes</div><div class="sm mt4" style="background:var(--surface2);padding:10px;border-radius:8px;line-height:1.6">'+r.notes+'</div></div>';
+  // documents
+  var allDocs=JSON.parse(localStorage.getItem('gc_ref_docs_'+(currentUser?currentUser.email:''))||'[]');
+  var refDocs=allDocs.filter(function(d){return d.ref===r.id;});
+  if(refDocs.length){
+    html+='<div class="fg mb16"><div class="fl">Uploaded Documents ('+refDocs.length+')</div>';
+    refDocs.forEach(function(d){
+      html+='<div class="row mt6" style="background:var(--surface2);border-radius:8px;padding:8px 12px;justify-content:space-between"><div class="row" style="gap:8px"><span>📄</span><div><div class="sm bold">'+d.name+'</div><div class="xs muted">Uploaded '+d.date+'</div></div></div><span class="badge b-plum">'+d.type+'</span></div>';
+    });
+    html+='</div>';
+  }
+  html+='<div class="fg mb16"><div class="fl">Upload Additional Documents</div>';
+  html+='<input type="file" id="modal-doc-upload" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" style="margin-top:6px" onchange="addDocsToRef(\''+r.id+'\',this)">';
+  html+='</div>';
+  html+='<div class="modal-actions"><button class="btn btn-gold" onclick="openReRefer(\''+r.id+'\',\''+r.client+'\',\''+r.service+'\')">Re-Refer Client</button><button class="btn btn-outline" onclick="closeModal()">Close</button></div>';
+  openModal(html);
+}
+
+function openReRefer(id,name,service){
+  var html='<div class="modal-title">Re-Refer: '+name+'</div>';
+  html+='<div class="xs muted mb16">Original referral '+id+'. Pre-fill a new referral for this client.</div>';
+  html+='<div class="fg mb12"><label class="fl">Client Name</label><input class="fc" id="rr-name" value="'+name+'"></div>';
+  html+='<div class="fg mb12"><label class="fl">Service</label><select class="fc" id="rr-service"><option>'+service+'</option><option>Complex Home Care</option><option>Personal Care</option><option>Palliative Care</option><option>Allied Health Support</option><option>Respite Care</option><option>Overnight / 24-hour Care</option></select></div>';
+  html+='<div class="fg mb12"><label class="fl">Funding Type</label><select class="fc" id="rr-funding"><option>Home Care Package — Level 2</option><option>Home Care Package — Level 3</option><option>Home Care Package — Level 4</option><option>Private / Self-funded</option><option>Commonwealth Home Support (CHSP)</option><option>Department of Veterans Affairs (DVA)</option><option>Subcontract Arrangement</option></select></div>';
+  html+='<div class="fg mb16"><label class="fl">Reason for Re-Referral</label><textarea class="fc" id="rr-notes" rows="3" placeholder="Change in condition, new care needs, service transition..."></textarea></div>';
+  html+='<div class="modal-actions"><button class="btn btn-primary" onclick="submitReRefer()">Submit Re-Referral</button><button class="btn btn-outline" onclick="closeModal()">Cancel</button></div>';
+  openModal(html);
+}
+
+function submitReRefer(){
+  var name=document.getElementById('rr-name').value;
+  var service=document.getElementById('rr-service').value;
+  var funding=document.getElementById('rr-funding').value;
+  var notes=document.getElementById('rr-notes').value;
+  closeModal();
+  SAMPLE_REFS.unshift({id:'R-'+Math.floor(2606+Math.random()*50),client:name,service:service,funding:funding,status:'Active',stage:'Assessment',referred:new Date().toISOString().slice(0,10),updated:new Date().toISOString().slice(0,10),coordinator:'Amara Osei',notes:notes||'Re-referral'});
+  currentUser.refs++;
+  showToast('Re-referral submitted for '+name+'!','success');
+}
+
+function previewTemplate(id){
+  var t=TEMPLATES.find(function(x){return x.id===id;});
+  if(!t)return;
+  var html='<div class="modal-title">'+t.name+'</div>';
+  html+='<div class="row mb12"><span class="badge b-plum">'+t.category+'</span></div>';
+  html+='<pre style="background:var(--surface2);border-radius:8px;padding:14px;font-size:11px;line-height:1.7;white-space:pre-wrap;max-height:52vh;overflow-y:auto;font-family:inherit">'+t.content+'</pre>';
+  html+='<div class="modal-actions"><button class="btn btn-primary" onclick="useTemplate(\''+id+'\');closeModal()">Use Template</button><button class="btn btn-gold btn-sm" onclick="exportTemplate(\''+id+'\')">Download PDF</button><button class="btn btn-outline" onclick="closeModal()">Close</button></div>';
+  openModal(html);
+}
+
+function useTemplate(id){
+  var t=TEMPLATES.find(function(x){return x.id===id;});
+  if(t)t.use++;
+  closeModal();
+  showView('refer');
+  showToast('Template loaded — referral form ready.','success');
+}
+
+function exportTemplate(id){
+  var t=TEMPLATES.find(function(x){return x.id===id;});
+  if(!t)return;
+  try{
+    var doc=new window.jspdf.jsPDF();
+    doc.setFontSize(14);doc.text(t.name,20,20);
+    doc.setFontSize(9);doc.text('Gigi Care Australia — Precious Solace Pty Ltd | ABN 28 691 586 099',20,30);
+    doc.text('Category: '+t.category,20,38);
+    var lines=doc.splitTextToSize(t.content,170);
+    doc.setFontSize(8.5);doc.text(lines,20,50);
+    doc.save(t.name.replace(/[^a-zA-Z0-9]/g,'_')+'.pdf');
+    showToast('Template PDF downloaded.','success');
+  }catch(e){showToast('PDF export unavailable in preview mode.','error');}
+}
+
+function saveNewTemplate(){
+  var name=document.getElementById('nt-name').value.trim();
+  var content=document.getElementById('nt-content').value.trim();
+  var cat=document.getElementById('nt-cat').value;
+  if(!name||!content){showToast('Please enter a name and content.','error');return;}
+  TEMPLATES.push({id:'t'+Date.now(),name:name,desc:'Custom template by '+currentUser.name,use:0,category:cat,content:content});
+  showToast('Template saved!','success');
+  showView('templates');
+}
+
+function loadTemplate(){
+  var html='<div class="modal-title">Load a Template</div>';
+  TEMPLATES.forEach(function(t){
+    html+='<div class="row mb12" style="justify-content:space-between;padding:12px;background:var(--surface2);border-radius:8px"><div><div class="bold sm">'+t.name+'</div><div class="xs muted">'+t.category+'</div></div><button class="btn btn-primary btn-sm" onclick="useTemplate(\''+t.id+'\')">Use</button></div>';
+  });
+  html+='<div class="modal-actions"><button class="btn btn-outline" onclick="closeModal()">Cancel</button></div>';
+  openModal(html);
+}
+
+function sendMsg(){
+  var input=document.getElementById('msg-input');
+  var text=input.value.trim();
+  if(!text)return;
+  MESSAGES.push({from:'Me',dir:'out',text:text,time:new Date().toLocaleString('en-AU')});
+  input.value='';
+  showToast('Message sent to your coordinator.','success');
+  showView('messages');
+}
+
+function quickMsg(text){
+  MESSAGES.push({from:'Me',dir:'out',text:text,time:new Date().toLocaleString('en-AU')});
+  showToast('Message sent.','success');
+  showView('messages');
+}
+
+function rsvpEvent(title){
+  showToast('RSVP confirmed for: '+title+'. Check your email for details.','success');
+}
+
+function exportOutcomesPDF(){
+  try{
+    var doc=new window.jspdf.jsPDF();
+    doc.setFontSize(18);doc.text('Outcomes Report',20,20);
+    doc.setFontSize(12);doc.text(currentUser.name+' — '+currentUser.org,20,32);
+    doc.setFontSize(10);doc.text('Generated: '+new Date().toLocaleDateString('en-AU'),20,42);
+    doc.setFontSize(14);doc.text('Summary Metrics',20,56);
+    doc.setFontSize(10);
+    ['Total Referrals: '+currentUser.refs,'Active Clients: '+Math.round(currentUser.refs*.65),'Client Satisfaction: 4.8 / 5.0','Remaining in Home: 91%','Hospital Readmissions: 8% (vs 22% national benchmark)','Goals Met: 87%','ADL Independence: 88%','Carer Consistency: 92%'].forEach(function(line,i){
+      doc.text(line,20,68+(i*9));
+    });
+    doc.setFontSize(9);doc.text('Gigi Care Australia — Precious Solace Pty Ltd — ABN 28 691 586 099',20,165);
+    doc.save('Outcomes_Report_'+currentUser.name.replace(/[^a-zA-Z]/g,'_')+'.pdf');
+    showToast('Outcomes PDF exported.','success');
+  }catch(e){showToast('PDF export unavailable in preview mode.','error');}
+}
+
+function openModal(html){
+  document.getElementById('modal-content').innerHTML=html;
+  document.getElementById('modal-bg').style.display='flex';
+}
+function closeModal(){document.getElementById('modal-bg').style.display='none';}
+
+function showToast(msg,type){
+  var t=document.getElementById('toast');
+  t.textContent=msg;
+  t.style.background=type==='success'?'var(--success)':type==='error'?'var(--danger)':'var(--fg)';
+  t.className='toast show';
+  setTimeout(function(){t.className='toast';},3200);
+}
+
+function toggleMobileSidebar(){
+  var sb=document.getElementById('sidebar');
+  var ov=document.getElementById('mob-overlay');
+  if(sb.classList.contains('mob-open')){sb.classList.remove('mob-open');ov.classList.remove('open');}
+  else{sb.classList.add('mob-open');ov.classList.add('open');}
+}
+
+document.getElementById('l-pass').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin();});
+document.getElementById('l-email').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin();});
+
+// FILE UPLOAD
+var pendingFiles=[];
+function handleFileSelect(input){
+  Array.from(input.files).forEach(function(f){addPendingFile(f);});
+  renderDocList();
+}
+function handleDrop(e){
+  e.preventDefault();
+  document.getElementById('drop-zone').style.borderColor='var(--border)';
+  Array.from(e.dataTransfer.files).forEach(function(f){addPendingFile(f);});
+  renderDocList();
+}
+function addPendingFile(f){
+  if(f.size>10*1024*1024){showToast(f.name+' exceeds 10MB limit.','error');return;}
+  pendingFiles.push({name:f.name,size:f.size,type:f.type,date:new Date().toLocaleDateString('en-AU')});
+}
+function renderDocList(){
+  var el=document.getElementById('doc-list');
+  if(!el||!pendingFiles.length)return;
+  var h='';
+  pendingFiles.forEach(function(f,i){
+    h+='<div class="row mb6" style="background:var(--white);border:1px solid var(--border);border-radius:8px;padding:8px 12px;justify-content:space-between">';
+    h+='<div class="row" style="gap:8px"><span style="font-size:16px">📄</span><div><div class="sm bold">'+f.name+'</div><div class="xs muted">'+( f.size>1024*1024?(f.size/1024/1024).toFixed(1)+'MB':(f.size/1024).toFixed(0)+'KB')+'</div></div></div>';
+    h+='<button class="btn btn-ghost btn-sm" onclick="pendingFiles.splice('+i+',1);renderDocList()">✕</button></div>';
+  });
+  el.innerHTML=h;
+}
+
+// ENHANCED submitReferral to track docs
+var origSubmit=submitReferral;
+submitReferral=function(){
+  var name=document.getElementById('rf-name').value.trim();
+  var service=document.getElementById('rf-service').value;
+  var funding=document.getElementById('rf-funding').value;
+  if(!name||!service){showToast('Please fill in required fields (name, service).','error');return;}
+  var refId='R-'+Math.floor(2606+Math.random()*50);
+  var newRef={id:refId,client:name,service:service,funding:funding||'Pending',status:'Active',stage:'Assessment',referred:new Date().toISOString().slice(0,10),updated:new Date().toISOString().slice(0,10),coordinator:'Amara Osei',notes:document.getElementById('rf-notes').value||'New referral',docs:pendingFiles.slice()};
+  SAMPLE_REFS.unshift(newRef);
+  currentUser.refs++;
+  if(pendingFiles.length){
+    var stored=JSON.parse(localStorage.getItem('gc_ref_docs_'+currentUser.email)||'[]');
+    pendingFiles.forEach(function(f){stored.unshift({name:f.name,ref:refId,date:f.date,type:'Referral Doc'});});
+    try{localStorage.setItem('gc_ref_docs_'+currentUser.email,JSON.stringify(stored));}catch(e){}
+    // notify admin
+    var adminNotifs=JSON.parse(localStorage.getItem('gc_gc_admin_notifs')||'[]');
+    adminNotifs.unshift({id:'n'+Date.now(),type:'document',icon:'📎',title:'Documents uploaded',sub:currentUser.name+' attached '+pendingFiles.length+' file(s) to '+refId,time:new Date().toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'}),unread:true});
+    try{localStorage.setItem('gc_gc_admin_notifs',JSON.stringify(adminNotifs));}catch(e){}
+  }
+  pendingFiles=[];
+  sendEmail('referral_received', currentUser.email, {
+    partnerName: currentUser.name,
+    clientName: name,
+    careNeeds: service,
+    urgency: 'Standard',
+    refId: refId
+  });
+  showToast('Referral submitted! Confirmation email sent to '+currentUser.email+'.','success');
+  setTimeout(function(){showView('pipeline');},1500);
+};
+
+// LIVE CHAT WIDGET
+var chatOpen=false;
+var chatMsgs=JSON.parse(localStorage.getItem('gc_chat_partner_'+currentUser.email)||'[]');
+if(!chatMsgs.length){chatMsgs=[{from:'Gigi Care',dir:'in',text:'Hi there! I\'m the Gigi Care team. How can we help you today? Use this chat for any urgent questions, client updates, or coordination needs.',time:'Now'}];}
+
+function initChat(){
+  var widget=document.createElement('div');
+  widget.id='chat-widget';
+  widget.innerHTML='';
+  document.body.appendChild(widget);
+  renderChatWidget();
+}
+
+function renderChatWidget(){
+  var w=document.getElementById('chat-widget');
+  if(!w)return;
+  w.innerHTML='<style>'
+    +'#chat-fab{position:fixed;bottom:calc(70px + env(safe-area-inset-bottom,0px));right:20px;width:52px;height:52px;border-radius:50%;background:var(--plum);color:#fff;border:none;font-size:22px;cursor:pointer;box-shadow:0 4px 20px rgba(63,29,61,.35);z-index:400;display:flex;align-items:center;justify-content:center;transition:.2s}'
+    +'@media(min-width:701px){#chat-fab{bottom:24px}}'
+    +'#chat-fab:hover{background:var(--plum-light);transform:scale(1.07)}'
+    +'#chat-bubble{position:absolute;top:-4px;right:-4px;width:18px;height:18px;background:#e53;border-radius:50%;border:2px solid #fff;font-size:9px;font-weight:800;color:#fff;display:flex;align-items:center;justify-content:center}'
+    +'#chat-panel{position:fixed;bottom:calc(132px + env(safe-area-inset-bottom,0px));right:20px;width:340px;max-width:calc(100vw - 32px);background:var(--white);border:1px solid var(--border);border-radius:18px;box-shadow:0 8px 40px rgba(63,29,61,.2);z-index:401;display:none;flex-direction:column;overflow:hidden;animation:scaleIn .2s cubic-bezier(.34,1.56,.64,1) both}'
+    +'@media(min-width:701px){#chat-panel{bottom:90px}}'
+    +'#chat-panel.open{display:flex}'
+    +'#chat-ph{background:var(--plum);padding:14px 16px;display:flex;align-items:center;gap:10px}'
+    +'#chat-ph .avt{width:36px;height:36px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff;flex-shrink:0}'
+    +'#chat-ph .info{flex:1}'
+    +'#chat-ph .cname{font-weight:700;font-size:13px;color:#fff}'
+    +'#chat-ph .cstat{font-size:10.5px;color:rgba(255,255,255,.65)}'
+    +'#chat-ph button{background:none;border:none;color:rgba(255,255,255,.7);font-size:18px;cursor:pointer;padding:4px}'
+    +'#chat-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;max-height:300px;min-height:200px}'
+    +'#chat-msgs .cm{display:flex;gap:8px}'
+    +'#chat-msgs .cm.out{flex-direction:row-reverse}'
+    +'#chat-msgs .cb{max-width:76%;padding:9px 12px;border-radius:12px;font-size:12.5px;line-height:1.5;background:var(--surface2);color:var(--fg)}'
+    +'#chat-msgs .cm.out .cb{background:var(--plum);color:#fff}'
+    +'#chat-msgs .ct{font-size:9.5px;color:var(--fg-muted);margin-top:2px}'
+    +'#chat-msgs .cm.out .ct{text-align:right}'
+    +'#chat-inp-row{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--border)}'
+    +'#chat-inp{flex:1;border:1.5px solid var(--border);border-radius:10px;padding:7px 10px;font-size:13px;font-family:inherit;outline:none;resize:none;transition:.15s}'
+    +'#chat-inp:focus{border-color:var(--plum)}'
+    +'</style>'
+    +'<button id="chat-fab" onclick="toggleChat()" title="Chat with Gigi Care">'
+    +'💬<div id="chat-bubble" style="display:none">1</div></button>'
+    +'<div id="chat-panel"><div id="chat-ph"><div class="avt">GC</div><div class="info"><div class="cname">Gigi Care Team</div><div class="cstat">● Online — typically replies within minutes</div></div><button onclick="toggleChat()">✕</button></div>'
+    +'<div id="chat-msgs"></div>'
+    +'<div id="chat-inp-row"><textarea id="chat-inp" rows="2" placeholder="Type a message..."></textarea><button class="btn btn-primary btn-sm" onclick="sendChatMsg()">Send</button></div>'
+    +'</div>';
+  renderChatMsgs();
+  document.getElementById('chat-inp').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChatMsg();}});
+}
+
+function renderChatMsgs(){
+  var el=document.getElementById('chat-msgs');
+  if(!el)return;
+  var msgs=JSON.parse(localStorage.getItem('gc_chat_partner_'+(currentUser?currentUser.email:''))||'[]');
+  if(!msgs.length){msgs=[{from:'Gigi Care',dir:'in',text:'Hi! How can we help you today?',time:'Now'}];}
+  el.innerHTML=msgs.map(function(m){
+    return '<div class="cm'+(m.dir==='out'?' out':'')+'"><div><div class="cb">'+m.text+'</div><div class="ct">'+m.time+'</div></div></div>';
+  }).join('');
+  el.scrollTop=el.scrollHeight;
+}
+
+function toggleChat(){
+  chatOpen=!chatOpen;
+  var p=document.getElementById('chat-panel');
+  var b=document.getElementById('chat-bubble');
+  if(p)p.className='chat-panel'+(chatOpen?' open':'');
+  if(b)b.style.display='none';
+  if(chatOpen)renderChatMsgs();
+}
+
+function sendChatMsg(){
+  var inp=document.getElementById('chat-inp');
+  if(!inp||!inp.value.trim())return;
+  var txt=inp.value.trim();
+  inp.value='';
+  var t=new Date().toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'});
+  var msgs=JSON.parse(localStorage.getItem('gc_chat_partner_'+(currentUser?currentUser.email:''))||'[]');
+  msgs.push({from:currentUser?currentUser.name:'Partner',dir:'out',text:txt,time:t,partner:currentUser?currentUser.email:''});
+  try{localStorage.setItem('gc_chat_partner_'+(currentUser?currentUser.email:''),JSON.stringify(msgs));}catch(e){}
+  // push to admin chat inbox
+  var adminChat=JSON.parse(localStorage.getItem('gc_admin_chat_inbox')||'[]');
+  adminChat.unshift({from:currentUser?currentUser.name:'Partner',org:currentUser?currentUser.org:'',email:currentUser?currentUser.email:'',text:txt,time:t,unread:true,id:'cm'+Date.now()});
+  try{localStorage.setItem('gc_admin_chat_inbox',JSON.stringify(adminChat));}catch(e){}
+  // admin notification
+  var adminNotifs=JSON.parse(localStorage.getItem('gc_gc_admin_notifs')||'[]');
+  adminNotifs.unshift({id:'n'+Date.now(),type:'chat',icon:'💬',title:'New message from '+( currentUser?currentUser.name:'Partner'),sub:txt.substring(0,60)+(txt.length>60?'…':''),time:t,unread:true});
+  try{localStorage.setItem('gc_gc_admin_notifs',JSON.stringify(adminNotifs));}catch(e){}
+  renderChatMsgs();
+  // simulate reply
+  setTimeout(function(){
+    var r=JSON.parse(localStorage.getItem('gc_chat_partner_'+(currentUser?currentUser.email:''))||'[]');
+    r.push({from:'Gigi Care',dir:'in',text:'Thanks for your message — a member of our team will respond shortly. For urgent matters call (03) 9000 1234.',time:new Date().toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'})});
+    try{localStorage.setItem('gc_chat_partner_'+(currentUser?currentUser.email:''),JSON.stringify(r));}catch(e){}
+    renderChatMsgs();
+  },2200);
+}
+
+function addDocsToRef(refId,input){
+  var stored=JSON.parse(localStorage.getItem('gc_ref_docs_'+(currentUser?currentUser.email:''))||'[]');
+  Array.from(input.files).forEach(function(f){
+    stored.unshift({name:f.name,ref:refId,date:new Date().toLocaleDateString('en-AU'),type:'Additional Doc'});
+  });
+  try{localStorage.setItem('gc_ref_docs_'+(currentUser?currentUser.email:''),JSON.stringify(stored));}catch(e){}
+  var adminNotifs=JSON.parse(localStorage.getItem('gc_gc_admin_notifs')||'[]');
+  adminNotifs.unshift({id:'n'+Date.now(),type:'document',icon:'📎',title:'Documents added to '+refId,sub:(currentUser?currentUser.name:'Partner')+' uploaded '+input.files.length+' file(s)',time:new Date().toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'}),unread:true});
+  try{localStorage.setItem('gc_gc_admin_notifs',JSON.stringify(adminNotifs));}catch(e){}
+  showToast('Document(s) uploaded successfully.','success');
+  closeModal();
+}
+
+// init chat after login
+var origLogin=doLogin;
+doLogin=function(){
+  origLogin();
+  if(currentUser){setTimeout(function(){initChat();},400);}
+};
+</script>
+</body></html>

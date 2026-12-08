@@ -1,0 +1,1631 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Gigi Care — Family Portal</title>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gigi Family">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#c9a84c">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%23c9a84c'/%3E%3Cpath d='M96 44 L148 90 L148 155 L115 155 L115 118 L77 118 L77 155 L44 155 L44 90 Z' fill='%23fff' opacity='.95'/%3E%3Ccircle cx='117' cy='68' r='16' fill='%23fff4d6'/%3E%3Cpath d='M117 60 C117 56 112 52 108 56 C104 60 108 66 117 74 C126 66 130 60 126 56 C122 52 117 56 117 60Z' fill='%23e53'/%3E%3C/svg%3E">
+<script>
+(function(){
+  var m={name:'Gigi Care Family',short_name:'Gigi Family',display:'standalone',orientation:'portrait',background_color:'#faf9f7',theme_color:'#c9a84c',start_url:location.href,icons:[{src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%23c9a84c'/%3E%3Cpath d='M96 44 L148 90 L148 155 L115 155 L115 118 L77 118 L77 155 L44 155 L44 90 Z' fill='%23fff' opacity='.95'/%3E%3Ccircle cx='117' cy='68' r='16' fill='%23fff4d6'/%3E%3Cpath d='M117 60 C117 56 112 52 108 56 C104 60 108 66 117 74 C126 66 130 60 126 56 C122 52 117 56 117 60Z' fill='%23e53'/%3E%3C/svg%3E",sizes:'192x192',type:'image/svg+xml'},{src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23c9a84c'/%3E%3Cpath d='M256 118 L394 240 L394 414 L306 414 L306 314 L206 314 L206 414 L118 414 L118 240 Z' fill='%23fff' opacity='.95'/%3E%3Cpath d='M312 180 C312 150 296 138 288 148 C280 138 264 150 264 180 C264 210 288 228 288 228 C288 228 312 210 312 180Z' fill='%23fff4d6'/%3E%3C/svg%3E",sizes:'512x512',type:'image/svg+xml'}]};
+  try{var b=new Blob([JSON.stringify(m)],{type:'application/json'});var u=URL.createObjectURL(b);var l=document.createElement('link');l.rel='manifest';l.href=u;document.head.appendChild(l);}catch(e){}
+})();
+</script>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="GC Family">
+<meta name="theme-color" content="#2a3550">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%232a3550'/%3E%3Ccircle cx='72' cy='68' r='16' fill='%23c9a84c' opacity='.8'/%3E%3Ccircle cx='108' cy='68' r='12' fill='%23c9a84c' opacity='.5'/%3E%3Cpath d='M44 115 Q72 95 100 115 Q108 90 136 115' stroke='%23c9a84c' stroke-width='4' fill='none' opacity='.7'/%3E%3Ctext x='90' y='150' font-size='18' text-anchor='middle' fill='%23c9a84c' font-family='Georgia,serif' font-weight='bold' letter-spacing='2'%3EFAMILY%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Nunito+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f7;--surface:#fff;--surface2:#f5f1eb;--surface3:#ede8df;--border:#e5dfd5;
+  --gold:#c9a84c;--gold2:#b8923a;--goldsft:#fdf3dc;
+  --sage:#6b9e70;--sagesft:#e8f5e9;
+  --blush:#f4ede3;--navy:#2a3550;--red:#d32f2f;
+  --text:#1e1a16;--text2:#5c5248;--text3:#9e8e80;--fg-muted:#9e8e80;
+  --r:14px;--rs:8px;--sh:0 2px 12px rgba(30,26,22,.07);--sh2:0 6px 32px rgba(30,26,22,.13);
+  --nh:60px;color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Nunito Sans',sans-serif;background:var(--bg);color:var(--text);font-size:15px;min-height:100vh;
+  padding-left:max(0px,env(safe-area-inset-left,0px));
+  padding-right:max(0px,env(safe-area-inset-right,0px));
+  padding-bottom:calc(var(--nh) + env(safe-area-inset-bottom,0px));}
+h1,h2,h3{font-family:'Bodoni Moda',serif}
+button{cursor:pointer;font-family:'Nunito Sans',sans-serif;-webkit-tap-highlight-color:transparent}
+input,select,textarea{font-family:'Nunito Sans',sans-serif}
+#auth{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;
+  background:linear-gradient(150deg,#fdf9f4,#f2e8d8)}
+.aw{width:100%;max-width:420px}
+.alogo{text-align:center;margin-bottom:24px}
+.amark{font-family:'Bodoni Moda',serif;font-size:28px;color:var(--text)}
+.amark em{color:var(--gold);font-style:italic}
+.asub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin-top:3px}
+.ac{background:var(--surface);border-radius:20px;padding:28px 24px;box-shadow:var(--sh2);border:1px solid var(--border)}
+.atabs{display:flex;border:1.5px solid var(--border);border-radius:var(--rs);overflow:hidden;margin-bottom:22px}
+.atab{flex:1;padding:11px;border:none;background:transparent;font-size:12px;font-weight:800;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--text3);transition:.18s}
+.atab.on{background:var(--gold);color:#fff}
+.f{margin-bottom:14px}
+.f label{display:block;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--text2);margin-bottom:5px}
+.f input,.f select,.f textarea{width:100%;border:1.5px solid var(--border);border-radius:var(--rs);
+  padding:11px 14px;font-size:14px;color:var(--text);background:#fff;transition:.18s;-webkit-appearance:none;appearance:none}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.15)}
+.bg{width:100%;padding:14px;border:none;border-radius:var(--rs);background:var(--gold);color:#fff;
+  font-size:13px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;transition:.18s}
+.bg:hover{background:var(--gold2)}
+.aerr{font-size:12px;color:var(--red);text-align:center;margin-top:8px;min-height:18px}
+.dhint{background:var(--surface2);border-radius:var(--rs);padding:10px 14px;font-size:12px;color:var(--text2);margin-top:12px;line-height:1.6}
+.dhint strong{color:var(--gold)}
+.ahint{text-align:center;font-size:12px;color:var(--text3);margin-top:12px}
+#app{display:none}
+.atop{background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;
+  justify-content:space-between;padding:0 20px;height:56px;position:sticky;top:env(safe-area-inset-top,0px);z-index:90}
+.tlogo{font-family:'Bodoni Moda',serif;font-size:18px;color:var(--text)}
+.tlogo em{color:var(--gold);font-style:italic}
+.tr{display:flex;align-items:center;gap:10px}
+.tname{font-size:12px;font-weight:700;color:var(--text2)}
+.tav{width:34px;height:34px;border-radius:50%;background:var(--gold);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.tlo{border:none;background:none;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);padding:6px 8px}
+.snav{background:var(--surface);border-bottom:1px solid var(--border);display:none;padding:0 20px;gap:0;overflow-x:auto}
+.snav::-webkit-scrollbar{display:none}
+.sb{flex-shrink:0;border:none;background:none;padding:13px 13px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--text3);border-bottom:2px solid transparent;transition:.15s;white-space:nowrap;cursor:pointer}
+.sb.on{color:var(--gold);border-bottom-color:var(--gold)}
+.bnav{position:fixed;bottom:0;left:0;right:0;padding-bottom:env(safe-area-inset-bottom,0px);
+  background:var(--surface);border-top:1px solid var(--border);display:flex;z-index:90;box-shadow:0 -2px 16px rgba(30,26,22,.06)}
+.bb{flex:1;border:none;background:none;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text3);transition:.15s;min-height:var(--nh)}
+.bb .ic{font-size:19px;line-height:1}
+.bb.on{color:var(--gold)}
+@media(min-width:700px){body{padding-bottom:0}.bnav{display:none}.snav{display:flex}}
+.pg{padding:20px max(20px,env(safe-area-inset-left,0px));max-width:900px;margin:0 auto}
+.ptitle{font-size:22px;color:var(--text);margin-bottom:18px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:14px;box-shadow:var(--sh)}
+.chd{font-size:14px;font-weight:800;color:var(--text);margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.st{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;text-align:center;box-shadow:var(--sh)}
+.stn{font-family:'Bodoni Moda',serif;font-size:28px;color:var(--gold);font-weight:600}
+.stl{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+.bdg{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:800;letter-spacing:.04em}
+.bg-g{background:var(--sagesft);color:#2e7d32}.bg-b{background:#e3f2fd;color:#1565c0}
+.bg-o{background:#fff3e0;color:#e65100}.bg-gld{background:var(--goldsft);color:var(--gold2)}
+.bg-r{background:#fdecea;color:var(--red)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:400px}
+th{padding:9px 12px;text-align:left;font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--text3);border-bottom:1px solid var(--border)}
+td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.wband{background:linear-gradient(135deg,#2a3550,#3a4d6e);border-radius:var(--r);padding:22px;color:#fff;margin-bottom:14px;position:relative;overflow:hidden}
+.wband::after{content:'🌸';position:absolute;right:14px;bottom:-8px;font-size:54px;opacity:.12}
+.wbt{font-size:11px;opacity:.6;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+.wbn{font-family:'Bodoni Moda',serif;font-size:21px;margin-bottom:3px}
+.wbr{font-size:13px;opacity:.75}
+.tl{padding-left:22px;position:relative}
+.tl::before{content:'';position:absolute;left:7px;top:0;bottom:0;width:2px;background:var(--border)}
+.tli{position:relative;margin-bottom:14px}
+.tld{position:absolute;left:-19px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid var(--surface)}
+.tlw{font-size:11px;color:var(--text3);margin-bottom:3px}
+.tlb{background:var(--surface);border:1px solid var(--border);border-radius:var(--rs);padding:12px 14px;box-shadow:var(--sh)}
+.tlc{font-size:12px;color:var(--gold);font-weight:800;margin-bottom:3px}
+.tlt{font-size:13px;color:var(--text2);line-height:1.6}
+.mdrow{display:flex;align-items:center;gap:7px;margin-top:5px}
+.mdd{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.mhappy{background:#4caf50}.mokay{background:#ff9800}.mlow{background:#ef5350}
+.mdt{font-size:12px;color:var(--text2)}
+.wgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
+.wday{text-align:center}
+.wdl{font-size:10px;color:var(--text3);margin-bottom:3px}
+.wb{height:30px;border-radius:4px;background:var(--surface2);border:1px solid var(--border)}
+.wb.good{background:#a5d6a7;border-color:#66bb6a}.wb.okay{background:#ffe082;border-color:#ffca28}.wb.wlow{background:#ef9a9a;border-color:#ef5350}
+.nc{background:var(--surface2);border-radius:var(--rs);padding:14px 16px;margin-bottom:10px}
+.nmeta{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:5px}
+.nauth{font-size:12px;font-weight:800;color:var(--gold)}
+.ndate{font-size:11px;color:var(--text3)}
+.ntxt{font-size:13px;color:var(--text);line-height:1.6}
+.msg-mine{text-align:right;margin-bottom:12px}
+.msg-theirs{text-align:left;margin-bottom:12px}
+.mb{display:inline-block;padding:9px 14px;font-size:13px;max-width:75%;line-height:1.5}
+.mb-mine{background:var(--gold);color:#fff;border-radius:14px 14px 2px 14px}
+.mb-theirs{background:var(--surface2);color:var(--text);border-radius:14px 14px 14px 2px}
+.mts{font-size:11px;color:var(--text3);margin-top:3px}
+.ir{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+.ir:last-child{border-bottom:none}
+.il{color:var(--text3);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.iv{color:var(--text);font-weight:600}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(30,26,22,.5);z-index:200;align-items:flex-end;justify-content:center}
+.modal-bg.on{display:flex}
+.modal{background:var(--surface);border-radius:20px 20px 0 0;padding:26px 22px;width:100%;max-width:580px;max-height:90vh;overflow-y:auto;box-shadow:var(--sh2)}
+@media(min-width:600px){.modal-bg{align-items:center;padding:20px}.modal{border-radius:20px}}
+.mhandle{width:38px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 16px}
+.mt{font-size:19px;margin-bottom:14px;color:var(--text)}
+.mfoot{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.bsec{padding:10px 16px;border:1.5px solid var(--border);border-radius:var(--rs);background:transparent;font-size:12px;font-weight:800;color:var(--text2);transition:.15s}
+.bsec:hover{border-color:var(--gold);color:var(--gold)}
+.bpr{padding:10px 20px;border:none;border-radius:var(--rs);background:var(--gold);color:#fff;font-size:12px;font-weight:800;transition:.15s}
+.bpr:hover{background:var(--gold2)}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.fg2{grid-template-columns:1fr}}
+#toast{position:fixed;bottom:calc(var(--nh) + env(safe-area-inset-bottom,0px) + 10px);left:50%;transform:translateX(-50%) translateY(16px);background:var(--text);color:#fff;padding:9px 18px;border-radius:var(--rs);font-size:13px;font-weight:700;opacity:0;transition:.3s;pointer-events:none;z-index:300;white-space:nowrap}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(min-width:700px){#toast{bottom:18px}}
+@media(max-width:420px){.pg{padding:14px}.card{padding:16px}.wband{padding:16px}}
+/* Star ratings */
+.stars{display:flex;gap:1px;margin-top:8px}.star{font-size:22px;cursor:pointer;color:#ddd;transition:.1s;line-height:1;user-select:none}.star.on{color:var(--gold)}
+/* Care goals progress */
+.gbar{background:var(--surface2);border-radius:20px;height:9px;overflow:hidden;margin-top:7px}.gbfill{height:100%;border-radius:20px}
+/* Emergency */
+.ecard{background:linear-gradient(135deg,#b71c1c,#c62828);border-radius:var(--r);padding:22px;color:#fff;margin-bottom:14px}
+/* Quick action row */
+.qarow{display:flex;gap:8px;margin-bottom:14px}
+.qab{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 8px;border:none;border-radius:var(--rs);font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;transition:.15s}
+.qab-red{background:#fdecea;color:#c62828}.qab-red:hover{background:#c62828;color:#fff}
+.qab-gld{background:var(--goldsft);color:var(--gold2)}.qab-gld:hover{background:var(--gold);color:#fff}
+/* World-class enhancements */
+@keyframes pgFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pg{animation:pgFade .28s ease}
+.card{transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:var(--sh2);transform:translateY(-2px)}
+.cavatar{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;color:#fff;flex-shrink:0;letter-spacing:-.01em}
+.atag{display:inline-flex;align-items:center;padding:3px 11px;border-radius:20px;font-size:11px;font-weight:700;background:var(--goldsft);color:var(--gold2);margin:2px}
+.atag-green{background:var(--sagesft);color:#2e7d32}
+.atag-blue{background:#e3f2fd;color:#1565c0}
+.wtrack-grid{display:grid;grid-template-columns:auto repeat(7,1fr);gap:4px;margin-top:10px;overflow-x:auto}
+.wtrack-label{font-size:11px;color:var(--text3);font-weight:700;padding:5px 8px 5px 0;white-space:nowrap;display:flex;align-items:center}
+.wtrack-cell{width:100%;aspect-ratio:1;border-radius:6px;border:1.5px solid var(--border);cursor:pointer;transition:.15s;background:var(--surface2);font-size:14px;display:flex;align-items:center;justify-content:center}
+.wtrack-cell.wgood{background:#a5d6a7;border-color:#66bb6a}
+.wtrack-cell.wokay{background:#ffe082;border-color:#ffca28}
+.wtrack-cell.wbad{background:#ef9a9a;border-color:#ef5350}
+.wtrack-day{text-align:center;font-size:9px;font-weight:800;text-transform:uppercase;color:var(--text3);padding-bottom:2px}
+.status-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:800;letter-spacing:.03em}
+.status-active{background:#e8f5e9;color:#2e7d32}
+.status-route{background:#fff3e0;color:#e65100}
+.status-done{background:var(--surface2);color:var(--text3)}
+</style>
+
+<div id="auth">
+  <div class="aw">
+    <div class="alogo">
+      <div style="font-size:28px;margin-bottom:4px">💛</div>
+      <div class="amark"><em>Gigi</em> Care</div>
+      <div class="asub">Family &amp; Client Portal</div>
+      <div style="margin-top:10px;font-size:13px;color:var(--text3);font-style:italic;font-family:'Bodoni Moda',serif">Your family is in caring hands</div>
+    </div>
+    <div class="ac">
+      <div class="atabs">
+        <button class="atab on" onclick="authTab('l')">Sign In</button>
+        <button class="atab" onclick="authTab('r')">Register</button>
+      </div>
+      <div id="lf">
+        <div class="f"><label>Email</label><input type="email" id="le" placeholder="your@email.com" autocomplete="email"></div>
+        <div class="f"><label>Password</label><input type="password" id="lp" placeholder="••••••••" autocomplete="current-password"></div>
+        <button class="bg" onclick="doLogin()">Sign In</button>
+        <div class="aerr" id="lerr"></div>
+        <div class="dhint">Demo: <strong>margaret.chen@example.com</strong> / <strong>family123</strong></div>
+      </div>
+      <div id="rf" style="display:none">
+        <div class="f"><label>Your Full Name</label><input type="text" id="rname" placeholder="e.g. James Wilson"></div>
+        <div class="f"><label>Relationship to Client</label>
+          <select id="rrel"><option value="">Select…</option>
+            <option>Son</option><option>Daughter</option><option>Spouse / Partner</option>
+            <option>Parent</option><option>Sibling</option><option>Legal Guardian</option><option>Client (Self)</option>
+          </select></div>
+        <div class="f"><label>Client Name (Loved One)</label><input type="text" id="rcl" placeholder="e.g. Dorothy Wilson"></div>
+        <div class="f"><label>Email</label><input type="email" id="rem" placeholder="your@email.com" autocomplete="email"></div>
+        <div class="f"><label>Password (min 6 chars)</label><input type="password" id="rpw" placeholder="••••••••" autocomplete="new-password"></div>
+        <div style="background:#f5f1eb;border-radius:var(--rs);padding:10px 13px;font-size:11px;color:var(--text2);margin-bottom:12px;line-height:1.6;border-left:3px solid var(--gold)">
+          <strong style="color:var(--text)">Privacy Collection Notice</strong><br>
+          Gigi Care (Precious Solace Pty Ltd, ABN 28 691 586 099) collects your personal information to provide home care services and communicate with you about your loved one's care. We handle your information in accordance with the <em>Privacy Act 1988</em> (Cth). Your information will not be disclosed to third parties without your consent, except as required by law.
+        </div>
+        <button class="bg" onclick="doRegister()">Create Account &amp; Accept Privacy Notice</button>
+        <div class="aerr" id="rerr"></div>
+        <div class="ahint">Account access is verified by Gigi Care before activation.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="app">
+  <div class="atop">
+    <div class="tlogo"><em>Gigi</em> Care</div>
+    <div class="tr">
+      <div class="tname" id="topName"></div>
+      <div class="tav" id="topAv">?</div>
+      <button id="switchClientBtn" class="tlo" onclick="showClientPicker(CU.clients)" style="display:none;background:var(--goldsft);color:var(--gold2);margin-right:4px" title="Switch client">⇄</button>
+      <button class="tlo" onclick="logout()">Out</button>
+    </div>
+  </div>
+  <div class="snav">
+    <button class="sb on" data-v="home" onclick="go('home')">Home</button>
+    <button class="sb" data-v="care" onclick="go('care')">Care Updates</button>
+    <button class="sb" data-v="wellness" onclick="go('wellness')">Wellness</button>
+    <button class="sb" data-v="schedule" onclick="go('schedule')">Schedule</button>
+    <button class="sb" data-v="notes" onclick="go('notes')">Family Notes</button>
+    <button class="sb" data-v="messages" onclick="go('messages')">Messages</button>
+    <button class="sb" data-v="docs" onclick="go('docs')">Documents</button>
+    <button class="sb" data-v="billing" onclick="go('billing')">Billing</button>
+    <button class="sb" data-v="goals" onclick="go('goals')">Care Goals</button>
+    <button class="sb" data-v="emergency" onclick="go('emergency')">Emergency</button>
+    <button class="sb" data-v="meds" onclick="go('meds')">💊 Medications</button>
+    <button class="sb" data-v="health" onclick="go('health')">❤️ Health</button>
+    <button class="sb" data-v="stories" onclick="go('stories')">📸 Stories</button>
+    <button class="sb" data-v="requests" onclick="go('requests')">✋ Requests</button>
+    <button class="sb" data-v="prefs" onclick="go('prefs')">Preferences</button>
+  </div>
+  <div class="pg" id="content"></div>
+  <nav class="bnav">
+    <button class="bb on" data-v="home" onclick="go('home')"><span class="ic">🏠</span><span>Home</span></button>
+    <button class="bb" data-v="care" onclick="go('care')"><span class="ic">❤️</span><span>Care</span></button>
+    <button class="bb" data-v="wellness" onclick="go('wellness')"><span class="ic">🌿</span><span>Wellness</span></button>
+    <button class="bb" data-v="messages" onclick="go('messages')"><span class="ic">💬</span><span>Messages</span></button>
+    <button class="bb" data-v="billing" onclick="go('billing')"><span class="ic">💳</span><span>Billing</span></button>
+    <button class="bb" data-v="stories" onclick="go('stories')"><span class="ic">📸</span><span>Stories</span></button>
+    <button class="bb" data-v="requests" onclick="go('requests')"><span class="ic">✋</span><span>Requests</span></button>
+  </nav>
+</div>
+
+<!-- Payment Modal -->
+<div class="modal-bg" id="payModal">
+  <div class="modal">
+    <div class="mhandle"></div>
+    <h3 class="mt">💳 Pay Invoice <span id="payInvId" style="color:var(--gold)"></span></h3>
+    <div id="payFormBody">
+      <div style="text-align:center;margin-bottom:18px">
+        <div style="font-family:'Bodoni Moda',serif;font-size:32px;color:var(--navy)" id="payAmount"></div>
+        <div style="font-size:12px;color:var(--text3);margin-top:3px">GST-free — Private home care services</div>
+      </div>
+      <div class="f">
+        <label>Payment Method</label>
+        <div style="display:flex;gap:10px;margin-top:4px">
+          <label style="flex:1;padding:12px;border:1.5px solid var(--border);border-radius:var(--rs);cursor:pointer;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;transition:.15s" id="payOptCard">
+            <input type="radio" name="payMethod" value="card" onchange="document.getElementById('cardFields').style.display='block';document.getElementById('bankFields').style.display='none';document.getElementById('payOptCard').style.borderColor='var(--gold)';document.getElementById('payOptBank').style.borderColor='var(--border)'">
+            💳 Card
+          </label>
+          <label style="flex:1;padding:12px;border:1.5px solid var(--border);border-radius:var(--rs);cursor:pointer;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;transition:.15s" id="payOptBank">
+            <input type="radio" name="payMethod" value="bank" onchange="document.getElementById('cardFields').style.display='none';document.getElementById('bankFields').style.display='block';document.getElementById('payOptBank').style.borderColor='var(--gold)';document.getElementById('payOptCard').style.borderColor='var(--border)'">
+            🏦 Bank Transfer
+          </label>
+        </div>
+      </div>
+      <div id="cardFields" style="display:none">
+        <div class="f">
+          <label>Card Details</label>
+          <div id="stripe-card-element" style="border:1.5px solid var(--border);border-radius:var(--rs);padding:12px 14px;background:#fff;min-height:44px"></div>
+          <div id="stripe-card-errors" style="color:var(--red);font-size:12px;margin-top:6px"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:8px;font-size:11px;color:var(--text3)">
+          <span>🔒</span><span>Secured by Stripe — your card details are never stored by Gigi Care</span>
+        </div>
+      </div>
+      <div id="bankFields" style="display:none">
+        <div style="background:var(--surface2);border-radius:var(--rs);padding:14px;font-size:13px;color:var(--text2);line-height:1.9">
+          <div style="font-weight:800;margin-bottom:6px">Bank Transfer Details</div>
+          <div>Account Name: <strong>Precious Solace Pty Ltd</strong></div>
+          <div>BSB: <strong>063-000</strong></div>
+          <div>Account: <strong>1234 5678</strong></div>
+          <div>Reference: <strong><span id="payInvRef"></span></strong></div>
+          <div style="margin-top:8px;font-size:12px;color:var(--text3)">Please use the invoice number as your payment reference. Allow 1-2 business days for processing.</div>
+        </div>
+      </div>
+      <div class="mfoot">
+        <button class="bsec" onclick="closeModal('payModal')">Cancel</button>
+        <button class="bpr" onclick="submitPayment()">Confirm Payment 💳</button>
+      </div>
+    </div>
+    <div id="payConfirmMsg" style="display:none;text-align:center;padding:20px 0">
+      <div style="font-size:48px;margin-bottom:12px">✅</div>
+      <div style="font-family:'Bodoni Moda',serif;font-size:20px;color:var(--navy);margin-bottom:8px">Payment Submitted</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.6">Thank you — a confirmation will be sent to your email.<br>Our team will process this within 1 business day.</div>
+      <button class="bpr" style="margin-top:18px" onclick="closeModal('payModal');go('billing')">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- Family Note Modal -->
+<div class="modal-bg" id="noteModal">
+  <div class="modal">
+    <div class="mhandle"></div>
+    <h3 class="mt">📝 Add Family Note</h3>
+    <div class="f"><label>Note</label>
+      <textarea id="ntxt" placeholder="Share observations, preferences, or updates with the care team…" style="min-height:100px"></textarea></div>
+    <div class="f"><label>Visibility</label>
+      <select id="nvis">
+        <option value="carers">Share with carers only</option>
+        <option value="all">Share with carers + admin</option>
+        <option value="private">Private (family only)</option>
+      </select></div>
+    <div class="mfoot">
+      <button class="bsec" onclick="closeModal('noteModal')">Cancel</button>
+      <button class="bpr" onclick="saveNote()">Save Note</button>
+    </div>
+  </div>
+</div>
+
+<!-- Message Modal -->
+<div class="modal-bg" id="msgModal">
+  <div class="modal">
+    <div class="mhandle"></div>
+    <h3 class="mt">💬 Message Care Team</h3>
+    <div class="f"><label>Message</label>
+      <textarea id="mtxt" placeholder="Ask a question or share an update with your care team…" style="min-height:100px"></textarea></div>
+    <div class="mfoot">
+      <button class="bsec" onclick="closeModal('msgModal')">Cancel</button>
+      <button class="bpr" onclick="sendMsg()">Send</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- Stripe loads on the live Netlify deployment; gracefully absent in preview -->
+<script>window.stripeInstance=null;</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+var DB={
+  get:function(k,d){try{var v=localStorage.getItem('gc_'+k);return v!==null?JSON.parse(v):d}catch(e){return d}},
+  set:function(k,v){
+    try{localStorage.setItem('gc_'+k,JSON.stringify(v))}catch(e){}
+    if(sb){try{sb.from('app_data').upsert({key:k,value:v,portal:'family',updated_at:new Date().toISOString()},{onConflict:'key'}).then(function(){}).catch(function(){});}catch(e){}}
+  }
+};
+
+function loadFromSupabase(){
+  if(!sb)return Promise.resolve();
+  return sb.from('app_data').select('key,value').eq('portal','family').then(function(r){
+    if(r.data&&r.data.length>0){
+      r.data.forEach(function(row){try{localStorage.setItem('gc_'+row.key,JSON.stringify(row.value));}catch(e){}});
+    }
+  }).catch(function(){});
+}
+
+// ── SUPABASE ────────────────────────────────────────────────
+var SB_URL='https://mcasfdvxuzcecfahjrym.supabase.co';
+var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1jYXNmZHZ4dXpjZWNmYWhqcnltIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ0MDAwNTYsImV4cCI6MjEwOTk3NjA1Nn0.IbeaKEB_R4z_7IbsaX2puyyhwjaFKpdZ5qVVwxAcM-c';
+var sb=null;
+try{sb=supabase.createClient(SB_URL,SB_KEY);}catch(e){console.warn('Supabase unavailable, running offline');}
+
+var SDB={
+  save:async function(table,data){
+    if(!sb)return;
+    try{var r=await sb.from(table).insert(data);if(r.error)console.warn('SB:',r.error.message);}catch(e){}
+  },
+  load:async function(table,filters){
+    if(!sb)return[];
+    try{
+      var q=sb.from(table).select('*');
+      if(filters){Object.entries(filters).forEach(function(kv){q=q.eq(kv[0],kv[1]);});}
+      var r=await q.order('created_at',{ascending:false}).limit(50);
+      return r.data||[];
+    }catch(e){return[];}
+  },
+  log:async function(email,role,action,entity,details){
+    if(!sb)return;
+    try{await sb.from('audit_log').insert({user_email:email,user_role:role,action:action,entity_type:entity,details:details});}catch(e){}
+  },
+  subscribe:function(table,email,cb){
+    if(!sb)return;
+    try{
+      var opts={event:'INSERT',schema:'public',table:table};
+      if(email)opts.filter='recipient_email=eq.'+email;
+      sb.channel('rt_'+table+'_'+Date.now()).on('postgres_changes',opts,function(p){cb(p.new);}).subscribe();
+    }catch(e){}
+  }
+};
+var stripeInstance=null;
+var stripeCardElement=null;
+var currentPayInvoice=null;
+try{if(typeof Stripe!=='undefined')stripeInstance=Stripe('pk_live_51UabzHRvrJb3k6U757gSLzbW2SywimZXaiFM8ag1qvDEdWJ8sUEbjHXHPWqrHPm2whHRfIBGmvZF6i0tv9ZoxwLH00Wrzs9do5');}catch(e){console.warn('Stripe not loaded');}
+
+var SEEDS=[
+  {email:'margaret.chen@example.com',password:'family123',name:'Margaret Chen',relation:'Daughter',
+   client:'Dorothy Chen',clientAge:82,suburb:'Brighton',package:'Comprehensive',hours:20,
+   carePlan:'Arthritis management, fall prevention, medication assistance, social engagement',
+   primaryCarer:'Amara Osei',phone:'0412 345 678'},
+  {email:'robert.okafor@example.com',password:'family123',name:'Robert Okafor',relation:'Son',
+   client:'Emmanuel Okafor',clientAge:78,suburb:'Doncaster',package:'Standard',hours:15,
+   carePlan:'Stroke recovery support, physiotherapy exercises, meal preparation, speech therapy',
+   primaryCarer:'Linh Nguyen',phone:'0423 456 789'},
+  {email:'sofia.papadopoulos@example.com',password:'family123',name:'Sofia Papadopoulos',relation:'Daughter',
+   client:'Eleni Papadopoulos',clientAge:85,suburb:'Oakleigh',package:'Premium Plus',hours:28,
+   carePlan:'Dementia care, personal hygiene, nutrition, wandering prevention, Greek language engagement',
+   primaryCarer:'Yianna Kostopoulos',phone:'0434 567 890'}
+];
+var LOGS={
+  'Dorothy Chen':[
+    {date:'2026-11-09',time:'09:00',carer:'Amara Osei',type:'Morning Care',mood:'happy',meds:true,
+     food:'Full breakfast — porridge, toast, orange juice',mob:'Walked to garden with frame, 15 min',
+     note:'Dorothy was in great spirits today! She talked about her grandchildren and enjoyed the sunshine in the garden. Medication taken on time. Appetite excellent.',
+     vitals:'BP 128/82 · HR 74 · SpO₂ 97%'},
+    {date:'2026-11-08',time:'09:15',carer:'Amara Osei',type:'Morning Care',mood:'okay',meds:true,
+     food:'Light breakfast — toast, tea',mob:'Limited today — left knee discomfort',
+     note:'Dorothy mentioned some left knee discomfort this morning. Assisted with gentle stretches. Resting comfortably by 10am. Will monitor tomorrow.',
+     vitals:'BP 132/85 · HR 78 · SpO₂ 96%'},
+    {date:'2026-11-07',time:'09:00',carer:'Hiromi Watanabe',type:'Morning Care',mood:'happy',meds:true,
+     food:'Full breakfast with fruit salad',mob:'Exercises completed — full routine',
+     note:'Dorothy completed her full morning routine independently with minimal assistance. Engaged in crossword puzzle after breakfast. Wonderful day.',
+     vitals:'BP 126/80 · HR 72 · SpO₂ 98%'}
+  ],
+  'Emmanuel Okafor':[
+    {date:'2026-11-09',time:'10:00',carer:'Linh Nguyen',type:'Therapy Session',mood:'okay',meds:true,
+     food:'Mid-morning snack — fruit, yoghurt',mob:'Physio exercises × 20 min',
+     note:'Emmanuel completed all physiotherapy exercises with good effort. Some fatigue towards the end. Blood pressure within acceptable range. Speech exercises also done.',
+     vitals:'BP 138/88 · HR 76 · SpO₂ 95%'},
+    {date:'2026-11-08',time:'10:15',carer:'Linh Nguyen',type:'Morning Visit',mood:'okay',meds:true,
+     food:'Full breakfast',mob:'Exercises partially completed',
+     note:'Emmanuel in slightly lower mood today, mentioned missing family. Called Robert to check in — helped lift spirits considerably.',
+     vitals:'BP 142/90 · HR 80 · SpO₂ 95%'}
+  ],
+  'Eleni Papadopoulos':[
+    {date:'2026-11-09',time:'08:30',carer:'Yianna Kostopoulos',type:'Morning Care',mood:'okay',meds:true,
+     food:'Full breakfast with favourite Greek yoghurt',mob:'Assisted walking indoors',
+     note:'Eleni recognised Sofia in the family photo and smiled — a beautiful moment. Engaged with Greek music during breakfast. Calm and settled throughout the visit.',
+     vitals:'BP 130/84 · HR 76 · SpO₂ 96%'},
+    {date:'2026-11-08',time:'08:45',carer:'Yianna Kostopoulos',type:'Morning Care',mood:'low',meds:true,
+     food:'Light — only half breakfast',mob:'Preferred to stay seated',
+     note:'Eleni was unsettled this morning, periods of confusion. Comfort techniques applied. Environment kept calm with low lighting and familiar music. Resting quietly by 10am.',
+     vitals:'BP 136/88 · HR 82 · SpO₂ 95%'},
+    {date:'2026-11-07',time:'09:00',carer:'Daniel Park',type:'Morning Care',mood:'happy',meds:true,
+     food:'Full breakfast',mob:'Short walk with assist',
+     note:'Wonderful morning — Eleni was very communicative and enjoyed looking at family photos. Participated in gentle hand exercises.',
+     vitals:'BP 128/82 · HR 74 · SpO₂ 97%'}
+  ]
+};
+var UPCOMING={
+  'Dorothy Chen':[
+    {date:'2026-11-10',day:'Mon',time:'09:00–11:00',carer:'Amara Osei',type:'Morning Care'},
+    {date:'2026-11-12',day:'Wed',time:'09:00–11:00',carer:'Amara Osei',type:'Morning Care'},
+    {date:'2026-11-14',day:'Fri',time:'09:00–12:00',carer:'Hiromi Watanabe',type:'Extended Care + Physio'}
+  ],
+  'Emmanuel Okafor':[
+    {date:'2026-11-10',day:'Mon',time:'10:00–12:00',carer:'Linh Nguyen',type:'Therapy Session'},
+    {date:'2026-11-13',day:'Thu',time:'10:00–12:00',carer:'Linh Nguyen',type:'Therapy Session'}
+  ],
+  'Eleni Papadopoulos':[
+    {date:'2026-11-10',day:'Mon',time:'08:30–12:00',carer:'Yianna Kostopoulos',type:'Morning Care'},
+    {date:'2026-11-11',day:'Tue',time:'08:30–12:00',carer:'Yianna Kostopoulos',type:'Morning Care'},
+    {date:'2026-11-12',day:'Wed',time:'08:30–12:00',carer:'Yianna Kostopoulos',type:'Morning Care'},
+    {date:'2026-11-14',day:'Fri',time:'08:30–14:00',carer:'Yianna Kostopoulos',type:'Extended Care'}
+  ]
+};
+var INVOICES={
+  'Dorothy Chen':[
+    {id:'INV-2026-108',period:'Oct 2026',hours:20,total:1900,status:'Pending',due:'18 Nov 2026'},
+    {id:'INV-2026-093',period:'Sep 2026',hours:20,total:1900,status:'Paid',due:'01 Oct 2026'}
+  ],
+  'Emmanuel Okafor':[
+    {id:'INV-2026-107',period:'Oct 2026',hours:15,total:1425,status:'Pending',due:'15 Nov 2026'},
+    {id:'INV-2026-092',period:'Sep 2026',hours:15,total:1425,status:'Paid',due:'01 Oct 2026'}
+  ],
+  'Eleni Papadopoulos':[
+    {id:'INV-2026-109',period:'Oct 2026',hours:28,total:2660,status:'Pending',due:'18 Nov 2026'},
+    {id:'INV-2026-094',period:'Sep 2026',hours:28,total:2660,status:'Paid',due:'01 Oct 2026'}
+  ]
+};
+var CU=null;
+function authTab(t){
+  document.querySelectorAll('.atab').forEach(function(b,i){b.classList.toggle('on',(t==='l'&&i===0)||(t==='r'&&i===1))});
+  document.getElementById('lf').style.display=t==='l'?'block':'none';
+  document.getElementById('rf').style.display=t==='r'?'block':'none';
+}
+function getUsers(){return SEEDS.concat(DB.get('familyAccounts',[]));}
+function doLogin(){
+  var e=document.getElementById('le').value.trim().toLowerCase();
+  var p=document.getElementById('lp').value;
+  var u=getUsers().find(function(x){return x.email.toLowerCase()===e&&x.password===p});
+  if(!u){document.getElementById('lerr').textContent='Invalid email or password.';return;}
+  loginAs(u);
+}
+function doRegister(){
+  var name=document.getElementById('rname').value.trim();
+  var rel=document.getElementById('rrel').value;
+  var cl=document.getElementById('rcl').value.trim();
+  var em=document.getElementById('rem').value.trim().toLowerCase();
+  var pw=document.getElementById('rpw').value;
+  if(!name||!rel||!cl||!em||!pw){document.getElementById('rerr').textContent='All fields required.';return;}
+  if(pw.length<6){document.getElementById('rerr').textContent='Password must be 6+ characters.';return;}
+  if(getUsers().find(function(x){return x.email.toLowerCase()===em})){document.getElementById('rerr').textContent='Email already registered.';return;}
+  var reg=DB.get('familyAccounts',[]);
+  var newU={email:em,password:pw,name:name,relation:rel,client:cl,clientAge:null,suburb:'',package:'Standard',hours:0,carePlan:'',primaryCarer:'Your Care Team',phone:''};
+  reg.push(newU);DB.set('familyAccounts',reg);loginAs(newU);
+}
+function loginAs(u){
+  // Normalise: support both old .client (string) and new .clients (array)
+  if(!u.clients){u.clients=u.client?[u.client]:[];}
+  if(!u.client&&u.clients.length)u.client=u.clients[0];
+  CU=u;DB.set('familySession',{user:u,ts:Date.now()});
+  try{var log=DB.get('gc_activityLog',[]);log.unshift({type:'login',portal:'family',name:u.name,email:u.email,ts:Date.now()});if(log.length>500)log=log.slice(0,500);DB.set('gc_activityLog',log);}catch(e){}
+  SDB.log(u.email,'family','login','session',{name:u.name,client:u.client});
+  SDB.subscribe('notifications',u.email,function(n){toast(n.title+(n.body?': '+n.body:''));});
+  SDB.subscribe('care_stories',null,function(s){if(s.client_name===CU.client){toast('New care story from '+s.carer_name+'! 💛');}});
+  SDB.subscribe('invoices',null,function(inv){
+    if(inv.family_email===CU.email||(inv.client_name&&CU.client&&inv.client_name===CU.client)){
+      toast('New invoice from Gigi Care: A$'+Number(inv.total||0).toLocaleString('en-AU',{minimumFractionDigits:2})+' — '+inv.invoice_number);
+      var list=INVOICES[CU.client]||[];
+      var exists=list.find(function(i){return i.id===inv.invoice_number;});
+      if(!exists){list.unshift({id:inv.invoice_number,period:inv.period_start||'',hours:0,total:inv.total||0,status:inv.status==='paid'?'Paid':'Pending',due:inv.due_date||''});}
+      INVOICES[CU.client]=list;
+    }
+  });
+  document.getElementById('auth').style.display='none';document.getElementById('app').style.display='block';
+  var init=u.name.split(' ').map(function(w){return w[0]}).join('').slice(0,2).toUpperCase();
+  document.getElementById('topAv').textContent=init;
+  document.getElementById('topName').textContent=u.name.split(' ')[0];
+  var sb=document.getElementById('switchClientBtn');
+  if(sb)sb.style.display=u.clients.length>1?'inline-flex':'none';
+  loadFromSupabase().then(function(){
+    if(u.clients.length>1){showClientPicker(u.clients);}else{go('home');}
+  }).catch(function(){
+    if(u.clients.length>1){showClientPicker(u.clients);}else{go('home');}
+  });
+}
+function showClientPicker(cls){
+  var html='<div class="auth-wrap" style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg)">'
+    +'<div style="max-width:400px;width:100%;padding:24px">'
+    +'<div style="text-align:center;margin-bottom:24px"><div style="font-size:36px">👥</div>'
+    +'<div style="font-family:\'Bodoni Moda\',serif;font-size:22px;font-weight:700;color:var(--navy);margin-top:8px">Whose care would you like to view?</div>'
+    +'<div style="font-size:13px;color:var(--fg-muted);margin-top:6px">Your account has access to multiple care recipients</div></div>';
+  cls.forEach(function(c){
+    html+='<button onclick="switchClient(\''+c+'\')" style="width:100%;margin-bottom:12px;padding:18px 20px;background:#fff;border:2px solid var(--gold);border-radius:14px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:14px;transition:.15s" onmouseover="this.style.background=\'#fffbf2\'" onmouseout="this.style.background=\'#fff\'">'
+      +'<div style="width:48px;height:48px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff;flex-shrink:0">'+c.split(' ').map(function(w){return w[0];}).join('').slice(0,2)+'</div>'
+      +'<div><div style="font-weight:800;font-size:15px;color:var(--navy)">'+c+'</div><div style="font-size:12px;color:var(--fg-muted);margin-top:2px">View care updates, schedule &amp; messages</div></div>'
+      +'<span style="margin-left:auto;font-size:20px;color:var(--gold)">›</span></button>';
+  });
+  html+='</div></div>';
+  document.body.insertAdjacentHTML('beforeend','<div id="clientPickerOverlay" style="position:fixed;inset:0;z-index:9999;background:var(--bg)">'+html+'</div>');
+}
+function switchClient(name){
+  var overlay=document.getElementById('clientPickerOverlay');
+  if(overlay)overlay.remove();
+  CU.client=name;
+  go('home');
+}
+function logout(){
+  DB.set('familySession',null);CU=null;
+  document.getElementById('app').style.display='none';document.getElementById('auth').style.display='flex';
+}
+function go(v){
+  document.querySelectorAll('.sb,.bb').forEach(function(el){el.classList.remove('on')});
+  document.querySelectorAll('[data-v="'+v+'"]').forEach(function(el){el.classList.add('on')});
+  var views={home:vHome,care:vCare,wellness:vWell,schedule:vSched,notes:vNotes,messages:vMsgs,docs:vDocs,billing:vBill,goals:vGoals,emergency:vEmergency,prefs:vPrefs,meds:vMeds,health:vHealth,stories:vStories,requests:vRequests};
+  try{document.getElementById('content').innerHTML=(views[v]||vHome)();}
+  catch(e){document.getElementById('content').innerHTML='<div class="card">Error: '+e.message+'</div>';}
+  window.scrollTo(0,0);
+}
+function myLogs(){return LOGS[CU.client]||[]}
+function myUpcoming(){return UPCOMING[CU.client]||[]}
+function moodC(m){return m==='happy'?'mhappy':m==='okay'?'mokay':'mlow'}
+function moodL(m){return m==='happy'?'Happy & engaged':m==='okay'?'Calm, settled':'Low — monitoring'}
+function moodE(m){return m==='happy'?'😊':m==='okay'?'😐':'😔'}
+function vHome(){
+  var logs=myLogs();var up=myUpcoming().slice(0,2);var _td=new Date();var _tds=_td.getFullYear()+'-'+(''+((_td.getMonth()+1))).padStart(2,'0')+'-'+(''+_td.getDate()).padStart(2,'0');var todayL=logs.filter(function(l){return l.date===_tds});
+  var _days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];var _months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var _todayStr=_days[_td.getDay()]+', '+_td.getDate()+' '+_months[_td.getMonth()]+' '+_td.getFullYear();
+  var html='<div class="wband">'
+    +'<div class="wbt">'+_todayStr+'</div>'
+    +'<div class="wbn">Hello, '+CU.name.split(' ')[0]+' 🌸</div>'
+    +'<div class="wbr">'+CU.client+' is in caring hands</div></div>';
+  var _nx=myUpcoming()[0];
+  if(_nx){
+    var _nxParts=_nx.time.split('-');var _nxStart=(_nxParts[0]||'').trim();
+    var _nxMs=new Date(_nx.date+'T'+_nxStart+':00')-new Date();
+    var _ctd=_nxMs<0?'Now':(_nxMs<3600000?(Math.floor(_nxMs/60000)+'m away'):(_nxMs<86400000?(Math.floor(_nxMs/3600000)+'h '+Math.floor((_nxMs%3600000)/60000)+'m away'):(Math.floor(_nxMs/86400000)+' days')));
+    var _nxVitals=VITALS_SEEDS[CU.client]&&VITALS_SEEDS[CU.client][0];
+    html+='<div style="background:linear-gradient(135deg,var(--navy),#3a4d6e);color:#fff;border-radius:var(--r);padding:18px 20px;margin-bottom:14px;position:relative;overflow:hidden">'
+      +'<div style="position:absolute;top:-20px;right:-20px;width:100px;height:100px;border-radius:50%;background:rgba(201,168,76,.08)"></div>'
+      +'<div style="font-size:10px;text-transform:uppercase;letter-spacing:.12em;opacity:.55;margin-bottom:8px">Next Scheduled Visit</div>'
+      +'<div style="display:flex;align-items:flex-start;justify-content:space-between">'
+      +'<div><div style="font-family:\'Bodoni Moda\',serif;font-size:18px;font-weight:600;line-height:1.2">'+_nx.carer+'</div>'
+      +'<div style="font-size:12px;opacity:.7;margin-top:5px">'+_nx.day+' '+_nx.date.slice(5).replace('-','/')+' · '+_nx.time+'</div>'
+      +'<div style="margin-top:9px"><span style="display:inline-block;background:rgba(201,168,76,.22);color:var(--gold);border-radius:16px;padding:3px 11px;font-size:11px;font-weight:800">'+_nx.type+'</span></div></div>'
+      +'<div style="text-align:right;flex-shrink:0;margin-left:14px">'
+      +'<div style="font-family:\'Bodoni Moda\',serif;font-size:28px;font-weight:600;color:var(--gold);line-height:1">'+_ctd+'</div>'
+      +'<div style="font-size:10px;opacity:.5;text-transform:uppercase;letter-spacing:.07em;margin-top:4px">until care</div>'
+      +'</div></div>'
+      +(_nxVitals?'<div style="margin-top:12px;border-top:1px solid rgba(255,255,255,.12);padding-top:10px;display:flex;gap:16px"><span style="font-size:12px;opacity:.6">Last reading:</span><span style="font-size:12px;color:var(--gold)">BP '+_nxVitals.bp+'</span><span style="font-size:12px;color:var(--gold)">HR '+_nxVitals.pulse+' bpm</span><span style="font-size:12px;color:var(--gold)">O₂ '+_nxVitals.o2+'%</span></div>':'')
+      +'</div>';
+  }
+  html+='<div class="g3" style="margin-bottom:14px">'
+    +'<div class="st"><div class="stn">'+logs.length+'</div><div class="stl">Visits this month</div></div>'
+    +'<div class="st"><div class="stn">'+CU.hours+'</div><div class="stl">Support hrs/month</div></div>'
+    +'<div class="st"><div class="stn" style="font-size:20px">'+CU.primaryCarer.split(' ')[0]+'</div><div class="stl">Primary carer</div></div>'
+    +'</div>';
+  html+='<div class="qarow">'
+    +'<button class="qab qab-red" onclick="go(\'emergency\')">🚨 Emergency Info</button>'
+    +'<button class="qab qab-gld" onclick="go(\'goals\')">🎯 Care Goals</button>'
+    +'</div>';
+  if(todayL.length>0){
+    var l=todayL[0];
+    var carerInit=l.carer.split(' ').map(function(w){return w[0]}).join('').slice(0,2).toUpperCase();
+    var avatarColors=['#c9a84c','#6b9e70','#2a3550','#b8923a','#5b7fa6'];
+    var aColor=avatarColors[l.carer.charCodeAt(0)%avatarColors.length];
+    var shiftStatus=l.mood!=='low'?'<span class="status-pill status-active">● Care in progress</span>':'<span class="status-pill status-done">● Shift complete</span>';
+    html+='<div class="card" style="border-left:4px solid var(--gold)">'
+      +'<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">'
+      +'<div class="chd" style="margin:0">✅ Today\'s Care</div>'
+      +shiftStatus+'</div>'
+      +'<div style="display:flex;align-items:center;gap:14px;margin-bottom:12px">'
+      +'<div class="cavatar" style="background:'+aColor+'">'+carerInit+'</div>'
+      +'<div><div style="font-size:15px;font-weight:800;color:var(--text)">'+l.carer+'</div>'
+      +'<div style="font-size:12px;color:var(--text3);margin-top:2px">'+l.time+' · '+l.type+'</div>'
+      +'<div class="mdrow" style="margin-top:5px"><div class="mdd '+moodC(l.mood)+'"></div><span class="mdt">'+moodE(l.mood)+' '+moodL(l.mood)+'</span></div></div></div>'
+      +'<div style="font-size:13px;color:var(--text2);line-height:1.6;border-top:1px solid var(--border);padding-top:10px">'+l.note+'</div>'
+      +(l.vitals?'<div style="margin-top:8px;font-size:12px;color:var(--text3);background:var(--surface2);border-radius:var(--rs);padding:7px 10px">📊 '+l.vitals+'</div>':'')
+      +'<div style="margin-top:10px;font-size:12px;color:var(--text3)">'+CU.client+' is in great hands today 💛</div>'
+      +'</div>';
+  }
+  html+='<div class="card"><div class="chd">📅 Upcoming Visits</div>';
+  if(up.length>0){
+    up.forEach(function(s){
+      html+='<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)">'
+        +'<div><div style="font-size:13px;font-weight:800">'+s.day+' '+s.date.slice(5).replace('-','/')+'</div>'
+        +'<div style="font-size:12px;color:var(--text3)">'+s.time+' · '+s.carer+'</div></div>'
+        +'<span class="bdg bg-gld">'+s.type+'</span></div>';
+    });
+  } else {html+='<div style="font-size:13px;color:var(--text3)">No upcoming visits scheduled.</div>';}
+  html+='</div>';
+  html+='<div class="card"><div class="chd">⚡ Quick Actions</div>'
+    +'<div style="display:flex;flex-wrap:wrap;gap:10px">'
+    +'<button class="bpr" style="padding:9px 16px;border-radius:var(--rs)" onclick="go(\'care\')">📋 View Care Notes</button>'
+    +'<button class="bpr" style="padding:9px 16px;border-radius:var(--rs)" onclick="document.getElementById(\'noteModal\').classList.add(\'on\')">📝 Add Family Note</button>'
+    +'<button class="bpr" style="padding:9px 16px;border-radius:var(--rs)" onclick="document.getElementById(\'msgModal\').classList.add(\'on\')">💬 Message Team</button>'
+    +'</div></div>';
+  // ── CARE STORIES FEED ──
+  var allStories=DB.get('gc_careStories',[]);
+  var myStories=allStories.filter(function(s){return s.client===CU.client&&s.shared;}).slice(0,3);
+  html+='<div class="card" style="margin-bottom:14px">';
+  html+='<div class="chd" style="margin-bottom:12px">📖 Care Stories</div>';
+  if(myStories.length===0){
+    html+='<div style="text-align:center;padding:16px 8px;color:var(--text3);font-size:13px;line-height:1.6">No stories yet — your care team will share updates after each visit 💛</div>';
+  } else {
+    myStories.forEach(function(s){
+      var moodE=s.mood==='happy'?'😊':s.mood==='okay'?'😐':'😟';
+      var carerInit=(s.carer||'C').split(' ').map(function(w){return w[0];}).join('').slice(0,2).toUpperCase();
+      var sKey='story_expand_'+s.id;
+      var expanded=DB.get(sKey,false);
+      html+='<div style="padding:12px 0;border-bottom:1px solid var(--border)">'
+        +'<div style="display:flex;align-items:flex-start;gap:12px">'
+        +'<div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--navy),#3a4d6e);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0">'+carerInit+'</div>'
+        +'<div style="flex:1;min-width:0">'
+        +'<div style="font-size:13px;font-weight:800">'+s.carer+'</div>'
+        +'<div style="font-size:11.5px;color:var(--text3)">'+s.date+' · '+moodE+'</div>'
+        +'<div style="font-size:13px;color:var(--text);margin-top:5px;line-height:1.6">'+(expanded?s.story:s.story.slice(0,120)+(s.story.length>120?'…':''))+'</div>'
+        +(s.story.length>120?'<button onclick="var k=\'story_expand_'+s.id+'\';var DB=window._DB||DB;DB.set(k,!DB.get(k,false));go(\'home\')" style="border:none;background:none;color:var(--navy);font-size:12px;font-weight:700;cursor:pointer;padding:4px 0">'+(expanded?'Show less':'Read more')+'</button>':'')
+        +'</div></div></div>';
+    });
+  }
+  html+='</div>';
+  // ── GOALS WIDGET ──
+  var allGoals=DB.get('gc_clientGoals',[]);
+  var myGoals=allGoals.filter(function(g){return g.client===CU.client&&g.status==='Active';}).slice(0,3);
+  html+='<div class="card" style="margin-bottom:14px">';
+  html+='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">';
+  html+='<div class="chd" style="margin:0">🎯 '+CU.client.split(' ')[0]+'\'s Goals</div>';
+  html+='<button onclick="go(\'goals\')" style="border:none;background:none;color:var(--navy);font-size:12px;font-weight:700;cursor:pointer">View all →</button>';
+  html+='</div>';
+  if(myGoals.length===0){
+    html+='<div style="font-size:13px;color:var(--text3)">Goals being set by your care coordinator.</div>';
+  } else {
+    myGoals.forEach(function(g){
+      var pCol=g.progress>=70?'#2d7a4a':g.progress>=40?'#c47a1a':'#b83232';
+      html+='<div style="margin-bottom:10px">'
+        +'<div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px">'
+        +'<span style="font-weight:700;color:var(--text)">'+g.desc.slice(0,55)+(g.desc.length>55?'…':'')+'</span>'
+        +'<span style="font-weight:800;color:'+pCol+'">'+g.progress+'%</span>'
+        +'</div>'
+        +'<div style="height:7px;background:var(--border);border-radius:3px;overflow:hidden">'
+        +'<div style="height:100%;width:'+g.progress+'%;background:'+pCol+';border-radius:3px;transition:.5s"></div></div>'
+        +'</div>';
+    });
+  }
+  html+='</div>';
+  // ── TRUST SCORE WIDGET ──
+  var trustSeed={'Margaret Chen':88,'Robert Walsh':71,'Dorothy James':54};
+  var trustScore=trustSeed[CU.client]||75;
+  var tCol=trustScore>=80?'#2d7a4a':trustScore>=60?'#c47a1a':'#b83232';
+  var tLabel=trustScore>=80?'Excellent':trustScore>=60?'Good':'Needs Attention';
+  html+='<div class="card" style="margin-bottom:14px;cursor:pointer" onclick="showToast(\'Care quality score based on carer punctuality, stories shared, and your survey responses.\')">'
+    +'<div style="display:flex;align-items:center;justify-content:space-between">'
+    +'<div>'
+    +'<div class="chd" style="margin:0">💚 Your Care Quality Score</div>'
+    +'<div style="font-size:12px;color:var(--text3);margin-top:3px">Tap to see breakdown</div>'
+    +'</div>'
+    +'<div style="text-align:center">'
+    +'<div style="font-size:36px;font-weight:900;color:'+tCol+';line-height:1">'+trustScore+'</div>'
+    +'<div style="font-size:11px;font-weight:800;color:'+tCol+'">'+tLabel+'</div>'
+    +'</div></div>'
+    +'<div style="height:7px;background:var(--border);border-radius:3px;margin-top:10px;overflow:hidden">'
+    +'<div style="height:100%;width:'+trustScore+'%;background:'+tCol+';border-radius:3px"></div></div>'
+    +'</div>';
+  var surveyKey='survey_'+CU.email+'_'+CU.client;var lastSurvey=DB.get(surveyKey,0);
+  if(Date.now()-lastSurvey>30*24*3600*1000){
+    var sRating=DB.get('surveyDraft_'+CU.email,0);
+    html+='<div class="card" id="surveyCard" style="border:2px solid var(--gold)">'
+      +'<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">'
+      +'<div class="chd" style="margin:0">⭐ How is '+CU.client+'\'s care?</div>'
+      +'<button onclick="dismissSurvey()" style="border:none;background:none;font-size:22px;color:var(--text3);cursor:pointer;line-height:1;padding:0">×</button></div>'
+      +'<div style="font-size:13px;color:var(--text3);margin-bottom:10px">Share your feedback — it helps us deliver the best possible care for '+CU.client+'.</div>'
+      +'<div class="stars" id="surveyStar">';
+    for(var si=1;si<=5;si++){html+='<span class="star'+(si<=sRating?' on':'')+'" onclick="setSurveyRating('+si+')">★</span>';}
+    html+='</div>'
+      +'<textarea id="surveyComment" placeholder="Tell us more (optional)…" style="width:100%;border:1.5px solid var(--border);border-radius:var(--rs);padding:9px 12px;font-size:13px;font-family:inherit;margin-top:10px;min-height:60px;resize:vertical"></textarea>'
+      +'<div style="display:flex;gap:8px;margin-top:10px">'
+      +'<button onclick="submitSurvey()" class="bpr" style="flex:1">Submit Feedback</button>'
+      +'<button onclick="dismissSurvey()" class="bsec">Not now</button>'
+      +'</div></div>';
+  }
+  return html;
+}
+function getActivityTags(l){
+  var tags=[];
+  if(l.type) tags.push(l.type);
+  if(l.mob&&l.mob.toLowerCase().indexOf('walk')>=0) tags.push('Walking');
+  if(l.mob&&l.mob.toLowerCase().indexOf('exercise')>=0) tags.push('Exercise');
+  if(l.mob&&l.mob.toLowerCase().indexOf('physio')>=0) tags.push('Physio');
+  if(l.food) tags.push('Meals');
+  if(l.meds) tags.push('Medication');
+  if(l.note&&l.note.toLowerCase().indexOf('shower')>=0) tags.push('Personal Care');
+  if(l.note&&l.note.toLowerCase().indexOf('garden')>=0) tags.push('Outdoors');
+  if(l.note&&l.note.toLowerCase().indexOf('music')>=0) tags.push('Music');
+  if(l.note&&l.note.toLowerCase().indexOf('puzzle')>=0) tags.push('Cognitive');
+  if(l.note&&l.note.toLowerCase().indexOf('photo')>=0) tags.push('Social');
+  return tags.slice(0,5);
+}
+function vCare(){
+  var logs=myLogs();
+  var html='<h2 class="ptitle">Care Updates — '+CU.client+'</h2>';
+  if(logs.length>0){
+    var happyCount=logs.filter(function(l){return l.mood==='happy';}).length;
+    var moodPct=Math.round(happyCount/logs.length*100);
+    var ratingsRaw=logs.map(function(l,idx){var rKey='visitRating_'+CU.client.replace(/ /g,'_')+'_'+l.date;return DB.get(rKey,0);}).filter(function(r){return r>0;});
+    var avgRating=ratingsRaw.length>0?(ratingsRaw.reduce(function(a,b){return a+b;},0)/ratingsRaw.length).toFixed(1):null;
+    var lastLog=logs[0];var daysSinceLast=Math.floor((new Date()-new Date(lastLog.date+' '+lastLog.time))/86400000);
+    html+='<div style="background:linear-gradient(135deg,var(--navy),#1f2d44);color:#fff;border-radius:var(--r);padding:16px 18px;margin-bottom:14px">'
+      +'<div style="font-size:10px;text-transform:uppercase;letter-spacing:.12em;opacity:.55;margin-bottom:10px">Care Summary</div>'
+      +'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px">'
+      +'<div style="text-align:center"><div style="font-family:\'Bodoni Moda\',serif;font-size:28px;font-weight:600;color:var(--gold);line-height:1">'+logs.length+'</div><div style="font-size:10px;opacity:.55;text-transform:uppercase;letter-spacing:.06em;margin-top:3px">Visits</div></div>'
+      +'<div style="text-align:center;border-left:1px solid rgba(255,255,255,.12);border-right:1px solid rgba(255,255,255,.12)"><div style="font-family:\'Bodoni Moda\',serif;font-size:28px;font-weight:600;color:var(--gold);line-height:1">'+moodPct+'%</div><div style="font-size:10px;opacity:.55;text-transform:uppercase;letter-spacing:.06em;margin-top:3px">Happy</div></div>'
+      +'<div style="text-align:center"><div style="font-family:\'Bodoni Moda\',serif;font-size:28px;font-weight:600;color:var(--gold);line-height:1">'+(avgRating?'★ '+avgRating:'—')+'</div><div style="font-size:10px;opacity:.55;text-transform:uppercase;letter-spacing:.06em;margin-top:3px">Rating</div></div>'
+      +'</div>'
+      +'<div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;opacity:.65">Last visit: '+lastLog.date+' · '+(daysSinceLast===0?'today':daysSinceLast===1?'yesterday':daysSinceLast+' days ago')+'</div>'
+      +'</div>';
+  }
+  var profiles=DB.get('gc_carerProfiles',[]);var assignedCarer=CU.primaryCarer;var profile=profiles.find(function(p){return p.name===assignedCarer;});
+  if(profile){var pInit=assignedCarer.split(' ').map(function(w){return w[0]}).join('').slice(0,2).toUpperCase();var aColors=['#8B5CF6','#EC4899','#0EA5E9','#c9a84c','#6b9e70'];var pColor=aColors[assignedCarer.charCodeAt(0)%aColors.length];html+='<div class="card" style="border:2px solid var(--goldsft);background:linear-gradient(135deg,var(--goldsft),#fff);margin-bottom:16px"><div style="display:flex;align-items:center;gap:14px"><div style="width:56px;height:56px;border-radius:50%;background:'+pColor+';display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;color:#fff;flex-shrink:0">'+pInit+'</div><div><div style="font-size:16px;font-weight:800;color:var(--navy)">'+assignedCarer+'</div><div style="font-size:12px;color:var(--gold2);font-weight:700;margin-top:2px">'+(profile.jobTitle||'Dedicated Carer')+(profile.experience?' · '+profile.experience:'')+'</div><div style="font-size:13px;color:var(--text2);margin-top:5px;line-height:1.5">'+(profile.bio||'Your dedicated, trusted carer committed to providing the highest quality care.')+'</div></div></div></div>';}else{html+='<div class="card" style="display:flex;align-items:center;gap:14px;margin-bottom:16px"><div style="width:48px;height:48px;border-radius:50%;background:var(--goldsft);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">👤</div><div><div style="font-weight:800;color:var(--navy)">'+assignedCarer+'</div><div style="font-size:12px;color:var(--text3);margin-top:3px">Your dedicated carer will be introduced here once your schedule is confirmed.</div></div></div>';}
+  if(!logs.length) return html+'<div class="card" style="text-align:center;padding:36px"><div style="font-size:36px">❤️</div><div style="font-weight:800;margin-top:10px">No visits recorded yet</div><div style="font-size:13px;color:var(--text3);margin-top:6px">Care diary entries will appear here after each visit.</div></div>';
+  html+='<div class="tl">';
+  logs.forEach(function(l,idx){
+    var carerInit=l.carer.split(' ').map(function(w){return w[0]}).join('').slice(0,2).toUpperCase();
+    var aColor=['#c9a84c','#6b9e70','#2a3550','#b8923a','#5b7fa6'][l.carer.charCodeAt(0)%5];
+    var tags=getActivityTags(l);
+    var rKey='visitRating_'+CU.client.replace(/ /g,'_')+'_'+l.date;var rVal=DB.get(rKey,0);
+    var noteId='note_expand_'+idx;
+    html+='<div class="tli"><div class="tld"></div>'
+      +'<div class="tlw">'+l.date+' · '+l.time+'</div>'
+      +'<div class="tlb">'
+      +'<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">'
+      +'<div class="cavatar" style="background:'+aColor+';width:36px;height:36px;font-size:13px">'+carerInit+'</div>'
+      +'<div><div class="tlc" style="margin:0">'+l.carer+'</div>'
+      +'<div class="mdrow" style="margin-top:3px"><div class="mdd '+moodC(l.mood)+'"></div><span class="mdt">'+moodE(l.mood)+' '+moodL(l.mood)+'</span></div></div></div>'
+      +(tags.length>0?'<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px">'+tags.map(function(t){return '<span class="atag">'+t+'</span>';}).join('')+'</div>':'')
+      +'<div style="margin-top:4px;display:flex;align-items:center;gap:10px"><div class="stars" id="sr_'+l.date+'">';
+    for(var s=1;s<=5;s++){html+='<span class="star'+(s<=rVal?' on':'')+'" onclick="rateVisit(\''+rKey+'\','+s+',\'sr_'+l.date+'\')">★</span>';}
+    html+='</div><span style="font-size:11px;color:var(--text3)">'+(rVal>0?'★ '+rVal+'/5 — Thank you':'Tap to rate this visit')+'</span></div>'
+      +'<div id="'+noteId+'" style="display:none;margin-top:10px;border-top:1px solid var(--border);padding-top:10px">'
+      +'<div class="tlt">'+l.note+'</div>';
+    if(l.food) html+='<div style="margin-top:7px;font-size:12px;color:var(--text3)">🍽 '+l.food+'</div>';
+    if(l.mob) html+='<div style="font-size:12px;color:var(--text3)">🚶 '+l.mob+'</div>';
+    if(l.meds) html+='<div style="font-size:12px;color:var(--sage)">💊 Medications taken on time</div>';
+    if(l.vitals) html+='<div style="font-size:11px;color:var(--text3);font-family:monospace;margin-top:6px;background:var(--surface2);border-radius:4px;padding:5px 8px">'+l.vitals+'</div>';
+    html+='</div>'
+      +'<button onclick="var e=document.getElementById(\''+noteId+'\');var open=e.style.display!==\'none\'&&e.style.display!==\'\';e.style.display=open?\'none\':\'block\';this.textContent=open?\'View full notes ▾\':\'Hide notes ▴\'" style="margin-top:8px;background:none;border:none;font-size:12px;color:var(--gold);font-weight:700;cursor:pointer;padding:0">View full notes ▾</button>'
+      +'</div></div>';
+  });
+  return html+'</div>';
+}
+function wellCycle(key){var v=DB.get(key,'');var n=v===''?'good':v==='good'?'okay':v==='okay'?'bad':'';DB.set(key,n);go('wellness');}
+function wellEmoji(v){return v==='good'?'😊':v==='okay'?'😐':v==='bad'?'😔':'';}
+function vWell(){
+  var logs=myLogs();
+  var days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var today=new Date();var wdays=[];
+  for(var i=6;i>=0;i--){var d=new Date(today);d.setDate(today.getDate()-i);wdays.push(d);}
+  var mmap={};logs.forEach(function(l){mmap[l.date]=l.mood});
+  var metrics=['Sleep','Appetite','Mood','Mobility'];
+  var html='<h2 class="ptitle">Wellness — '+CU.client+'</h2>';
+  html+='<div class="card"><div class="chd">📊 Weekly Wellness Tracker</div>'
+    +'<div style="font-size:12px;color:var(--text3);margin-bottom:12px">Tap any cell to log — 😊 Great · 😐 Okay · 😔 Low</div>'
+    +'<div class="wtrack-grid">'
+    +'<div></div>';
+  wdays.forEach(function(d){html+='<div class="wtrack-day">'+days[d.getDay()]+'<br><span style="font-size:9px">'+d.getDate()+'</span></div>';});
+  metrics.forEach(function(metric){
+    html+='<div class="wtrack-label">'+metric+'</div>';
+    wdays.forEach(function(d){
+      var ds=d.toISOString().slice(0,10);
+      var key='wellness_'+CU.client.replace(/ /g,'_')+'_'+metric+'_'+ds;
+      var val=DB.get(key,'');
+      var cls=val==='good'?'wgood':val==='okay'?'wokay':val==='bad'?'wbad':'';
+      html+='<div class="wtrack-cell '+cls+'" onclick="wellCycle(\''+key+'\')" title="'+metric+' — '+ds+'">'+(val?wellEmoji(val):'')+'</div>';
+    });
+  });
+  html+='</div>'
+    +'<div style="margin-top:10px;font-size:11px;color:var(--text3)">Tap to cycle: empty → 😊 Great → 😐 Okay → 😔 Low → empty</div>'
+    +'</div>';
+  html+='<div class="card"><div class="chd">😊 Mood This Week</div>'
+    +'<div class="wgrid">';
+  wdays.forEach(function(d){
+    var ds=d.toISOString().slice(0,10);var m=mmap[ds];
+    var cls=m==='happy'?'good':m==='okay'?'okay':m==='low'?'wlow':'';
+    html+='<div class="wday"><div class="wdl">'+days[d.getDay()]+'</div>'
+      +'<div class="wb '+cls+'" title="'+ds+(m?' — '+moodL(m):'')+'"></div></div>';
+  });
+  html+='</div>'
+    +'<div style="display:flex;gap:14px;margin-top:10px;flex-wrap:wrap">'
+    +'<div class="mdrow"><div class="mdd mhappy"></div><span class="mdt">Happy ('+logs.filter(function(l){return l.mood==='happy'}).length+')</span></div>'
+    +'<div class="mdrow"><div class="mdd mokay"></div><span class="mdt">Calm ('+logs.filter(function(l){return l.mood==='okay'}).length+')</span></div>'
+    +'<div class="mdrow"><div class="mdd mlow"></div><span class="mdt">Low ('+logs.filter(function(l){return l.mood==='low'}).length+')</span></div>'
+    +'</div></div>';
+  html+='<div class="g2">'
+    +'<div class="card"><div class="chd">💊 Medication Adherence</div>'
+    +'<div style="text-align:center;padding:14px 0"><div class="stn" style="color:var(--sage)">100%</div>'
+    +'<div class="stl">On-time adherence</div></div>'
+    +'<div style="font-size:12px;color:var(--text3);text-align:center">All '+logs.length+' recorded visits</div></div>'
+    +'<div class="card"><div class="chd">🍽 Nutrition Log</div>'
+    +'<div style="font-size:13px;color:var(--text2);line-height:1.8">'
+    +logs.map(function(l){return '<div>'+l.date.slice(5)+' — '+l.food+'</div>'}).join('')
+    +'</div></div></div>';
+  html+='<div class="card"><div class="chd">📊 Summary</div><div class="g3">'
+    +'<div style="text-align:center"><div class="stn">'+logs.length+'</div><div class="stl">Total visits</div></div>'
+    +'<div style="text-align:center"><div class="stn" style="color:var(--sage)">'+logs.filter(function(l){return l.meds}).length+'</div><div class="stl">Meds on time</div></div>'
+    +'<div style="text-align:center"><div class="stn" style="color:#1565c0">'+logs.filter(function(l){return l.mood==='happy'}).length+'</div><div class="stl">Great days</div></div>'
+    +'</div></div>';
+  return html;
+}
+function vSched(){
+  var up=myUpcoming();
+  var html='<h2 class="ptitle">Care Schedule — '+CU.client+'</h2>'
+    +'<div class="card"><div class="chd">📅 Upcoming Visits</div>';
+  if(up.length>0){
+    up.forEach(function(s){
+      html+='<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)">'
+        +'<div><div style="font-size:14px;font-weight:800">'+s.day+' '+s.date.slice(5).replace('-','/')+'</div>'
+        +'<div style="font-size:12px;color:var(--text3)">'+s.time+' · '+s.carer+'</div></div>'
+        +'<span class="bdg bg-b">'+s.type+'</span></div>';
+    });
+  } else {html+='<div style="font-size:13px;color:var(--text3)">No upcoming visits.</div>';}
+  html+='</div>';
+  html+='<div class="card"><div class="chd">📋 Care Package</div>'
+    +'<div class="ir"><span class="il">Package</span><span class="iv">'+CU.package+'</span></div>'
+    +'<div class="ir"><span class="il">Support hours</span><span class="iv">'+CU.hours+' hrs / month</span></div>'
+    +'<div class="ir"><span class="il">Primary carer</span><span class="iv" style="color:var(--gold)">'+CU.primaryCarer+'</span></div>'
+    +'<div class="ir"><span class="il">Care goals</span><span class="iv" style="text-align:right;max-width:60%;font-size:13px">'+CU.carePlan+'</span></div>'
+    +'</div>';
+  return html;
+}
+function vNotes(){
+  var key='familyNotes_'+CU.client;var notes=DB.get(key,[]);
+  var SEED=[
+    {author:'Margaret Chen',date:'2026-11-07',text:'Dorothy seems to really enjoy when Amara plays soft classical music during the morning routine. Please continue this — it helps her stay calm and positive for the whole day.',visibility:'carers'},
+    {author:'Care Team',date:'2026-11-06',text:'Family note received — we will keep the music routine in place. Amara has also noted Dorothy enjoys 1950s Australian jazz. We\'ll try that next week!',visibility:'all'}
+  ];
+  var all=(CU.client==='Dorothy Chen'?SEED:[]).concat(notes);
+  var html='<h2 class="ptitle">Family Notes</h2>'
+    +'<div class="card"><div style="font-size:13px;color:var(--text2);margin-bottom:14px">Share observations and preferences directly with the care team. These notes help us personalise every visit for '+CU.client+'.</div>'
+    +'<button class="bpr" style="padding:10px 18px;border-radius:var(--rs)" onclick="document.getElementById(\'noteModal\').classList.add(\'on\')">+ Add Family Note</button></div>';
+  if(all.length>0){
+    html+='<div class="card"><div class="chd">📋 Note History</div>';
+    all.slice().reverse().forEach(function(n){
+      html+='<div class="nc"><div class="nmeta"><div class="nauth">'+n.author+'</div><div class="ndate">'+n.date+'</div></div>'
+        +'<div class="ntxt">'+n.text+'</div>'
+        +'<div style="margin-top:7px"><span class="bdg '+(n.visibility==='carers'?'bg-g':n.visibility==='all'?'bg-b':'bg-gld')+'">'
+        +(n.visibility==='carers'?'Shared with carers':n.visibility==='all'?'Shared with team':'Private')+'</span></div>'
+        +'</div>';
+    });
+    html+='</div>';
+  }
+  return html;
+}
+function vMsgs(){
+  var key='familyMsgs_'+CU.client;var msgs=DB.get(key,[]);
+  var SEED=[
+    {from:'team',text:'Hello '+CU.name.split(' ')[0]+'! Welcome to the Gigi Care Family Portal. We\'re committed to keeping you connected with '+CU.client+'\'s care every step of the way.',ts:'05 Nov · 09:00'},
+    {from:'team',text:CU.primaryCarer+' is your primary carer. Feel free to message any time with questions or preferences.',ts:'05 Nov · 09:02'}
+  ];
+  var all=SEED.concat(msgs);
+  var html='<h2 class="ptitle">Messages</h2>'
+    +'<div class="card"><div class="chd">💬 Care Team Chat</div>'
+    +'<div id="msgThread">';
+  all.forEach(function(m){
+    if(m.from==='family'){
+      html+='<div class="msg-mine"><div class="mb mb-mine">'+m.text+'</div><div class="mts">You · '+m.ts+'</div></div>';
+    } else {
+      html+='<div class="msg-theirs"><div style="font-size:11px;color:var(--gold);font-weight:800;margin-bottom:3px">Gigi Care Team</div>'
+        +'<div class="mb mb-theirs">'+m.text+'</div><div class="mts">'+m.ts+'</div></div>';
+    }
+  });
+  html+='</div>'
+    +'<div style="border-top:1px solid var(--border);margin-top:14px;padding-top:14px">'
+    +'<div class="f"><label>Send a message</label>'
+    +'<textarea id="inlineMsg" class="f" placeholder="Ask a question or share an update with the care team…" style="width:100%;border:1.5px solid var(--border);border-radius:var(--rs);padding:10px 14px;font-size:14px;color:var(--text);min-height:70px;resize:vertical"></textarea></div>'
+    +'<button class="bpr" style="padding:10px 20px;border-radius:var(--rs)" onclick="sendInlineMsg()">Send Message</button>'
+    +'</div></div>';
+  return html;
+}
+function vDocs(){
+  var html='<h2 class="ptitle">Documents</h2>'
+    +'<div class="card"><div class="chd">📁 Care Documents</div>'
+    +'<div style="font-size:13px;color:var(--text2);margin-bottom:14px">Your care documents are securely stored. Contact the team to request copies.</div>';
+  var docs=[
+    {name:'Service Agreement — '+CU.client,date:'2026-10-01',type:'Legal'},
+    {name:'Individual Care Plan',date:'2026-10-01',type:'Care'},
+    {name:'Medication Management Plan',date:'2026-10-01',type:'Health'},
+    {name:'Emergency Contact & Consent Form',date:'2026-10-01',type:'Admin'},
+    {name:'Privacy & Information Policy',date:'2026-10-01',type:'Policy'}
+  ];
+  docs.forEach(function(d){
+    html+='<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)">'
+      +'<div><div style="font-size:13px;font-weight:700">'+d.name+'</div>'
+      +'<div style="font-size:11px;color:var(--text3)">'+d.date+'</div></div>'
+      +'<span class="bdg bg-b">'+d.type+'</span></div>';
+  });
+  html+='</div>'
+    +'<div class="card"><div class="chd">📋 Care Plan Summary</div>'
+    +'<div style="font-size:14px;color:var(--text2);line-height:1.8">'+(CU.carePlan||'No care plan details available.')+'</div></div>';
+  return html;
+}
+function vBill(){
+  var invs=INVOICES[CU.client]||[];
+  var pending=invs.filter(function(i){return i.status!=='Paid';});
+  var html='<h2 class="ptitle">Billing &amp; Invoices</h2>';
+  var totalOwed=pending.reduce(function(a,i){return a+(i.total||0);},0);
+  if(totalOwed>0){
+    html+='<div style="background:linear-gradient(135deg,var(--navy),#3a4d6e);color:#fff;border-radius:var(--r);padding:18px 20px;margin-bottom:14px">'
+      +'<div style="font-size:10px;text-transform:uppercase;letter-spacing:.12em;opacity:.55;margin-bottom:6px">Amount Outstanding</div>'
+      +'<div style="font-family:\'Bodoni Moda\',serif;font-size:38px;font-weight:600;color:var(--gold);line-height:1">$'+totalOwed.toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2})+'</div>'
+      +'<div style="display:flex;gap:16px;margin-top:10px;flex-wrap:wrap">'
+      +'<div style="font-size:12px;opacity:.7">'+pending.length+' invoice'+(pending.length!==1?'s':'')+' pending</div>'
+      +(pending[0]&&pending[0].due?'<div style="font-size:12px;opacity:.7">Due '+pending[0].due+'</div>':'')
+      +'</div></div>';
+  }
+  if(pending.length>0){
+    html+='<div class="card" style="border:2px solid var(--gold);background:linear-gradient(135deg,var(--goldsft),#fff);margin-bottom:14px">'
+      +'<div class="chd">⚠️ Payment Due</div>';
+    pending.forEach(function(inv){
+      html+='<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)">'
+        +'<div><div style="font-weight:800;font-size:15px">'+inv.id+' · '+inv.period+'</div>'
+        +'<div style="font-size:13px;color:var(--text3)">Due '+inv.due+' · '+inv.hours+' hrs</div></div>'
+        +'<div style="display:flex;align-items:center;gap:12px">'
+        +'<div style="font-family:\'Bodoni Moda\',serif;font-size:22px;color:var(--navy)">$'+inv.total.toLocaleString()+'</div>'
+        +'<button onclick="showPayModal(\''+inv.id+'\','+inv.total+')" style="padding:11px 20px;border:none;border-radius:var(--rs);background:var(--gold);color:#fff;font-size:13px;font-weight:800;cursor:pointer;transition:.15s" onmouseover="this.style.background=\'var(--gold2)\'" onmouseout="this.style.background=\'var(--gold)\'">Pay Now 💳</button>'
+        +'</div></div>';
+    });
+    html+='</div>';
+  }
+  html+='<div class="card"><div class="chd">🧾 Invoice History</div>'
+    +'<div class="tw"><table><thead><tr><th>Invoice</th><th>Period</th><th>Hrs</th><th>Total</th><th>Due</th><th>Status</th><th></th></tr></thead><tbody>';
+  invs.forEach(function(inv){
+    html+='<tr><td style="font-weight:700">'+inv.id+'</td><td>'+inv.period+'</td>'
+      +'<td>'+inv.hours+'h</td>'
+      +'<td style="font-weight:800;color:var(--text)">A$'+inv.total.toLocaleString('en-AU',{minimumFractionDigits:2})+'</td>'
+      +'<td>'+inv.due+'</td>'
+      +'<td><span class="bdg '+(inv.status==='Paid'?'bg-g':'bg-o')+'">'+inv.status+'</span></td>'
+      +'<td><button onclick="downloadInvoicePDF('+JSON.stringify(inv).replace(/'/g,'&#39;')+')" style="border:none;background:var(--goldsft);color:var(--gold2);border-radius:var(--rs);padding:5px 11px;font-size:11px;font-weight:800;cursor:pointer">⬇ PDF</button></td></tr>';
+  });
+  if(!invs.length) html+='<tr><td colspan="7" style="text-align:center;color:var(--text3)">No invoices yet.</td></tr>';
+  html+='</tbody></table></div></div>';
+  html+='<div class="card"><div class="chd">💳 Bank Transfer Details</div>'
+    +'<div style="font-size:13px;color:var(--text2);line-height:1.9">'
+    +'<div>Payment terms: 7 days from invoice date</div>'
+    +'<div>BSB: 063-000 · Account: 1234 5678 · Precious Solace Pty Ltd</div>'
+    +'<div>ABN: 28 691 586 099</div>'
+    +'<div>Reference: Please quote your invoice number</div>'
+    +'<div style="margin-top:8px;font-size:12px;color:var(--text3)">Home care services are GST-free under Australian law.</div>'
+    +'</div></div>';
+  return html;
+}
+function downloadInvoicePDF(inv){
+  try{
+    var doc=new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+    var pg=210; var margin=20; var y=margin;
+    // Header band
+    doc.setFillColor(201,168,76); doc.rect(0,0,210,28,'F');
+    doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(18);
+    doc.text('TAX INVOICE',margin,16);
+    doc.setFontSize(10); doc.setFont('helvetica','normal');
+    doc.text('Precious Solace Pty Ltd  |  ABN 28 691 586 099',pg-margin,10,{align:'right'});
+    doc.text('hello@gigicare.com.au  |  www.gigicare.com.au',pg-margin,16,{align:'right'});
+    doc.text('Melbourne VIC 3000, Australia',pg-margin,22,{align:'right'});
+    y=38;
+    // Invoice details
+    doc.setTextColor(30,26,22); doc.setFont('helvetica','bold'); doc.setFontSize(13);
+    doc.text(String(inv.id||''),margin,y); y+=7;
+    doc.setFont('helvetica','normal'); doc.setFontSize(10);
+    doc.text('Period: '+(inv.period||''),margin,y); y+=6;
+    doc.text('Due Date: '+(inv.due||''),margin,y); y+=6;
+    // Client block
+    doc.setFillColor(250,249,247); doc.roundedRect(margin,y,pg-margin*2,20,2,2,'F');
+    doc.setFont('helvetica','bold'); doc.setFontSize(10);
+    doc.text('Bill To',margin+4,y+6);
+    doc.setFont('helvetica','normal');
+    doc.text(String(CU?CU.name:''),margin+4,y+12);
+    doc.text('Care recipient: '+(CU?CU.client:''),margin+4,y+17);
+    y+=26;
+    // Line items table header
+    doc.setFillColor(42,53,80); doc.rect(margin,y,pg-margin*2,8,'F');
+    doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(9);
+    doc.text('Description',margin+3,y+5.5);
+    doc.text('Hours',125,y+5.5); doc.text('Rate',148,y+5.5); doc.text('Amount',170,y+5.5);
+    y+=12;
+    // Line item
+    doc.setTextColor(30,26,22); doc.setFont('helvetica','normal'); doc.setFontSize(9);
+    var hrs=Number(inv.hours||0);
+    var rate=hrs>0?(Number(inv.total||0)/hrs):0;
+    doc.text('Home Care Support Services',margin+3,y);
+    doc.text(String(hrs)+'h',125,y); doc.text('$'+rate.toFixed(2),148,y);
+    doc.text('$'+Number(inv.total||0).toFixed(2),170,y);
+    y+=8;
+    // GST note
+    doc.setFillColor(240,240,240); doc.rect(margin,y,pg-margin*2,6,'F');
+    doc.setFont('helvetica','italic'); doc.setFontSize(8);
+    doc.setTextColor(100,100,100);
+    doc.text('GST-free: Home care services are GST-free under GSTR 2002/3 (s.38-25 GST Act 1999)',margin+3,y+4);
+    y+=12;
+    // Total box
+    doc.setFillColor(201,168,76); doc.roundedRect(pg-margin-55,y,55,14,2,2,'F');
+    doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(12);
+    doc.text('TOTAL  A$'+Number(inv.total||0).toLocaleString('en-AU',{minimumFractionDigits:2}),pg-margin-3,y+9,{align:'right'});
+    y+=20;
+    // Bank details
+    doc.setTextColor(30,26,22); doc.setFont('helvetica','bold'); doc.setFontSize(10);
+    doc.text('Payment Details',margin,y); y+=6;
+    doc.setFont('helvetica','normal'); doc.setFontSize(9);
+    doc.text('BSB: 063-000  |  Account: 1234 5678  |  Account Name: Precious Solace Pty Ltd',margin,y); y+=5;
+    doc.text('Reference: '+String(inv.id||'')+'  |  Payment due within 7 days of invoice date',margin,y); y+=5;
+    doc.text('Enquiries: hello@gigicare.com.au  |  ABN 28 691 586 099',margin,y);
+    // Footer
+    doc.setFontSize(8); doc.setTextColor(160,140,130);
+    doc.text('Records retained for 7 years per Privacy Act 1988. Precious Solace Pty Ltd — private home care services.',margin,285);
+    doc.save(String(inv.id||'invoice')+'.pdf');
+    toast('Invoice PDF downloaded!');
+  }catch(e){toast('PDF error: '+e.message);}
+}
+function showPayModal(invId,amount){
+  currentPayInvoice={invoice_number:invId,total:amount};
+  document.getElementById('payModal').classList.add('on');
+  document.getElementById('payInvId').textContent=invId;
+  document.getElementById('payAmount').textContent='A$'+Number(amount).toLocaleString('en-AU',{minimumFractionDigits:2});
+  document.getElementById('payInvRef').textContent=invId;
+  document.getElementById('payConfirmMsg').style.display='none';
+  document.getElementById('payFormBody').style.display='block';
+  document.getElementById('cardFields').style.display='none';
+  document.getElementById('bankFields').style.display='none';
+  document.querySelectorAll('input[name="payMethod"]').forEach(function(r){r.checked=false;});
+  document.getElementById('payOptCard').style.borderColor='var(--border)';
+  document.getElementById('payOptBank').style.borderColor='var(--border)';
+  setTimeout(function(){
+    if(stripeInstance&&!stripeCardElement){
+      var elements=stripeInstance.elements({appearance:{theme:'stripe',variables:{colorPrimary:'#c9a84c',borderRadius:'8px',fontFamily:'Nunito Sans, sans-serif'}}});
+      stripeCardElement=elements.create('card',{style:{base:{fontSize:'14px',color:'#1e1a16',fontFamily:'Nunito Sans, sans-serif','::placeholder':{color:'#9e8e80'}}}});
+      stripeCardElement.mount('#stripe-card-element');
+      stripeCardElement.on('change',function(e){var el=document.getElementById('stripe-card-errors');if(el)el.textContent=e.error?e.error.message:'';});
+    }
+  },120);
+}
+async function submitPayment(){
+  var method=document.querySelector('input[name="payMethod"]:checked');
+  if(!method){toast('Please select a payment method.');return;}
+  if(method.value==='bank'){
+    document.getElementById('payFormBody').style.display='none';
+    document.getElementById('payConfirmMsg').style.display='block';
+    toast('Bank transfer details noted — please use invoice number as reference');
+    return;
+  }
+  if(!stripeInstance||!stripeCardElement){toast('Payment system loading — please try again');return;}
+  var btn=document.querySelector('#payModal .bpr');
+  if(btn){btn.textContent='Processing…';btn.disabled=true;}
+  try{
+    var amount=currentPayInvoice?Math.round((currentPayInvoice.total||0)*100):0;
+    var invoiceId=currentPayInvoice?(currentPayInvoice.invoice_number||currentPayInvoice.id||''):'';
+    var resp=await fetch('/.netlify/functions/create-payment-intent',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({amount:amount,currency:'aud',invoiceId:invoiceId,clientName:CU?CU.client:''})});
+    if(!resp.ok)throw new Error('Payment service unavailable');
+    var data=await resp.json();
+    var result=await stripeInstance.confirmCardPayment(data.clientSecret,{payment_method:{card:stripeCardElement}});
+    if(result.error){
+      var errEl=document.getElementById('stripe-card-errors');
+      if(errEl)errEl.textContent=result.error.message;
+      toast('Payment failed: '+result.error.message);
+    } else if(result.paymentIntent&&result.paymentIntent.status==='succeeded'){
+      var pi=result.paymentIntent;
+      var paidAt=new Date().toISOString();
+      var pmDetails=pi.payment_method_details?(pi.payment_method_details.card?'Visa/Mastercard ending '+pi.payment_method_details.card.last4:'Card payment'):'Card payment';
+      await SDB.save('invoices',{invoice_number:invoiceId,client_name:CU?CU.client:'',family_email:CU?CU.email:'',total:currentPayInvoice?(currentPayInvoice.total||0):0,status:'paid',paid_at:paidAt,payment_method:'card_stripe',stripe_payment_intent_id:pi.id});
+      await SDB.save('notifications',{recipient_email:'hello@gigicare.com.au',recipient_role:'admin',title:'Payment received: A$'+(currentPayInvoice?(currentPayInvoice.total||0).toFixed(2):0)+' from '+(CU?CU.client:'')+'',body:'Invoice '+invoiceId+' has been paid via card. Transaction ID: '+pi.id,type:'payment',is_read:false});
+      await SDB.log(CU?CU.email:'','family','invoice_paid','invoice',{invoice:invoiceId,amount:amount,stripe_id:pi.id});
+      var invList=INVOICES[CU?CU.client:'']||[];
+      invList.forEach(function(inv){if(inv.id===invoiceId)inv.status='Paid';});
+      DB.set('lastReceipt',{invoiceId:invoiceId,amount:currentPayInvoice?(currentPayInvoice.total||0):0,paidAt:paidAt,stripeId:pi.id,pmDetails:pmDetails,clientName:CU?CU.client:''});
+      showReceiptModal(invoiceId,currentPayInvoice?(currentPayInvoice.total||0):0,paidAt,pi.id,pmDetails);
+    }
+  }catch(e){
+    toast('Payment error: '+(e.message||'Please try again'));
+  }finally{
+    if(btn){btn.textContent='Confirm Payment 💳';btn.disabled=false;}
+  }
+}
+function showReceiptModal(invId,amount,paidAt,stripeId,pmDetails){
+  document.getElementById('payFormBody').style.display='none';
+  var paidDate=new Date(paidAt).toLocaleString('en-AU',{dateStyle:'medium',timeStyle:'short'});
+  document.getElementById('payConfirmMsg').innerHTML='<div style="text-align:center;padding:10px 0">'
+    +'<div style="font-size:48px;margin-bottom:12px">✅</div>'
+    +'<div style="font-family:\'Bodoni Moda\',serif;font-size:20px;color:var(--navy);margin-bottom:8px">Payment Successful</div>'
+    +'<div style="background:var(--surface2);border-radius:var(--rs);padding:14px;text-align:left;font-size:13px;line-height:2;margin-bottom:16px">'
+    +'<div><span style="color:var(--text3)">Invoice:</span> <strong>'+invId+'</strong></div>'
+    +'<div><span style="color:var(--text3)">Amount:</span> <strong>A$'+Number(amount).toLocaleString('en-AU',{minimumFractionDigits:2})+'</strong></div>'
+    +'<div><span style="color:var(--text3)">Date:</span> <strong>'+paidDate+'</strong></div>'
+    +'<div><span style="color:var(--text3)">Method:</span> <strong>'+pmDetails+'</strong></div>'
+    +'<div><span style="color:var(--text3)">Transaction ID:</span> <span style="font-size:11px;font-family:monospace">'+stripeId+'</span></div>'
+    +'</div>'
+    +'<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">'
+    +'<button class="bpr" onclick="printReceipt(\''+invId+'\','+amount+',\''+paidAt+'\',\''+stripeId+'\',\''+pmDetails+'\')">🖨 Download Receipt</button>'
+    +'<button class="bsec" onclick="closeModal(\'payModal\');go(\'billing\')">Done</button>'
+    +'</div></div>';
+  document.getElementById('payConfirmMsg').style.display='block';
+  toast('Payment successful! Receipt ready 🎉');
+}
+function printReceipt(invId,amount,paidAt,stripeId,pmDetails){
+  var paidDate=new Date(paidAt).toLocaleString('en-AU',{dateStyle:'long',timeStyle:'short'});
+  var w=window.open('','_blank','width=600,height=700');
+  if(!w)return;
+  w.document.write('<!DOCTYPE html><html><head><title>Receipt — '+invId+'</title>'
+    +'<style>body{font-family:Georgia,serif;padding:40px;color:#111;max-width:520px;margin:0 auto}'
+    +'h1{font-size:22px;margin-bottom:4px}p{margin:0 0 8px}hr{border:none;border-top:1px solid #ccc;margin:16px 0}'
+    +'.row{display:flex;justify-content:space-between;margin-bottom:6px}'
+    +'.label{color:#666;font-size:13px}.val{font-weight:bold;font-size:13px}'
+    +'.total{font-size:17px;font-weight:bold}'
+    +'</style></head><body>'
+    +'<h1>Gigi Care Australia</h1>'
+    +'<p style="font-size:13px;color:#555">Precious Solace Pty Ltd &nbsp;|&nbsp; ABN 28 691 586 099</p>'
+    +'<p style="font-size:13px;color:#555">Email: hello@gigicare.com.au</p>'
+    +'<hr>'
+    +'<div class="row"><span class="label">Receipt / Invoice:</span><span class="val">'+invId+'</span></div>'
+    +'<div class="row"><span class="label">Client:</span><span class="val">'+(CU?CU.client:'')+'</span></div>'
+    +'<div class="row"><span class="label">Service:</span><span class="val">Private Home Care Services</span></div>'
+    +'<div class="row"><span class="label">GST:</span><span class="val">GST-Free</span></div>'
+    +'<hr>'
+    +'<div class="row total"><span>Amount Paid:</span><span>A$'+Number(amount).toLocaleString('en-AU',{minimumFractionDigits:2})+'</span></div>'
+    +'<hr>'
+    +'<div class="row"><span class="label">Payment Date:</span><span class="val">'+paidDate+'</span></div>'
+    +'<div class="row"><span class="label">Payment Method:</span><span class="val">'+pmDetails+'</span></div>'
+    +'<div class="row"><span class="label">Transaction ID:</span><span style="font-size:11px;font-family:monospace">'+stripeId+'</span></div>'
+    +'<hr>'
+    +'<p style="text-align:center;font-size:14px;font-style:italic;color:#555;margin-top:20px">Thank you for your payment. We appreciate your trust in Gigi Care Australia.</p>'
+    +'<script>window.onload=function(){window.print();}<\/script>'
+    +'</body></html>');
+  w.document.close();
+}
+function vPrefs(){
+  var html='<h2 class="ptitle">Preferences & Profile</h2>'
+    +'<div class="card">'
+    +'<div class="ir"><span class="il">Your Name</span><span class="iv">'+CU.name+'</span></div>'
+    +'<div class="ir"><span class="il">Relationship</span><span class="iv">'+CU.relation+'</span></div>'
+    +'<div class="ir"><span class="il">Email</span><span class="iv" style="font-size:12px">'+CU.email+'</span></div>'
+    +'<div class="ir"><span class="il">Phone</span><span class="iv">'+(CU.phone||'Not provided')+'</span></div>'
+    +'</div>'
+    +'<div class="card"><div class="chd">👤 Care Recipient</div>'
+    +'<div class="ir"><span class="il">Client</span><span class="iv">'+CU.client+'</span></div>'
+    +(CU.clientAge?'<div class="ir"><span class="il">Age</span><span class="iv">'+CU.clientAge+'</span></div>':'')
+    +(CU.suburb?'<div class="ir"><span class="il">Suburb</span><span class="iv">'+CU.suburb+'</span></div>':'')
+    +'<div class="ir"><span class="il">Package</span><span class="iv">'+CU.package+'</span></div>'
+    +'<div class="ir"><span class="il">Primary carer</span><span class="iv" style="color:var(--gold)">'+CU.primaryCarer+'</span></div>'
+    +'</div>'
+    +'<div class="card"><div class="chd">🔔 Notifications</div>'
+    +'<div style="font-size:13px;color:var(--text2);line-height:2">'
+    +'<div>✅ Post-visit care notes</div><div>✅ Schedule changes</div>'
+    +'<div>✅ Medication reminders</div><div>✅ Monthly billing summary</div>'
+    +'<div style="margin-top:8px;font-size:12px;color:var(--text3)">To update notification preferences, contact your care coordinator.</div>'
+    +'</div></div>'
+    +'<div class="card"><div class="chd">📱 Contact Gigi Care</div>'
+    +'<div style="font-size:13px;color:var(--text2);line-height:2">'
+    +'<div>📧 hello@gigicare.com.au</div>'
+    +'<div>🏠 Melbourne, VIC, Australia</div>'
+    +'<div>ABN: 28 691 586 099</div>'
+    +'</div></div>';
+  return html;
+}
+function rateVisit(key,val,containerId){
+  DB.set(key,val);
+  var c=document.getElementById(containerId);
+  if(c){c.querySelectorAll('.star').forEach(function(s,i){s.classList.toggle('on',i<val);});}
+  var sib=c?c.nextElementSibling:null;
+  if(sib) sib.textContent=val+' / 5 — Thank you';
+  logActivity({type:'visit_rated',portal:'family',name:CU.name,email:CU.email,rating:val,client:CU.client,ts:Date.now()});
+}
+function vGoals(){
+  var DGOALS={
+    'Dorothy Chen':[
+      {id:'g1',title:'Walk to garden daily',category:'Mobility',target:'5 days/week',progress:60,note:'Dorothy completed 3 of 5 walks this week'},
+      {id:'g2',title:'Blood pressure under 140 systolic',category:'Health',target:'Every visit check',progress:85,note:'BP averaging 130/82 — excellent'},
+      {id:'g3',title:'Physio exercises 3× per week',category:'Rehabilitation',target:'3 sessions/week',progress:67,note:'2 of 3 sessions completed this week'},
+      {id:'g4',title:'Social engagement — conversation & activity',category:'Wellbeing',target:'Every visit',progress:90,note:'Consistently engaged and responsive'},
+      {id:'g5',title:'Medication adherence 100%',category:'Health',target:'Every scheduled dose',progress:97,note:'Only one missed dose this month'}
+    ],
+    'Emmanuel Okafor':[
+      {id:'g1',title:'Complete physiotherapy exercises daily',category:'Rehabilitation',target:'Daily session',progress:75,note:'Fatigue some days but strong overall effort'},
+      {id:'g2',title:'Blood pressure under 145 systolic',category:'Health',target:'Every visit',progress:70,note:'BP averaging 140/88 — monitoring closely'},
+      {id:'g3',title:'Speech exercises 5× per week',category:'Speech Therapy',target:'5 sessions/week',progress:80,note:'Good progress — clearer articulation noted'},
+      {id:'g4',title:'Positive mood maintenance',category:'Wellbeing',target:'Daily wellbeing check',progress:65,note:'Family calls significantly improve mood'}
+    ],
+    'Eleni Papadopoulos':[
+      {id:'g1',title:'Safe indoor mobility daily',category:'Safety',target:'Every visit',progress:80,note:'Assisted walking maintained well'},
+      {id:'g2',title:'Maintain good nutrition — full meals',category:'Nutrition',target:'3 meals/day',progress:70,note:'Appetite varies; breakfast usually best'},
+      {id:'g3',title:'Calm demeanour & orientation',category:'Dementia Care',target:'Every visit',progress:72,note:'Greek music and familiar objects very effective'},
+      {id:'g4',title:'Medication adherence',category:'Health',target:'100% compliance',progress:95,note:'Consistently accepting medications'}
+    ]
+  };
+  var goals=DGOALS[CU.client]||[];
+  var html='<h2 class="ptitle">Care Goals — '+CU.client+'</h2>';
+  if(!goals.length) return html+'<div class="card"><div style="font-size:13px;color:var(--text3)">No goals set yet. Contact your care coordinator to establish care goals.</div></div>';
+  var avg=Math.round(goals.reduce(function(a,g){return a+g.progress},0)/goals.length);
+  var col=avg>=80?'var(--sage)':avg>=60?'var(--gold)':'#ef5350';
+  html+='<div style="background:linear-gradient(135deg,var(--navy),#3a4d6e);color:#fff;border-radius:var(--r);padding:22px;margin-bottom:14px">'
+    +'<div style="font-size:11px;opacity:.6;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px">Overall Progress</div>'
+    +'<div style="font-family:\'Bodoni Moda\',serif;font-size:36px;color:var(--gold)">'+avg+'%</div>'
+    +'<div style="font-size:13px;opacity:.75;margin-bottom:14px">Across '+goals.length+' active care goals</div>'
+    +'<div style="background:rgba(255,255,255,.12);border-radius:20px;height:10px;overflow:hidden"><div style="height:100%;border-radius:20px;background:var(--gold);width:'+avg+'%"></div></div>'
+    +'</div>';
+  goals.forEach(function(g){
+    var gc=g.progress>=80?'var(--sage)':g.progress>=60?'var(--gold)':'#ef5350';
+    var cat_col=g.category==='Health'?'bg-r':g.category==='Mobility'||g.category==='Safety'?'bg-b':g.category==='Rehabilitation'||g.category==='Speech Therapy'?'bg-g':'bg-gld';
+    html+='<div class="card">'
+      +'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:5px">'
+      +'<div style="font-size:14px;font-weight:800;flex:1;line-height:1.4">'+g.title+'</div>'
+      +'<span class="bdg '+cat_col+'" style="flex-shrink:0">'+g.category+'</span></div>'
+      +'<div style="font-size:12px;color:var(--text3);margin-bottom:8px">Target: '+g.target+'</div>'
+      +'<div style="display:flex;align-items:center;gap:10px;margin-bottom:7px">'
+      +'<div class="gbar" style="flex:1"><div class="gbfill" style="width:'+g.progress+'%;background:'+gc+'"></div></div>'
+      +'<div style="font-size:14px;font-weight:800;color:'+gc+';min-width:42px;text-align:right">'+g.progress+'%</div></div>'
+      +(g.note?'<div style="font-size:12px;color:var(--text2);font-style:italic;border-top:1px solid var(--border);padding-top:7px;margin-top:7px">💬 '+g.note+'</div>':'')
+      +'</div>';
+  });
+  html+='<div class="card"><div style="font-size:13px;color:var(--text2);text-align:center;line-height:1.9">'
+    +'Goals are reviewed monthly by your care coordinator.<br>'
+    +'To add or update goals, message the care team.</div></div>';
+  return html;
+}
+function vEmergency(){
+  var gpMap={'Dorothy Chen':'Dr. Sarah Liu — 03 9876 5432','Emmanuel Okafor':'Dr. James Wong — 03 9765 4321','Eleni Papadopoulos':'Dr. Maria Alexiou — 03 9654 3210'};
+  var hospMap={'Brighton':'Sandringham Hospital, 193 Bluff Rd — 03 9076 1000','Doncaster':'Box Hill Hospital, 8 Arnold St — 03 9895 3333','Oakleigh':'Monash Medical Centre, 246 Clayton Rd — 03 9594 6666'};
+  var html='<h2 class="ptitle">Emergency</h2>';
+  html+='<div class="ecard">'
+    +'<div style="font-size:11px;opacity:.65;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px">Life-Threatening Emergency</div>'
+    +'<div style="font-family:\'Bodoni Moda\',serif;font-size:26px;margin-bottom:6px">Call 000 immediately</div>'
+    +'<div style="font-size:14px;opacity:.9;margin-bottom:12px">Ambulance · Fire · Police — if '+CU.client+' is in danger, unconscious, or having a medical emergency</div>'
+    +'<div style="background:rgba(255,255,255,.12);border-radius:var(--rs);padding:9px 12px;font-size:13px">Provide: address, client name, nature of emergency. Stay on the line.</div>'
+    +'</div>';
+  html+='<div class="card"><div class="chd">📋 Key Contacts</div>';
+  [
+    {name:CU.primaryCarer,role:'Primary Carer',ph:'Contact via Gigi Care'},
+    {name:'Gigi Care Office',role:'Care Coordinator',ph:'hello@gigicare.com.au'},
+    {name:gpMap[CU.client]||'GP — contact via Gigi Care',role:'Primary GP',ph:''},
+    {name:CU.name,role:'Family Contact (you)',ph:CU.phone||'Your own mobile'}
+  ].forEach(function(c){
+    html+='<div style="display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--border)">'
+      +'<div><div style="font-size:14px;font-weight:800">'+c.name+'</div>'
+      +'<div style="font-size:12px;color:var(--text3)">'+c.role+'</div></div>'
+      +(c.ph?'<div style="font-size:13px;font-weight:700;color:var(--gold)">'+c.ph+'</div>':'')+'</div>';
+  });
+  html+='</div>';
+  html+='<div class="card"><div class="chd">⚡ Emergency Action Guide</div>'
+    +'<div style="font-size:13px;color:var(--text2);line-height:1.9">'
+    +'<div style="padding:9px 0;border-bottom:1px solid var(--border)"><strong>🩺 Medical emergency / unconscious:</strong> Call 000 immediately. Keep '+CU.client+' still and calm. Do not give food or water.</div>'
+    +'<div style="padding:9px 0;border-bottom:1px solid var(--border)"><strong>🤕 Fall:</strong> Do not move them. Call 000 if injury is suspected. Contact Gigi Care immediately after.</div>'
+    +'<div style="padding:9px 0;border-bottom:1px solid var(--border)"><strong>💊 Medication concern:</strong> Call the Poisons Information Centre on 13 11 26. Have the medication box ready.</div>'
+    +'<div style="padding:9px 0;border-bottom:1px solid var(--border)"><strong>🔥 Fire / evacuation:</strong> Call 000. Assist '+CU.client+' to exit safely. Meet at the street front.</div>'
+    +'<div style="padding:9px 0"><strong>🏠 Carer does not arrive:</strong> Contact Gigi Care on hello@gigicare.com.au — we respond within 30 minutes during business hours.</div>'
+    +'</div></div>';
+  if(hospMap[CU.suburb]){
+    html+='<div class="card"><div class="chd">🏥 Nearest Hospital</div>'
+      +'<div style="font-size:13px;color:var(--text2)">'+hospMap[CU.suburb]+'</div></div>';
+  }
+  return html;
+}
+function sendInlineMsg(){
+  var el=document.getElementById('inlineMsg');if(!el||!el.value.trim()) return;
+  var key='familyMsgs_'+CU.client;var msgs=DB.get(key,[]);
+  var now=new Date();var ts=now.toLocaleDateString('en-AU',{day:'2-digit',month:'short'})+' · '+now.toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit',hour12:false});
+  msgs.push({from:'family',text:el.value.trim(),ts:ts});
+  DB.set(key,msgs);toast('Message sent ✅');go('messages');
+}
+function sendMsg(){
+  var t=document.getElementById('mtxt').value.trim();if(!t) return;
+  var key='familyMsgs_'+CU.client;var msgs=DB.get(key,[]);
+  var now=new Date();var ts=now.toLocaleDateString('en-AU',{day:'2-digit',month:'short'})+' · '+now.toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit',hour12:false});
+  msgs.push({from:'family',text:t,ts:ts});
+  DB.set(key,msgs);
+  SDB.save('messages',{from_email:CU.email,from_name:CU.name,to_email:'hello@gigicare.com.au',client_name:CU.client,body:t,subject:'Family message re: '+CU.client});
+  SDB.save('notifications',{recipient_email:'hello@gigicare.com.au',recipient_role:'admin',title:'Message from '+CU.name,body:t.substring(0,100),type:'message'});
+  closeModal('msgModal');toast('Message sent ✅');go('messages');
+}
+function saveNote(){
+  var t=document.getElementById('ntxt').value.trim();var v=document.getElementById('nvis').value;
+  if(!t){toast('Please write a note.');return;}
+  var key='familyNotes_'+CU.client;var notes=DB.get(key,[]);
+  notes.push({author:CU.name,date:new Date().toISOString().slice(0,10),text:t,visibility:v});
+  DB.set(key,notes);closeModal('noteModal');toast('Note saved ✅');go('notes');
+}
+// ── NEW VIEWS ──────────────────────────────────────────────────
+var MED_SEEDS={
+  'Dorothy Chen':[
+    {name:'Warfarin 5mg',prescriber:'Dr James Smith',frequency:'Once daily — morning',route:'Oral',indication:'Anticoagulation / Blood thinning',lastGiven:'2026-11-11 09:15',givenBy:'Amara Osei',status:'Active',notes:'Check INR monthly. Hold if bleeding noted.'},
+    {name:'Metoprolol 50mg',prescriber:'Dr James Smith',frequency:'Twice daily — morning & evening',route:'Oral',indication:'Heart rate control',lastGiven:'2026-11-11 09:15',givenBy:'Amara Osei',status:'Active',notes:'Monitor pulse before administering'},
+    {name:'Paracetamol 500mg',prescriber:'Dr James Smith',frequency:'PRN — as needed for pain',route:'Oral',indication:'Pain relief',lastGiven:'2026-11-10 14:00',givenBy:'Amara Osei',status:'PRN',notes:'Max 8 tablets in 24 hours'}
+  ],
+  'Emmanuel Okafor':[
+    {name:'Aspirin 100mg',prescriber:'Dr Maria Santos',frequency:'Once daily — morning',route:'Oral',indication:'Secondary stroke prevention',lastGiven:'2026-11-11 08:30',givenBy:'Linh Nguyen',status:'Active',notes:'Take with food'},
+    {name:'Atorvastatin 40mg',prescriber:'Dr Maria Santos',frequency:'Once daily — evening',route:'Oral',indication:'Cholesterol management',lastGiven:'2026-11-10 20:00',givenBy:'Linh Nguyen',status:'Active',notes:''}
+  ],
+  'Eleni Papadopoulos':[
+    {name:'Donepezil 10mg',prescriber:'Dr Helen Papadoulos',frequency:'Once daily — bedtime',route:'Oral',indication:'Alzheimer\'s / dementia symptom management',lastGiven:'2026-11-10 21:00',givenBy:'Fatima Al-Hassan',status:'Active',notes:'May cause vivid dreams'},
+    {name:'Risperidone 0.5mg',prescriber:'Dr Helen Papadoulos',frequency:'Once daily — evening',route:'Oral',indication:'Behavioural symptoms of dementia',lastGiven:'2026-11-10 20:00',givenBy:'Fatima Al-Hassan',status:'Active',notes:'Review every 3 months'},
+    {name:'Vitamin D 1000IU',prescriber:'Dr Helen Papadoulos',frequency:'Once daily — morning',route:'Oral',indication:'Bone health / deficiency prevention',lastGiven:'2026-11-11 09:00',givenBy:'Fatima Al-Hassan',status:'Active',notes:''}
+  ]
+};
+var VITALS_SEEDS={
+  'Dorothy Chen':[
+    {date:'2026-11-11',bp:'128/82',pulse:72,weight:68.5,temp:36.7,o2:98,bloodSugar:6.2,recordedBy:'Amara Osei'},
+    {date:'2026-11-10',bp:'132/85',pulse:75,weight:68.5,temp:36.8,o2:97,bloodSugar:6.5,recordedBy:'Amara Osei'},
+    {date:'2026-11-09',bp:'126/80',pulse:71,weight:68.4,temp:36.6,o2:98,bloodSugar:6.0,recordedBy:'Amara Osei'},
+    {date:'2026-11-08',bp:'134/88',pulse:78,weight:68.6,temp:36.9,o2:96,bloodSugar:6.8,recordedBy:'Amara Osei'},
+    {date:'2026-11-07',bp:'130/83',pulse:73,weight:68.5,temp:36.7,o2:97,bloodSugar:6.3,recordedBy:'Amara Osei'}
+  ],
+  'Emmanuel Okafor':[
+    {date:'2026-11-11',bp:'142/90',pulse:68,weight:82.0,temp:36.5,o2:97,bloodSugar:null,recordedBy:'Linh Nguyen'},
+    {date:'2026-11-10',bp:'138/88',pulse:70,weight:82.1,temp:36.6,o2:97,bloodSugar:null,recordedBy:'Linh Nguyen'}
+  ],
+  'Eleni Papadopoulos':[
+    {date:'2026-11-11',bp:'118/76',pulse:65,weight:61.0,temp:36.4,o2:98,bloodSugar:null,recordedBy:'Fatima Al-Hassan'},
+    {date:'2026-11-10',bp:'122/78',pulse:67,weight:61.2,temp:36.5,o2:98,bloodSugar:null,recordedBy:'Fatima Al-Hassan'}
+  ]
+};
+function vMeds(){
+  var allClients=DB.get('clients',[]);var clientRec=allClients.find(function(c){return c.name===CU.client;})||{};
+  if(clientRec.requires_medication===false){
+    return '<div class="wband" style="background:linear-gradient(135deg,#2a3550,#1a2540)">'
+      +'<div class="wbt">Medication Management</div>'
+      +'<div class="wbn">💊 '+CU.client+'</div>'
+      +'<div class="wbr">Medication information</div></div>'
+      +'<div class="card" style="text-align:center;padding:40px 24px;margin-top:16px">'
+      +'<div style="font-size:48px;margin-bottom:16px">💊</div>'
+      +'<div style="font-size:17px;font-weight:800;color:var(--navy);margin-bottom:10px">Not Part of Care Plan</div>'
+      +'<div style="font-size:14px;color:var(--text3);max-width:320px;margin:0 auto;line-height:1.6">Medication management is not currently part of <strong>'+CU.client+'</strong>\'s care plan. If this needs to be updated, please contact your Gigi Care coordinator.</div>'
+      +'<a href="#" onclick="go(\'messages\');return false" class="btn btn-primary" style="margin-top:20px;display:inline-block">Contact Coordinator</a>'
+      +'</div>';
+  }
+  var meds=DB.get('medications_'+CU.client, MED_SEEDS[CU.client]||[]);
+  var log=DB.get('medLog_'+CU.client,[]);
+  var html='<div class="wband" style="background:linear-gradient(135deg,#2a3550,#1a2540)">'
+    +'<div class="wbt">Medication Management</div>'
+    +'<div class="wbn">💊 '+CU.client+'\'s Medications</div>'
+    +'<div class="wbr">Administered &amp; recorded by your care team</div></div>';
+  html+='<div class="card" style="background:var(--goldsft);border:1px solid #e0c88a;margin-bottom:14px">'
+    +'<div style="display:flex;align-items:flex-start;gap:10px"><span style="font-size:20px">ℹ️</span>'
+    +'<div style="font-size:13px;color:var(--gold2);line-height:1.6">Your care team administers and records all medications. This record is updated after each visit. If you have concerns, please contact us.</div></div></div>';
+  if(meds.length===0){
+    html+='<div class="card" style="text-align:center;padding:40px"><div style="font-size:40px">💊</div><div style="font-weight:800;margin-top:10px">No medications recorded yet</div></div>';
+  } else {
+    meds.forEach(function(m){
+      var sc=m.status==='Active'?'background:#e8f5e9;color:#2e7d32':m.status==='Ceased'?'background:var(--surface2);color:var(--text3)':'background:var(--goldsft);color:var(--gold2)';
+      html+='<div class="card" style="margin-bottom:12px">'
+        +'<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">'
+        +'<div><div style="font-size:16px;font-weight:800;color:var(--navy)">'+m.name+'</div>'
+        +'<div style="font-size:12px;color:var(--text3);margin-top:2px">Prescribed by '+m.prescriber+'</div></div>'
+        +'<span class="bdg" style="'+sc+';flex-shrink:0">'+m.status+'</span></div>'
+        +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;margin-bottom:10px">'
+        +'<div><div style="font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;font-size:10px">Frequency</div><div style="color:var(--text);margin-top:2px">'+m.frequency+'</div></div>'
+        +'<div><div style="font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;font-size:10px">Route</div><div style="color:var(--text);margin-top:2px">'+m.route+'</div></div>'
+        +'<div><div style="font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;font-size:10px">Indication</div><div style="color:var(--text);margin-top:2px">'+m.indication+'</div></div>'
+        +'<div><div style="font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;font-size:10px">Last Given</div><div style="color:var(--text);margin-top:2px">'+m.lastGiven+' by '+m.givenBy+'</div></div>'
+        +'</div>'
+        +(m.notes?'<div style="background:var(--surface2);border-radius:var(--rs);padding:8px 12px;font-size:12px;color:var(--text2)">📝 '+m.notes+'</div>':'')
+        +'</div>';
+    });
+  }
+  html+='<div style="text-align:center;margin-top:16px"><button class="bpr" onclick="go(\'messages\')">📞 Contact Care Team</button></div>';
+  return html;
+}
+function vHealth(){
+  var vitals=DB.get('vitals_'+CU.client, VITALS_SEEDS[CU.client]||[]);
+  var latest=vitals[0]||{};
+  function bpColor(bp){if(!bp)return'#aaa';var s=bp.split('/');var sys=parseInt(s[0]);return sys<130?'#2e7d32':sys<140?'#e65100':'#c62828';}
+  function pulseColor(p){return !p?'#aaa':p<60||p>100?'#c62828':'#2e7d32';}
+  function o2Color(v){return !v?'#aaa':v>=98?'#2e7d32':v>=95?'#e65100':'#c62828';}
+  function bsColor(v){return !v?'#aaa':v<4?'#c62828':v<5.6?'#2e7d32':v<7?'#e65100':'#c62828';}
+  var html='<div class="wband" style="background:linear-gradient(135deg,#c62828,#e53935)">'
+    +'<div class="wbt">Health &amp; Vitals</div>'
+    +'<div class="wbn">❤️ '+CU.client+'</div>'
+    +'<div class="wbr">'+(latest.date?'Last recorded '+latest.date+' by '+latest.recordedBy:'No vitals recorded yet')+'</div></div>';
+  if(latest.bp){
+    html+='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px">';
+    var metrics=[
+      {label:'Blood Pressure',val:latest.bp||'—',normal:'<130/80',color:bpColor(latest.bp)},
+      {label:'Pulse',val:latest.pulse?latest.pulse+' bpm':'—',normal:'60–100 bpm',color:pulseColor(latest.pulse)},
+      {label:'Weight',val:latest.weight?latest.weight+' kg':'—',normal:'Stable',color:'#2e7d32'},
+      {label:'Temperature',val:latest.temp?latest.temp+'°C':'—',normal:'36.1–37.2°C',color:latest.temp&&(latest.temp<36.1||latest.temp>37.5)?'#c62828':'#2e7d32'},
+      {label:'O₂ Saturation',val:latest.o2?latest.o2+'%':'—',normal:'≥95%',color:o2Color(latest.o2)},
+      {label:'Blood Sugar',val:latest.bloodSugar?latest.bloodSugar+' mmol/L':'—',normal:'4–7 mmol/L',color:bsColor(latest.bloodSugar)}
+    ];
+    metrics.forEach(function(m){
+      html+='<div class="card" style="text-align:center;padding:14px;border-top:3px solid '+m.color+';margin-bottom:0">'
+        +'<div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin-bottom:6px">'+m.label+'</div>'
+        +'<div style="font-size:20px;font-weight:900;color:'+m.color+'">'+m.val+'</div>'
+        +'<div style="font-size:10px;color:var(--text3);margin-top:4px">Normal: '+m.normal+'</div>'
+        +'</div>';
+    });
+    html+='</div>';
+  }
+  if(vitals.length>1){
+    html+='<div class="card"><div class="chd">📈 7-Day Trend</div><div class="tw"><table>'
+      +'<thead><tr><th>Date</th><th>BP</th><th>Pulse</th><th>Weight</th><th>Temp</th><th>O₂</th><th>By</th></tr></thead><tbody>';
+    vitals.forEach(function(v){
+      html+='<tr><td>'+v.date+'</td><td>'+(v.bp||'—')+'</td><td>'+(v.pulse?v.pulse+' bpm':'—')+'</td><td>'+(v.weight?v.weight+' kg':'—')+'</td><td>'+(v.temp?v.temp+'°C':'—')+'</td><td>'+(v.o2?v.o2+'%':'—')+'</td><td style="font-size:11px">'+v.recordedBy+'</td></tr>';
+    });
+    html+='</tbody></table></div></div>';
+  }
+  var flagged=DB.get('familyAlerts_'+CU.client,[]);
+  html+='<div class="card" style="border:1.5px solid #ffcc80">'
+    +'<div class="chd">⚠️ Flag a Health Concern</div>'
+    +'<div style="font-size:13px;color:var(--text3);margin-bottom:10px">Something seems different? Let your care team know and we\'ll follow up promptly.</div>'
+    +'<textarea id="healthFlag" style="width:100%;border:1.5px solid var(--border);border-radius:var(--rs);padding:10px 12px;font-size:13px;min-height:80px;font-family:inherit" placeholder="e.g. Mum seemed confused this morning, more than usual…"></textarea>'
+    +'<button class="bpr" style="margin-top:10px" onclick="submitHealthFlag()">Send Concern to Care Team</button>'
+    +'</div>';
+  if(flagged.length>0){
+    html+='<div class="card"><div class="chd">Your Previous Flags</div>';
+    flagged.slice(0,5).forEach(function(f){html+='<div class="nc"><div class="nmeta"><span class="nauth">You</span><span class="ndate">'+new Date(f.ts).toLocaleDateString('en-AU')+'</span></div><div class="ntxt">'+f.note+'</div></div>';});
+    html+='</div>';
+  }
+  return html;
+}
+function submitHealthFlag(){
+  var t=(document.getElementById('healthFlag')||{}).value||'';
+  if(!t.trim()){toast('Please describe your concern.');return;}
+  var flags=DB.get('familyAlerts_'+CU.client,[]);
+  flags.unshift({note:t.trim(),client:CU.client,by:CU.name,ts:Date.now()});
+  DB.set('familyAlerts_'+CU.client,flags);
+  toast('Your concern has been sent to the care team 💛');go('health');
+}
+function vStories(){
+  var STORY_SEEDS=[
+    {id:1,date:'2026-11-11',carer:'Amara Osei',carerInitial:'AO',carerColor:'#8B5CF6',
+     title:'A beautiful morning walk 🌸',
+     story:'Dorothy was in wonderful spirits today! We went for a gentle walk in the garden and she told me all about her grandchildren. She ate a full breakfast — scrambled eggs, her favourite. Her mood was bright and she was singing along to some old tunes on the radio.',
+     mood:'😊',activities:['Personal Care','Meals','Social','Exercise'],
+     highlight:'Dorothy mentioned she\'d love to video call with her daughter this weekend',ts:Date.now()-3600000},
+    {id:2,date:'2026-11-10',carer:'Amara Osei',carerInitial:'AO',carerColor:'#8B5CF6',
+     title:'Quiet but comfortable day',
+     story:'Dorothy rested more than usual today — she had a slight headache in the morning which settled after lunch. We did some light stretching and watched her favourite afternoon show together. She ate well at lunch though dinner appetite was lower.',
+     mood:'😐',activities:['Personal Care','Meals','Domestic'],
+     highlight:'Blood pressure was slightly elevated — noted and monitored',ts:Date.now()-90000000},
+    {id:3,date:'2026-11-09',carer:'Amara Osei',carerInitial:'AO',carerColor:'#8B5CF6',
+     title:'Dorothy\'s favourite song 🎵',
+     story:'What a lovely morning! Dorothy was already humming when I arrived. We listened to her Frank Sinatra playlist while doing her morning care and she sang every word. She completed her exercises without complaint and had a hearty lunch.',
+     mood:'😊',activities:['Personal Care','Meals','Social','Exercise'],
+     highlight:'Dorothy said this was one of her favourite mornings in a long time 💛',ts:Date.now()-176400000}
+  ];
+  var stories=DB.get('careStories_'+CU.client, CU.client==='Dorothy Chen'?STORY_SEEDS:[]);
+  var notifyPref=DB.get('storyNotifyPref_'+CU.email,false);
+  var html='<div class="wband" style="background:linear-gradient(135deg,#b8923a,#c9a84c)">'
+    +'<div class="wbt">Daily Care Stories</div>'
+    +'<div class="wbn">📸 '+CU.client+'\'s Story Feed</div>'
+    +'<div class="wbr">Shared personally by your care team after each visit</div></div>';
+  html+='<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">'
+    +'<div style="font-size:13px;color:var(--text3)">'+stories.length+' stories</div>'
+    +'<button onclick="toggleStoryNotify()" style="display:flex;align-items:center;gap:8px;padding:8px 14px;border:1.5px solid '+(notifyPref?'var(--gold)':'var(--border)')+';border-radius:20px;background:'+(notifyPref?'var(--goldsft)':'#fff')+';font-size:12px;font-weight:800;color:'+(notifyPref?'var(--gold2)':'var(--text3)')+';cursor:pointer">'
+    +(notifyPref?'🔔 Subscribed':'🔔 Subscribe to daily stories')+'</button></div>';
+  if(stories.length===0){
+    html+='<div class="card" style="text-align:center;padding:48px">'
+      +'<div style="font-size:48px">📸</div>'
+      +'<div style="font-family:\'Bodoni Moda\',serif;font-size:18px;font-weight:600;margin-top:12px;color:var(--navy)">Stories coming soon</div>'
+      +'<div style="font-size:13px;color:var(--text3);margin-top:8px;max-width:280px;margin-left:auto;margin-right:auto">Your care team will share warm updates after each visit.</div></div>';
+    return html;
+  }
+  stories.forEach(function(s){
+    var reactions=DB.get('storyReaction_'+s.id,{});
+    var actPills=s.activities.map(function(a){return'<span style="display:inline-flex;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:var(--goldsft);color:var(--gold2);margin:2px">'+a+'</span>';}).join('');
+    var timeAgo=function(ts){var diff=Date.now()-ts;var d=Math.floor(diff/86400000);var h=Math.floor(diff/3600000);return d>0?d+'d ago':h>0?h+'h ago':'Just now';};
+    html+='<div class="card" style="border:none;box-shadow:0 4px 24px rgba(30,26,22,.10);margin-bottom:20px;overflow:hidden;padding:0">'
+      +'<div style="padding:18px 20px 14px">'
+      +'<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">'
+      +'<div style="width:42px;height:42px;border-radius:50%;background:'+s.carerColor+';display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;flex-shrink:0">'+s.carerInitial+'</div>'
+      +'<div><div style="font-weight:800;font-size:13px;color:var(--navy)">'+s.carer+'</div>'
+      +'<div style="font-size:11px;color:var(--text3)">'+s.date+' · '+timeAgo(s.ts)+'</div></div>'
+      +'<span style="margin-left:auto;font-size:22px">'+s.mood+'</span></div>'
+      +'<div style="font-family:\'Bodoni Moda\',serif;font-size:17px;font-weight:600;color:var(--navy);margin-bottom:10px;line-height:1.4">'+s.title+'</div>'
+      +'<div style="font-size:14px;color:var(--text2);line-height:1.75;margin-bottom:12px">'+s.story+'</div>'
+      +'<div style="margin-bottom:12px">'+actPills+'</div>'
+      +'<div style="background:var(--goldsft);border-left:3px solid var(--gold);border-radius:0 var(--rs) var(--rs) 0;padding:10px 14px;margin-bottom:14px">'
+      +'<div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--gold2);margin-bottom:4px">✦ Highlight</div>'
+      +'<div style="font-size:13px;color:var(--text2);font-style:italic">'+s.highlight+'</div></div>'
+      +'<div style="display:flex;align-items:center;border-top:1px solid var(--border);padding-top:12px;flex-wrap:wrap;gap:4px">'
+      +'<button onclick="reactStory('+s.id+',\'heart\')" style="padding:7px 14px;border:1.5px solid '+(reactions.heart?'var(--gold)':'var(--border)')+';border-radius:20px;background:'+(reactions.heart?'var(--goldsft)':'transparent')+';font-size:13px;cursor:pointer;font-weight:700;transition:.15s">💛 '+(reactions.heartCount||0)+'</button>'
+      +'<button onclick="reactStory('+s.id+',\'thanks\')" style="padding:7px 14px;border:1.5px solid '+(reactions.thanks?'#8B5CF6':'var(--border)')+';border-radius:20px;background:'+(reactions.thanks?'#f3f0ff':'transparent')+';font-size:13px;cursor:pointer;font-weight:700;transition:.15s">🙏 Thanks</button>'
+      +'<button onclick="toggleStoryReply(\'reply_'+s.id+'\')" style="margin-left:auto;padding:7px 14px;border:1.5px solid var(--border);border-radius:20px;background:transparent;font-size:13px;cursor:pointer;font-weight:700">💬 Reply</button>'
+      +'</div>'
+      +'<div id="reply_'+s.id+'" style="display:none;margin-top:12px">'
+      +'<textarea id="replyTxt_'+s.id+'" style="width:100%;border:1.5px solid var(--gold);border-radius:var(--rs);padding:9px 12px;font-size:13px;font-family:inherit;min-height:70px" placeholder="Write a thank you or message to '+s.carer+'…"></textarea>'
+      +'<button onclick="sendStoryReply('+s.id+',\''+s.carer+'\')" style="margin-top:6px;padding:8px 18px;border:none;border-radius:var(--rs);background:var(--gold);color:#fff;font-weight:800;font-size:12px;cursor:pointer">Send 💛</button>'
+      +'</div>'
+      +'</div></div>';
+  });
+  return html;
+}
+function toggleStoryNotify(){var pref=DB.get('storyNotifyPref_'+(CU?CU.email:'x'),false);DB.set('storyNotifyPref_'+(CU?CU.email:'x'),!pref);toast(!pref?'You\'ll be notified when new stories are posted 💛':'Story notifications turned off');go('stories');}
+function toggleStoryReply(id){var el=document.getElementById(id);if(el)el.style.display=el.style.display==='none'?'block':'none';}
+function reactStory(id,type){var key='storyReaction_'+id;var r=DB.get(key,{});r[type]=!r[type];if(type==='heart'){r.heartCount=(r.heartCount||0)+(r.heart?1:-1);if(r.heartCount<0)r.heartCount=0;}DB.set(key,r);toast(type==='heart'?'💛 Reaction sent!':'🙏 Thank you sent!');go('stories');}
+function sendStoryReply(storyId,carerName){var t=(document.getElementById('replyTxt_'+storyId)||{}).value||'';if(!t.trim()){toast('Please write a message.');return;}var replies=DB.get('familyReplies',[]);replies.push({storyId:storyId,carer:carerName,client:CU.client,from:CU.name,message:t.trim(),ts:Date.now()});DB.set('familyReplies',replies);toast('Your message has been sent to '+carerName+' 💛');document.getElementById('reply_'+storyId).style.display='none';}
+function vRequests(){
+  var requests=DB.get('serviceRequests',[]).filter(function(r){return r.client===CU.client;});
+  var html='<div class="wband" style="background:linear-gradient(135deg,#2a3550,#3a4d6e)">'
+    +'<div class="wbt">Service Requests</div>'
+    +'<div class="wbn">✋ Request a Service</div>'
+    +'<div class="wbr">We\'ll be in touch within 2 hours to confirm</div></div>';
+  html+='<div class="card"><div class="chd">📋 New Request</div>'
+    +'<div class="f"><label style="font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text2);display:block;margin-bottom:5px">Request Type</label>'
+    +'<select id="reqType" style="width:100%;border:1.5px solid var(--border);border-radius:var(--rs);padding:11px 14px;font-size:14px;-webkit-appearance:none;appearance:none">'
+    +'<option value="">Select request type…</option>'
+    +'<option>Extra Visit</option><option>Change Visit Time</option>'
+    +'<option>Add a Service — Meals</option><option>Add a Service — Transport</option>'
+    +'<option>Add a Service — Domestic Assistance</option><option>Increase Hours</option>'
+    +'<option>Change Carer</option><option>Respite Care</option>'
+    +'<option>Overnight Support</option><option>Emergency Cover</option><option>Other</option>'
+    +'</select></div>'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">'
+    +'<div class="f"><label style="font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text2);display:block;margin-bottom:5px">Preferred Date</label>'
+    +'<input type="date" id="reqDate" style="width:100%;border:1.5px solid var(--border);border-radius:var(--rs);padding:11px 14px;font-size:14px;-webkit-appearance:none" value="2026-11-12"></div>'
+    +'<div class="f"><label style="font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text2);display:block;margin-bottom:5px">Preferred Time</label>'
+    +'<select id="reqTime" style="width:100%;border:1.5px solid var(--border);border-radius:var(--rs);padding:11px 14px;font-size:14px;-webkit-appearance:none;appearance:none">'
+    +'<option>Morning (7am–12pm)</option><option>Afternoon (12pm–5pm)</option><option>Evening (5pm–9pm)</option><option>Flexible</option>'
+    +'</select></div></div>'
+    +'<div class="f" style="margin-top:12px"><label style="font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text2);display:block;margin-bottom:5px">Additional Details</label>'
+    +'<textarea id="reqNote" style="width:100%;border:1.5px solid var(--border);border-radius:var(--rs);padding:11px 14px;font-size:14px;font-family:inherit;min-height:80px" placeholder="Any specific requirements or notes…"></textarea></div>'
+    +'<button class="bpr" style="width:100%;margin-top:4px" onclick="submitRequest()">Submit Request ›</button>'
+    +'</div>';
+  if(requests.length>0){
+    html+='<div class="card"><div class="chd">📂 My Requests</div><div class="tw"><table>'
+      +'<thead><tr><th>Type</th><th>Requested</th><th>Preferred Date</th><th>Status</th></tr></thead><tbody>';
+    requests.slice(0).reverse().forEach(function(r){
+      var sc=r.status==='Confirmed'?'background:#e8f5e9;color:#2e7d32':r.status==='Declined'?'background:var(--surface2);color:var(--text3)':'background:var(--goldsft);color:var(--gold2)';
+      html+='<tr><td style="font-weight:700">'+r.type+'</td><td>'+new Date(r.ts).toLocaleDateString('en-AU')+'</td><td>'+(r.date||'—')+'</td><td><span class="bdg" style="'+sc+'">'+r.status+'</span></td></tr>';
+    });
+    html+='</tbody></table></div></div>';
+  } else {
+    html+='<div class="card" style="text-align:center;padding:28px;color:var(--text3)">No requests yet — use the form above to get started.</div>';
+  }
+  return html;
+}
+function submitRequest(){
+  var type=(document.getElementById('reqType')||{}).value;
+  var date=(document.getElementById('reqDate')||{}).value;
+  var time=(document.getElementById('reqTime')||{}).value;
+  var note=(document.getElementById('reqNote')||{}).value||'';
+  if(!type){toast('Please select a request type.');return;}
+  var reqs=DB.get('serviceRequests',[]);
+  reqs.push({client:CU.client,by:CU.name,type:type,date:date,time:time,note:note,status:'Pending',ts:Date.now()});
+  DB.set('serviceRequests',reqs);
+  toast('Request submitted — we\'ll confirm within 2 hours 💛');go('requests');
+}
+function setSurveyRating(val){DB.set('surveyDraft_'+(CU?CU.email:'x'),val);var c=document.getElementById('surveyStar');if(c){c.querySelectorAll('.star').forEach(function(s,i){s.classList.toggle('on',i<val);});}}
+function submitSurvey(){var r=DB.get('surveyDraft_'+(CU?CU.email:'x'),0);var c=(document.getElementById('surveyComment')||{}).value||'';if(!r){toast('Please select a star rating.');return;}var surveys=DB.get('gc_satisfactionSurveys',[]);surveys.push({client:CU.client,by:CU.name,rating:r,comment:c,ts:Date.now()});DB.set('gc_satisfactionSurveys',surveys);DB.set('survey_'+CU.email+'_'+CU.client,Date.now());DB.set('surveyDraft_'+CU.email,0);SDB.save('satisfaction_surveys',{client_name:CU.client,family_email:CU.email,rating:r,comment:c,survey_month:new Date().toISOString().slice(0,7)});toast('Thank you for your feedback! 💛');go('home');}
+function dismissSurvey(){DB.set('survey_'+(CU?CU.email:'x')+'_'+(CU?CU.client:'x'),Date.now());var el=document.getElementById('surveyCard');if(el)el.style.display='none';}
+function closeModal(id){document.getElementById(id).classList.remove('on');}
+function toast(msg){var el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(function(){el.classList.remove('show')},3000);}
+function showToast(msg){toast(msg);}
+(function(){var sess=DB.get('familySession',null);if(sess&&sess.user&&(Date.now()-sess.ts)<86400000){loginAs(sess.user);}})();
+(function(){try{var m={name:'Gigi Care Family',short_name:'GC Family',start_url:location.href.split('#')[0],display:'standalone',background_color:'#faf9f7',theme_color:'#2a3550',icons:[{src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%232a3550'/%3E%3Ccircle cx='80' cy='75' r='22' fill='%23c9a84c' opacity='.8'/%3E%3Ccircle cx='112' cy='75' r='16' fill='%23c9a84c' opacity='.5'/%3E%3C/svg%3E",sizes:'192x192',type:'image/svg+xml'}]};var b=new Blob([JSON.stringify(m)],{type:'application/manifest+json'});var l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(b);document.head.appendChild(l);}catch(e){}})();
+</script>
+
+</body></html>

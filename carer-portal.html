@@ -1,0 +1,2143 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Gigi Care — Caregiver Portal</title>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gigi Carer">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#2a3550">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%232a3550'/%3E%3Cellipse cx='96' cy='72' rx='28' ry='32' fill='%23c9a84c'/%3E%3Cellipse cx='96' cy='72' rx='20' ry='24' fill='%23fff'/%3E%3Cpath d='M48 155 C48 120 72 108 96 108 C120 108 144 120 144 155' fill='%23c9a84c'/%3E%3Ccircle cx='148' cy='58' r='20' fill='%23e8f5e9'/%3E%3Cpath d='M148 50 L152 58 L161 59 L155 65 L156 74 L148 70 L140 74 L141 65 L135 59 L144 58Z' fill='%2327ae60'/%3E%3C/svg%3E">
+<script>
+(function(){
+  var m={name:'Gigi Care Carer',short_name:'Gigi Carer',display:'standalone',orientation:'portrait',background_color:'#faf9f7',theme_color:'#2a3550',start_url:location.href,icons:[{src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%232a3550'/%3E%3Cellipse cx='96' cy='72' rx='28' ry='32' fill='%23c9a84c'/%3E%3Cellipse cx='96' cy='72' rx='20' ry='24' fill='%23fff'/%3E%3Cpath d='M48 155 C48 120 72 108 96 108 C120 108 144 120 144 155' fill='%23c9a84c'/%3E%3Ccircle cx='148' cy='58' r='20' fill='%23e8f5e9'/%3E%3Cpath d='M148 50 L152 58 L161 59 L155 65 L156 74 L148 70 L140 74 L141 65 L135 59 L144 58Z' fill='%2327ae60'/%3E%3C/svg%3E",sizes:'192x192',type:'image/svg+xml'},{src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%232a3550'/%3E%3Cellipse cx='256' cy='192' rx='74' ry='85' fill='%23c9a84c'/%3E%3Cellipse cx='256' cy='192' rx='54' ry='65' fill='%23fff'/%3E%3Cpath d='M128 414 C128 320 192 288 256 288 C320 288 384 320 384 414' fill='%23c9a84c'/%3E%3Ccircle cx='395' cy='154' r='52' fill='%23e8f5e9'/%3E%3Cpath d='M395 132 L404 152 L426 155 L411 170 L414 192 L395 182 L376 192 L379 170 L364 155 L386 152Z' fill='%2327ae60'/%3E%3C/svg%3E",sizes:'512x512',type:'image/svg+xml'}]};
+  try{var b=new Blob([JSON.stringify(m)],{type:'application/json'});var u=URL.createObjectURL(b);var l=document.createElement('link');l.rel='manifest';l.href=u;document.head.appendChild(l);}catch(e){}
+})();
+</script>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="GC Carer">
+<meta name="theme-color" content="#2a3550">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%232a3550'/%3E%3Ccircle cx='90' cy='70' r='26' fill='%23c9a84c' opacity='.3'/%3E%3Ccircle cx='90' cy='70' r='16' fill='%23c9a84c' opacity='.7'/%3E%3Ccircle cx='90' cy='70' r='8' fill='%23c9a84c'/%3E%3Crect x='60' y='105' width='60' height='8' rx='4' fill='%23c9a84c' opacity='.5'/%3E%3Ctext x='90' y='148' font-size='20' text-anchor='middle' fill='%23c9a84c' font-family='Georgia,serif' font-weight='bold' letter-spacing='2'%3ECARER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Nunito+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f7;--surface:#fff;--surface2:#f5f1eb;--border:#e5dfd5;
+  --gold:#c9a84c;--gold2:#b8923a;--goldsft:#fdf3dc;
+  --sage:#6b9e70;--sagesft:#e8f5e9;
+  --navy:#2a3550;--red:#d32f2f;--redsft:#fdecea;
+  --text:#1e1a16;--text2:#5c5248;--text3:#9e8e80;
+  --r:14px;--rs:8px;--sh:0 2px 12px rgba(30,26,22,.07);--sh2:0 6px 32px rgba(30,26,22,.13);
+  --nh:60px;color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Nunito Sans',sans-serif;background:var(--bg);color:var(--text);font-size:15px;min-height:100vh;
+  padding-left:max(0px,env(safe-area-inset-left,0px));
+  padding-right:max(0px,env(safe-area-inset-right,0px));
+  padding-bottom:calc(var(--nh) + env(safe-area-inset-bottom,0px));}
+h1,h2,h3{font-family:'Bodoni Moda',serif}
+button{cursor:pointer;font-family:'Nunito Sans',sans-serif;-webkit-tap-highlight-color:transparent}
+input,select,textarea{font-family:'Nunito Sans',sans-serif}
+#auth{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;
+  background:linear-gradient(150deg,#fdf9f4,#f2e8d8)}
+.aw{width:100%;max-width:420px}
+.alogo{text-align:center;margin-bottom:24px}
+.amark{font-family:'Bodoni Moda',serif;font-size:28px;color:var(--text)}
+.amark em{color:var(--gold);font-style:italic}
+.asub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin-top:3px}
+.ac{background:var(--surface);border-radius:20px;padding:28px 24px;box-shadow:var(--sh2);border:1px solid var(--border)}
+.atabs{display:flex;border:1.5px solid var(--border);border-radius:var(--rs);overflow:hidden;margin-bottom:22px}
+.atab{flex:1;padding:11px;border:none;background:transparent;font-size:12px;font-weight:800;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--text3);transition:.18s}
+.atab.on{background:var(--gold);color:#fff}
+.f{margin-bottom:14px}
+.f label{display:block;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--text2);margin-bottom:5px}
+.f input,.f select,.f textarea,.finput{width:100%;border:1.5px solid var(--border);border-radius:var(--rs);
+  padding:11px 14px;font-size:14px;color:var(--text);background:#fff;transition:.18s;
+  -webkit-appearance:none;appearance:none;box-sizing:border-box;font-family:inherit}
+.f input:focus,.f select:focus,.f textarea:focus,.finput:focus{outline:none;border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(201,168,76,.15)}
+.f textarea,.finput[rows]{resize:vertical;min-height:80px;line-height:1.5}
+.finput{display:block}
+.bg{width:100%;padding:14px;border:none;border-radius:var(--rs);background:var(--gold);color:#fff;
+  font-size:13px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;transition:.18s}
+.bg:hover{background:var(--gold2)}
+.aerr{font-size:12px;color:var(--red);text-align:center;margin-top:8px;min-height:18px}
+.dhint{background:var(--surface2);border-radius:var(--rs);padding:10px 14px;
+  font-size:12px;color:var(--text2);margin-top:12px;line-height:1.6}
+.dhint strong{color:var(--gold)}
+#app{display:none}
+.atop{background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:56px;
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:90}
+.tlogo{font-family:'Bodoni Moda',serif;font-size:18px;color:var(--text)}
+.tlogo em{color:var(--gold);font-style:italic}
+.tr{display:flex;align-items:center;gap:10px}
+.tname{font-size:12px;font-weight:700;color:var(--text2)}
+.tav{width:34px;height:34px;border-radius:50%;background:var(--gold);color:#fff;
+  font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.tlo{border:none;background:none;font-size:11px;font-weight:800;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--text3);padding:6px 8px}
+.snav{background:var(--surface);border-bottom:1px solid var(--border);
+  display:none;padding:0 20px;gap:0;overflow-x:auto}
+.snav::-webkit-scrollbar{display:none}
+.sb{flex-shrink:0;border:none;background:none;padding:13px 13px;font-size:12px;font-weight:800;
+  letter-spacing:.05em;text-transform:uppercase;color:var(--text3);
+  border-bottom:2px solid transparent;transition:.15s;white-space:nowrap;cursor:pointer}
+.sb.on{color:var(--gold);border-bottom-color:var(--gold)}
+.bnav{position:fixed;bottom:0;left:0;right:0;padding-bottom:env(safe-area-inset-bottom,0px);
+  background:var(--surface);border-top:1px solid var(--border);display:flex;z-index:90;
+  box-shadow:0 -2px 16px rgba(30,26,22,.06)}
+.bb{flex:1;border:none;background:none;padding:10px 4px 8px;display:flex;flex-direction:column;
+  align-items:center;gap:3px;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--text3);transition:.15s;min-height:var(--nh)}
+.bb .ic{font-size:19px;line-height:1}
+.bb.on{color:var(--gold)}
+@media(min-width:700px){
+  body{padding-bottom:0}
+  .bnav{display:none}
+  .snav{display:flex}
+}
+.pg{padding:20px max(20px,env(safe-area-inset-left,0px));max-width:900px;margin:0 auto}
+.ptitle{font-size:22px;color:var(--text);margin-bottom:18px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:20px;margin-bottom:14px;box-shadow:var(--sh)}
+.chd{font-size:14px;font-weight:800;color:var(--text);margin-bottom:12px;
+  display:flex;align-items:center;gap:7px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.st{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:16px;text-align:center;box-shadow:var(--sh)}
+.stn{font-family:'Bodoni Moda',serif;font-size:28px;color:var(--gold);font-weight:600}
+.stl{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+.bdg{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:800;letter-spacing:.04em}
+.bg-g{background:var(--sagesft);color:#2e7d32}
+.bg-b{background:#e3f2fd;color:#1565c0}
+.bg-o{background:#fff3e0;color:#e65100}
+.bg-gld{background:var(--goldsft);color:var(--gold2)}
+.bg-r{background:var(--redsft);color:var(--red)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:420px}
+th{padding:9px 12px;text-align:left;font-size:10px;font-weight:800;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--text3);border-bottom:1px solid var(--border)}
+td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.srow{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:16px;margin-bottom:10px;box-shadow:var(--sh)}
+.sr-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
+.sr-cl{font-size:15px;font-weight:800;color:var(--text)}
+.sr-me{font-size:12px;color:var(--text3);margin-top:2px}
+.sr-ac{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.bsm{padding:8px 15px;border-radius:var(--rs);font-size:12px;font-weight:800;
+  letter-spacing:.05em;text-transform:uppercase;border:none;transition:.15s}
+.b-gr{background:var(--sagesft);color:var(--sage)}
+.b-gr:hover{background:var(--sage);color:#fff}
+.b-rd{background:var(--redsft);color:var(--red)}
+.b-rd:hover{background:var(--red);color:#fff}
+.b-gl{background:var(--goldsft);color:var(--gold2)}
+.b-gl:hover{background:var(--gold);color:#fff}
+.gps-card{background:linear-gradient(135deg,var(--navy),#3a4d6e);border-radius:var(--r);
+  padding:22px;color:#fff;margin-bottom:14px}
+.gps-title{font-family:'Bodoni Moda',serif;font-size:19px;margin-bottom:3px}
+.gps-sub{font-size:12px;opacity:.7;margin-bottom:16px}
+.gps-status{display:flex;align-items:center;gap:10px;margin-bottom:14px;
+  background:rgba(255,255,255,.1);border-radius:var(--rs);padding:10px 14px}
+.gdot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.gdot.off{background:#9e9e9e}.gdot.ok{background:#4caf50;animation:gp 1.5s infinite}
+@keyframes gp{0%,100%{opacity:1}50%{opacity:.35}}
+.gcoords{font-size:11px;opacity:.55;font-family:monospace;margin-top:3px;word-break:break-all}
+.gbtns{display:flex;gap:10px;flex-wrap:wrap}
+.bck{flex:1;min-width:130px;padding:13px;border:none;border-radius:var(--rs);
+  font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;transition:.2s}
+.bck-in{background:#4caf50;color:#fff}.bck-in:hover{background:#388e3c}
+.bck-out{background:#ef5350;color:#fff}.bck-out:hover{background:#c62828}
+.bck:disabled{opacity:.45;cursor:not-allowed}
+.clog{margin-top:12px}
+.clrow{display:flex;justify-content:space-between;align-items:center;
+  padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:12px}
+.clrow:last-child{border-bottom:none}
+.cll{font-size:11px;opacity:.5;font-family:monospace}
+.tl{padding-left:22px;position:relative}
+.tl::before{content:'';position:absolute;left:7px;top:0;bottom:0;width:2px;background:var(--border)}
+.tli{position:relative;margin-bottom:14px}
+.tld{position:absolute;left:-19px;top:3px;width:12px;height:12px;border-radius:50%;
+  background:var(--gold);border:2px solid var(--surface)}
+.tlw{font-size:11px;color:var(--text3);margin-bottom:3px}
+.tlb{background:var(--surface);border:1px solid var(--border);border-radius:var(--rs);
+  padding:12px 14px;box-shadow:var(--sh)}
+.tlc{font-size:12px;color:var(--gold);font-weight:800;margin-bottom:3px}
+.tlt{font-size:13px;color:var(--text2);line-height:1.6}
+.mdrow{display:flex;align-items:center;gap:7px;margin-top:5px}
+.mdd{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.mhappy{background:#4caf50}.mokay{background:#ff9800}.mlow{background:#ef5350}
+.mdt{font-size:12px;color:var(--text2)}
+.pav{width:68px;height:68px;border-radius:50%;background:var(--gold);color:#fff;
+  font-family:'Bodoni Moda',serif;font-size:26px;display:flex;align-items:center;justify-content:center;
+  margin:0 auto 10px;box-shadow:0 4px 16px rgba(201,168,76,.3)}
+.ir{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+.ir:last-child{border-bottom:none}
+.il{color:var(--text3);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.iv{color:var(--text);font-weight:600}
+.paycard{background:linear-gradient(135deg,#1e1a16,#3a2f24);color:#fff;
+  border-radius:var(--r);padding:22px;margin-bottom:14px}
+.payamt{font-family:'Bodoni Moda',serif;font-size:34px;color:var(--gold);margin:5px 0}
+.prow{display:flex;justify-content:space-between;padding:6px 0;
+  border-bottom:1px solid rgba(255,255,255,.08);font-size:13px}
+.prow:last-child{border-bottom:none}
+.prow span:first-child{opacity:.7}
+.prow span:last-child{font-weight:700}
+.wband{background:linear-gradient(135deg,#2a3550,#3a4d6e);border-radius:var(--r);
+  padding:20px;color:#fff;margin-bottom:14px;position:relative;overflow:hidden}
+.wband::after{content:'🌸';position:absolute;right:14px;bottom:-8px;font-size:54px;opacity:.12}
+.wbt{font-size:11px;opacity:.6;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+.wbn{font-family:'Bodoni Moda',serif;font-size:21px;margin-bottom:3px}
+.wbr{font-size:13px;opacity:.75}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(30,26,22,.5);z-index:200;
+  align-items:flex-end;justify-content:center}
+.modal-bg.on{display:flex}
+.modal{background:var(--surface);border-radius:20px 20px 0 0;padding:26px 22px;width:100%;
+  max-width:600px;max-height:90vh;overflow-y:auto;box-shadow:var(--sh2)}
+@media(min-width:600px){.modal-bg{align-items:center;padding:20px}.modal{border-radius:20px}}
+.mhandle{width:38px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 18px}
+.mt{font-size:19px;margin-bottom:16px;color:var(--text)}
+.mf{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.bsec{padding:10px 16px;border:1.5px solid var(--border);border-radius:var(--rs);
+  background:transparent;font-size:12px;font-weight:800;color:var(--text2);transition:.15s}
+.bsec:hover{border-color:var(--gold);color:var(--gold)}
+.bpr{padding:10px 20px;border:none;border-radius:var(--rs);background:var(--gold);
+  color:#fff;font-size:12px;font-weight:800;transition:.15s}
+.bpr:hover{background:var(--gold2)}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.fg2{grid-template-columns:1fr}}
+#toast{position:fixed;bottom:calc(var(--nh) + env(safe-area-inset-bottom,0px) + 10px);
+  left:50%;transform:translateX(-50%) translateY(16px);background:var(--text);color:#fff;
+  padding:9px 18px;border-radius:var(--rs);font-size:13px;font-weight:700;
+  opacity:0;transition:.3s;pointer-events:none;z-index:300;white-space:nowrap}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(min-width:700px){#toast{bottom:18px}}
+@media(max-width:420px){.pg{padding:14px}.card,.srow,.gps-card,.paycard,.wband{padding:16px}}
+/* World-class enhancements */
+@keyframes pgFadeC{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pg{animation:pgFadeC .28s ease}
+.card,.srow{transition:box-shadow .2s,transform .2s}
+.card:hover,.srow:hover{box-shadow:var(--sh2);transform:translateY(-2px)}
+.tipcard{background:linear-gradient(135deg,var(--goldsft),#fef9ec);border:1px solid #e8d8a0;border-radius:var(--r);padding:16px;margin-bottom:14px;display:flex;gap:12px;align-items:flex-start}
+.tipicon{font-size:24px;flex-shrink:0;margin-top:2px}
+.tiptext{font-size:13px;color:var(--text2);line-height:1.6;font-style:italic}
+.tiptitle{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--gold2);margin-bottom:4px}
+.actag{display:inline-flex;align-items:center;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;border:1.5px solid var(--border);background:var(--surface);color:var(--text2);transition:.15s;margin:3px}
+.actag:hover,.actag.on{background:var(--goldsft);border-color:var(--gold);color:var(--gold2)}
+.checklist-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer;transition:.1s}
+.checklist-item:last-child{border-bottom:none}
+.checkmark{width:22px;height:22px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;transition:.2s;flex-shrink:0}
+.checkmark.done{background:var(--sage);border-color:var(--sage);color:#fff}
+.dir-btn{display:inline-flex;align-items:center;gap:5px;padding:8px 14px;background:#e3f2fd;color:#1565c0;border:none;border-radius:var(--rs);font-size:12px;font-weight:800;cursor:pointer;transition:.15s}
+.dir-btn:hover{background:#1565c0;color:#fff}
+#sosBtn{position:fixed;bottom:calc(var(--nh) + env(safe-area-inset-bottom,0px) + 14px);right:max(16px,env(safe-area-inset-right,0px));width:56px;height:56px;border-radius:50%;background:#dc2626;color:#fff;border:none;font-size:13px;font-weight:900;letter-spacing:.04em;box-shadow:0 4px 20px rgba(220,38,38,.5);cursor:pointer;z-index:999;display:none;animation:sosPulse 2s infinite}
+@keyframes sosPulse{0%,100%{box-shadow:0 4px 20px rgba(220,38,38,.5)}50%{box-shadow:0 4px 32px rgba(220,38,38,.85),0 0 0 8px rgba(220,38,38,.15)}}
+@keyframes pulseGreen{0%,100%{box-shadow:0 0 0 0 rgba(76,175,80,.4)}70%{box-shadow:0 0 0 7px rgba(76,175,80,0)}}
+@media(min-width:700px){#sosBtn{bottom:max(16px,env(safe-area-inset-bottom,0px))}}
+#sosOverlay{display:none;position:fixed;inset:0;background:rgba(220,38,38,.92);z-index:1000;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:30px}
+#sosOverlay.on{display:flex}
+.sosTitle{font-family:'Bodoni Moda',serif;font-size:28px;color:#fff;margin-bottom:10px}
+.sosSub{font-size:15px;color:rgba(255,255,255,.85);margin-bottom:30px;line-height:1.6}
+#sosHoldBtn{width:120px;height:120px;border-radius:50%;background:#fff;border:4px solid rgba(255,255,255,.4);font-size:16px;font-weight:900;color:#dc2626;cursor:pointer;position:relative;overflow:hidden;margin-bottom:20px;user-select:none;-webkit-user-select:none}
+.sosCancelBtn{padding:12px 28px;border-radius:var(--rs);background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.5);color:#fff;font-size:14px;font-weight:800;cursor:pointer}
+#sosSentMsg{display:none;text-align:center;color:#fff}
+.scTask{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.scTask:last-child{border-bottom:none}
+.scCheck{width:28px;height:28px;border-radius:6px;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;transition:.2s;background:var(--surface)}
+.scCheck.done{background:var(--sage);border-color:var(--sage);color:#fff}
+.scTaskLabel{font-size:14px;color:var(--text2);font-weight:600}
+.moodBtn{flex:1;padding:10px 4px;border:2px solid var(--border);border-radius:var(--r);background:var(--surface);cursor:pointer;text-align:center;transition:.2s;font-size:22px}
+.moodBtn.sel{border-color:var(--gold);background:var(--goldsft)}
+.swapCard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:10px}
+</style>
+
+<div id="auth">
+  <div class="aw">
+    <div class="alogo">
+      <div style="font-size:26px;margin-bottom:4px">🌟</div>
+      <div class="amark"><em>Gigi</em> Care</div>
+      <div class="asub">Caregiver Portal</div>
+      <div style="margin-top:10px;font-size:13px;color:var(--text3);font-style:italic;font-family:'Bodoni Moda',serif">Making a difference, one visit at a time</div>
+    </div>
+    <div class="ac">
+      <div class="atabs">
+        <button class="atab on" onclick="authTab('l')">Sign In</button>
+        <button class="atab" onclick="authTab('r')">Register</button>
+      </div>
+      <div id="lf">
+        <div class="f"><label>Email</label><input type="email" id="le" placeholder="your.name@gmail.com" autocomplete="email"></div>
+        <div class="f"><label>Password</label><input type="password" id="lp" placeholder="••••••••" autocomplete="current-password"></div>
+        <button class="bg" onclick="doLogin()">Sign In</button>
+        <div class="aerr" id="lerr"></div>
+        <div class="dhint">Demo: <strong>amara.osei@gmail.com</strong> / <strong>carer123</strong></div>
+      </div>
+      <div id="rf" style="display:none">
+        <div class="fg2">
+          <div class="f"><label>First Name</label><input type="text" id="rfn" placeholder="Amara"></div>
+          <div class="f"><label>Last Name</label><input type="text" id="rln" placeholder="Osei"></div>
+        </div>
+        <div class="f"><label>Email</label><input type="email" id="rem" placeholder="you@email.com" autocomplete="email"></div>
+        <div class="f"><label>Phone</label><input type="tel" id="rph" placeholder="04XX XXX XXX"></div>
+        <div class="f"><label>Role</label>
+          <select id="rrl"><option value="">Select role…</option>
+            <option>Personal Care Worker</option><option>Community Care Worker</option>
+            <option>Registered Nurse</option><option>Enrolled Nurse</option>
+            <option>Allied Health Assistant</option><option>Support Worker</option>
+          </select></div>
+        <div class="f"><label>Password</label><input type="password" id="rpw" placeholder="Min 6 characters" autocomplete="new-password"></div>
+        <div style="background:#f5f1eb;border-radius:var(--rs);padding:10px 13px;font-size:11px;color:var(--text2);margin-bottom:12px;line-height:1.6;border-left:3px solid var(--gold)">
+          <strong style="color:var(--text)">Privacy &amp; Worker Screening Notice</strong><br>
+          Gigi Care (Precious Solace Pty Ltd, ABN 28 691 586 099) collects your personal information to coordinate care services and manage your employment. We comply with the <em>Privacy Act 1988</em> (Cth). Commencement of employment requires a current National Police Check and Working With Children Check (or Victorian Worker Screening Check).
+        </div>
+        <button class="bg" onclick="doRegister()">Register &amp; Accept Terms</button>
+        <div class="aerr" id="rerr"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="app">
+  <div class="atop">
+    <div class="tlogo"><em>Gigi</em> Care</div>
+    <div class="tr">
+      <div class="tname" id="topName"></div>
+      <div class="tav" id="topAv">?</div>
+      <button class="tlo" onclick="logout()">Out</button>
+    </div>
+  </div>
+  <div class="snav" id="snavEl">
+    <button class="sb on" data-v="home" onclick="go('home')">Home</button>
+    <button class="sb" data-v="shifts" onclick="go('shifts')">My Shifts</button>
+    <button class="sb" data-v="clock" onclick="go('clock')">Clock In/Out</button>
+    <button class="sb" data-v="clients" onclick="go('clients')">My Clients</button>
+    <button class="sb" data-v="notes" onclick="go('notes')">Visit Notes</button>
+    <button class="sb" data-v="meds" onclick="go('meds')">Meds Log</button>
+    <button class="sb" data-v="incidents" onclick="go('incidents')">Incidents</button>
+    <button class="sb" data-v="diary" onclick="go('diary')">Daily Diary</button>
+    <button class="sb" data-v="pay" onclick="go('pay')">Pay & Hours</button>
+    <button class="sb" data-v="payslips" onclick="go('payslips')">Payslips</button>
+    <button class="sb" data-v="leave" onclick="go('leave')">Leave Requests</button>
+    <button class="sb" data-v="avail" onclick="go('avail')">Availability</button>
+    <button class="sb" data-v="expenses" onclick="go('expenses')">Expenses</button>
+    <button class="sb" data-v="medadmin" onclick="go('medadmin')">eMAR</button>
+    <button class="sb" data-v="vitals" onclick="go('vitals')">Vitals</button>
+    <button class="sb" data-v="shiftcheck" onclick="go('shiftcheck')">Shift Brief</button>
+    <button class="sb" data-v="shiftswap" onclick="go('shiftswap')">Shift Swap</button>
+    <button class="sb" data-v="myscore" onclick="go('myscore')">⭐ My Scorecard</button>
+    <button class="sb" data-v="timesheets" onclick="go('timesheets')">📋 Timesheets</button>
+    <button class="sb" data-v="compliance" onclick="go('compliance')">🛡 Compliance</button>
+    <button class="sb" data-v="profile" onclick="go('profile')">Profile</button>
+  </div>
+  <div class="pg" id="content"></div>
+  <nav class="bnav">
+    <button class="bb on" data-v="home" onclick="go('home')"><span class="ic">🏠</span><span>Home</span></button>
+    <button class="bb" data-v="shifts" onclick="go('shifts')"><span class="ic">📋</span><span>Shifts</span></button>
+    <button class="bb" data-v="clock" onclick="go('clock')"><span class="ic">📍</span><span>Clock</span></button>
+    <button class="bb" data-v="expenses" onclick="go('expenses')"><span class="ic">🧾</span><span>Expenses</span></button>
+    <button class="bb" data-v="payslips" onclick="go('payslips')"><span class="ic">💵</span><span>Pay</span></button>
+    <button class="bb" data-v="medadmin" onclick="go('medadmin')"><span class="ic">💊</span><span>eMAR</span></button>
+    <button class="bb" data-v="vitals" onclick="go('vitals')"><span class="ic">❤️</span><span>Vitals</span></button>
+    <button class="bb" data-v="shiftcheck" onclick="go('shiftcheck')"><span class="ic">📋</span><span>Brief</span></button>
+  </nav>
+</div>
+
+<button id="sosBtn" onclick="openSOS()" title="Emergency SOS">SOS</button>
+<div id="sosOverlay">
+  <div class="sosTitle">🚨 Emergency Alert</div>
+  <div class="sosSub">Hold the button for 5 seconds<br>to send your location to admin</div>
+  <button id="sosHoldBtn" onmousedown="startSOS(this)" onmouseup="cancelSOSHold()" ontouchstart="startSOS(this)" ontouchend="cancelSOSHold()">HOLD<br>5 SEC</button>
+  <div id="sosSentMsg"><div style="font-size:48px;margin-bottom:10px">🚨</div><div style="font-size:18px;font-weight:800;margin-bottom:8px">Alert Sent!</div><div style="font-size:14px;opacity:.85">Admin notified with your location.<br>Stay calm — help is on the way.</div></div>
+  <button class="sosCancelBtn" onclick="closeSOS()">Cancel — I'm safe</button>
+</div>
+
+<!-- Visit Note Modal -->
+<div class="modal-bg" id="noteModal">
+  <div class="modal">
+    <div class="mhandle"></div>
+    <h3 class="mt">📝 New Visit Note</h3>
+    <div class="f"><label>Quick Activity Tags — tap to add to note</label>
+      <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px" id="actTagRow">
+        <button type="button" class="actag" onclick="addActTag(this,'Personal Care')">🧼 Personal Care</button>
+        <button type="button" class="actag" onclick="addActTag(this,'Medication')">💊 Medication</button>
+        <button type="button" class="actag" onclick="addActTag(this,'Meals')">🍽 Meals</button>
+        <button type="button" class="actag" onclick="addActTag(this,'Exercise')">🏃 Exercise</button>
+        <button type="button" class="actag" onclick="addActTag(this,'Social')">💬 Social</button>
+        <button type="button" class="actag" onclick="addActTag(this,'Transport')">🚗 Transport</button>
+        <button type="button" class="actag" onclick="addActTag(this,'Domestic')">🏠 Domestic</button>
+        <button type="button" class="actag" onclick="addActTag(this,'Other')">+ Other</button>
+      </div>
+    </div>
+    <div class="f"><label>Client</label><select id="nCl"></select></div>
+    <div class="fg2">
+      <div class="f"><label>Date</label><input type="date" id="nDt"></div>
+      <div class="f"><label>Time</label><input type="time" id="nTm"></div>
+    </div>
+    <div class="fg2">
+      <div class="f"><label>Mood</label>
+        <select id="nMo"><option value="happy">😊 Happy</option><option value="okay">😐 Okay</option><option value="low">😔 Low</option></select></div>
+      <div class="f"><label>Medications</label>
+        <select id="nMe"><option value="yes">✅ Taken</option><option value="no">❌ Not taken</option><option value="refused">⚠️ Refused</option></select></div>
+    </div>
+    <div class="f"><label>Nutrition</label>
+      <select id="nFo">
+        <option>Full breakfast — good appetite</option><option>Light breakfast — reduced appetite</option>
+        <option>Full lunch — good appetite</option><option>Refused meals</option><option>Special diet maintained</option>
+      </select></div>
+    <div class="f"><label>Mobility</label>
+      <select id="nMb">
+        <option>Good — independent with frame</option><option>Good — exercises completed</option>
+        <option>Assisted walking indoors</option><option>Limited — preferred to stay seated</option><option>Bed rest today</option>
+      </select></div>
+    <div class="f"><label>Personal Care</label>
+      <select id="nPc">
+        <option>Full shower assisted — independent</option><option>Full shower — full assist</option>
+        <option>Wash and dress completed</option><option>Declined shower today</option>
+      </select></div>
+    <div class="f"><label>Narrative Note</label>
+      <textarea id="nNt" placeholder="Describe the visit — observations, conversations, concerns…"></textarea></div>
+    <div class="f"><label>Vitals (optional)</label><input type="text" id="nVt" placeholder="BP 128/82 · HR 74 · SpO₂ 97%"></div>
+    <div class="mf">
+      <button class="bsec" onclick="closeModal('noteModal')">Cancel</button>
+      <button class="bpr" onclick="saveNote()">Save Note</button>
+    </div>
+  </div>
+</div>
+
+<!-- Incident Modal -->
+<div class="modal-bg" id="incModal">
+  <div class="modal">
+    <div class="mhandle"></div>
+    <h3 class="mt">⚠️ Report Incident</h3>
+    <div class="f"><label>Client</label><select id="iCl"></select></div>
+    <div class="fg2">
+      <div class="f"><label>Date</label><input type="date" id="iDt"></div>
+      <div class="f"><label>Time</label><input type="time" id="iTm"></div>
+    </div>
+    <div class="f"><label>Incident Type</label>
+      <select id="iTy">
+        <option>Near miss — fall</option><option>Fall — no injury</option><option>Fall — minor injury</option>
+        <option>Medication error</option><option>Client distress / aggression</option>
+        <option>Environmental hazard</option><option>Unexpected health change</option><option>Other</option>
+      </select></div>
+    <div class="f"><label>Severity</label>
+      <select id="iSv"><option value="low">Low</option><option value="med">Medium</option><option value="high">High</option></select></div>
+    <div class="f"><label>Description</label>
+      <textarea id="iDs" placeholder="Describe what happened, actions taken, and outcome…"></textarea></div>
+    <div class="f"><label>Witnesses / Others Notified</label>
+      <input type="text" id="iWi" placeholder="e.g. Family notified, GP called"></div>
+    <div class="mf">
+      <button class="bsec" onclick="closeModal('incModal')">Cancel</button>
+      <button class="bpr" onclick="saveIncident()">Submit Report</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- Forced Password Change Modal -->
+<div class="modal-bg" id="pwChangeModal">
+  <div class="modal">
+    <div class="mhandle"></div>
+    <h3 class="mt">🔒 Set Your Password</h3>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:16px;line-height:1.6">For security, please set a new password before continuing. Your new password must be at least 8 characters.</p>
+    <div class="f"><label>New Password</label><input type="password" id="newPwInput" placeholder="At least 8 characters" autocomplete="new-password"></div>
+    <div class="f"><label>Confirm New Password</label><input type="password" id="newPwInput2" placeholder="Repeat password" autocomplete="new-password"></div>
+    <div class="aerr" id="pwChangeErr"></div>
+    <div class="mf">
+      <button class="bpr" onclick="saveNewPassword()">Set Password &amp; Continue</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
+<script>
+var DB={
+  get:function(k,d){try{var v=localStorage.getItem('gc_'+k);return v!==null?JSON.parse(v):d}catch(e){return d}},
+  set:function(k,v){
+    try{localStorage.setItem('gc_'+k,JSON.stringify(v))}catch(e){}
+    if(sb){try{sb.from('app_data').upsert({key:k,value:v,portal:'carer',updated_at:new Date().toISOString()},{onConflict:'key'}).then(function(){}).catch(function(){});}catch(e){}}
+  }
+};
+
+function loadFromSupabase(){
+  if(!sb)return Promise.resolve();
+  return sb.from('app_data').select('key,value').eq('portal','carer').then(function(r){
+    if(r.data&&r.data.length>0){
+      r.data.forEach(function(row){try{localStorage.setItem('gc_'+row.key,JSON.stringify(row.value));}catch(e){}});
+    }
+  }).catch(function(){});
+}
+
+// ── SUPABASE ────────────────────────────────────────────────
+var SB_URL='https://mcasfdvxuzcecfahjrym.supabase.co';
+var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1jYXNmZHZ4dXpjZWNmYWhqcnltIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ0MDAwNTYsImV4cCI6MjEwOTk3NjA1Nn0.IbeaKEB_R4z_7IbsaX2puyyhwjaFKpdZ5qVVwxAcM-c';
+var sb=null;
+try{sb=supabase.createClient(SB_URL,SB_KEY);}catch(e){console.warn('Supabase unavailable, running offline');}
+
+var SDB={
+  save:async function(table,data){
+    if(!sb)return;
+    try{var r=await sb.from(table).insert(data);if(r.error)console.warn('SB:',r.error.message);}catch(e){}
+  },
+  load:async function(table,filters){
+    if(!sb)return[];
+    try{
+      var q=sb.from(table).select('*');
+      if(filters){Object.entries(filters).forEach(function(kv){q=q.eq(kv[0],kv[1]);});}
+      var r=await q.order('created_at',{ascending:false});
+      return r.data||[];
+    }catch(e){return[];}
+  },
+  log:async function(email,role,action,entity,details){
+    if(!sb)return;
+    try{await sb.from('audit_log').insert({user_email:email,user_role:role,action:action,entity_type:entity,details:details});}catch(e){}
+  },
+  subscribe:function(table,email,cb){
+    if(!sb)return;
+    try{
+      var opts={event:'INSERT',schema:'public',table:table};
+      if(email)opts.filter='recipient_email=eq.'+email;
+      sb.channel('rt_'+table+'_'+Date.now()).on('postgres_changes',opts,function(p){cb(p.new);}).subscribe();
+    }catch(e){}
+  }
+};
+var SEEDS=[
+  {email:'amara.osei@gmail.com',password:'carer123',name:'Amara Osei',role:'Personal Care Worker',
+   suburb:'Prahran',hourly:36.23,rating:4.9,quals:'Cert III HAC, First Aid, Manual Handling',phone:'0412 345 678'},
+  {email:'linh.nguyen@gmail.com',password:'carer123',name:'Linh Nguyen',role:'Registered Nurse',
+   suburb:'Doncaster',hourly:50.00,rating:4.95,quals:'BN, AHPRA Registered, IV Cert',phone:'0423 456 789'},
+  {email:'yianna.kostopoulos@outlook.com',password:'carer123',name:'Yianna Kostopoulos',role:'Community Care Worker',
+   suburb:'Oakleigh',hourly:34.46,rating:4.85,quals:'Cert III HAC, Dementia Care, First Aid',phone:'0434 567 890'},
+  {email:'daniel.park@hotmail.com',password:'carer123',name:'Daniel Park',role:'Personal Care Worker',
+   suburb:'Box Hill',hourly:36.23,rating:4.8,quals:'Cert III HAC, First Aid',phone:'0445 678 901'},
+  {email:'hiromi.watanabe@gmail.com',password:'carer123',name:'Hiromi Watanabe',role:'Allied Health Assistant',
+   suburb:'Glen Waverley',hourly:38.50,rating:4.9,quals:'Cert IV AHA, Physiotherapy Assist',phone:'0456 789 012'}
+];
+var SHIFTS={
+  'Amara Osei':[
+    {id:'s1',client:'Dorothy Chen',date:'2026-11-10',day:'Mon',time:'09:00-11:00',suburb:'Brighton',addr:'14 Bay St, Brighton',type:'Morning Care',status:'upcoming'},
+    {id:'s2',client:'Dorothy Chen',date:'2026-11-12',day:'Wed',time:'09:00-11:00',suburb:'Brighton',addr:'14 Bay St, Brighton',type:'Morning Care',status:'upcoming'},
+    {id:'s3',client:'Dorothy Chen',date:'2026-11-14',day:'Fri',time:'09:00-12:00',suburb:'Brighton',addr:'14 Bay St, Brighton',type:'Extended + Physio',status:'upcoming'},
+    {id:'s4',client:'Dorothy Chen',date:'2026-11-09',day:'Sun',time:'09:00-11:00',suburb:'Brighton',addr:'14 Bay St, Brighton',type:'Morning Care',status:'completed'}
+  ],
+  'Linh Nguyen':[
+    {id:'s5',client:'Emmanuel Okafor',date:'2026-11-10',day:'Mon',time:'10:00-12:00',suburb:'Doncaster',addr:'22 High St, Doncaster',type:'Therapy Session',status:'upcoming'},
+    {id:'s6',client:'Emmanuel Okafor',date:'2026-11-13',day:'Thu',time:'10:00-12:00',suburb:'Doncaster',addr:'22 High St, Doncaster',type:'Therapy Session',status:'upcoming'},
+    {id:'s7',client:'Emmanuel Okafor',date:'2026-11-09',day:'Sun',time:'10:00-12:00',suburb:'Doncaster',addr:'22 High St, Doncaster',type:'Therapy Session',status:'completed'}
+  ],
+  'Yianna Kostopoulos':[
+    {id:'s8',client:'Eleni Papadopoulos',date:'2026-11-10',day:'Mon',time:'08:30-12:00',suburb:'Oakleigh',addr:'7 Station Rd, Oakleigh',type:'Morning Care',status:'upcoming'},
+    {id:'s9',client:'Eleni Papadopoulos',date:'2026-11-11',day:'Tue',time:'08:30-12:00',suburb:'Oakleigh',addr:'7 Station Rd, Oakleigh',type:'Morning Care',status:'upcoming'},
+    {id:'s10',client:'Eleni Papadopoulos',date:'2026-11-09',day:'Sun',time:'08:30-12:00',suburb:'Oakleigh',addr:'7 Station Rd, Oakleigh',type:'Morning Care',status:'completed'}
+  ],
+  'Daniel Park':[
+    {id:'s11',client:'Eleni Papadopoulos',date:'2026-11-14',day:'Fri',time:'08:30-14:00',suburb:'Oakleigh',addr:'7 Station Rd, Oakleigh',type:'Extended Care',status:'upcoming'}
+  ],
+  'Hiromi Watanabe':[
+    {id:'s12',client:'Dorothy Chen',date:'2026-11-15',day:'Sat',time:'09:00-12:00',suburb:'Brighton',addr:'14 Bay St, Brighton',type:'Weekend Care',status:'upcoming'}
+  ]
+};
+var CLIENTS={
+  'Amara Osei':[{name:'Dorothy Chen',age:82,suburb:'Brighton',dx:'Arthritis, Osteoporosis',
+    carePlan:'Medication assistance, personal hygiene, fall prevention, light exercise, social engagement',
+    emergencyContact:'Margaret Chen (daughter) — 0412 345 678',allergies:'Penicillin',
+    primaryGP:'Dr. Sarah Liu — 03 9876 5432',notes:'Enjoys classical music, strong tea, morning paper'}],
+  'Linh Nguyen':[{name:'Emmanuel Okafor',age:78,suburb:'Doncaster',dx:'Stroke recovery, hypertension',
+    carePlan:'Physiotherapy exercises, medication management, speech exercises, BP monitoring, meal prep',
+    emergencyContact:'Robert Okafor (son) — 0423 456 789',allergies:'Sulfonamides',
+    primaryGP:'Dr. James Wong — 03 9765 4321',notes:'Motivated with recovery, responds well to encouragement'}],
+  'Yianna Kostopoulos':[{name:'Eleni Papadopoulos',age:85,suburb:'Oakleigh',dx:'Dementia (moderate), diabetes',
+    carePlan:'Dementia care, personal hygiene, nutrition monitoring, wandering prevention, Greek language engagement',
+    emergencyContact:'Sofia Papadopoulos (daughter) — 0434 567 890',allergies:'None known',
+    primaryGP:'Dr. Maria Alexiou — 03 9654 3210',notes:'Calm with Greek music, comfort object is a blue rosary'}],
+  'Daniel Park':[{name:'Eleni Papadopoulos',age:85,suburb:'Oakleigh',dx:'Dementia (moderate), diabetes',
+    carePlan:'Personal hygiene, nutrition, activity engagement, calm environment maintenance',
+    emergencyContact:'Sofia Papadopoulos — 0434 567 890',allergies:'None known',
+    primaryGP:'Dr. Maria Alexiou — 03 9654 3210',notes:'Comfort object: blue rosary. Reassuring tone important'}],
+  'Hiromi Watanabe':[{name:'Dorothy Chen',age:82,suburb:'Brighton',dx:'Arthritis, Osteoporosis',
+    carePlan:'Personal care, exercise support, companionship, meal preparation',
+    emergencyContact:'Margaret Chen — 0412 345 678',allergies:'Penicillin',
+    primaryGP:'Dr. Sarah Liu — 03 9876 5432',notes:'Enjoys 1950s Australian jazz, strong tea, light craft activities'}]
+};
+var gps={watching:false,coords:null,error:null,watchId:null};
+var clockedIn=false;
+var CU=null;
+
+function authTab(t){
+  document.querySelectorAll('.atab').forEach(function(b,i){b.classList.toggle('on',(t==='l'&&i===0)||(t==='r'&&i===1))});
+  document.getElementById('lf').style.display=t==='l'?'block':'none';
+  document.getElementById('rf').style.display=t==='r'?'block':'none';
+}
+function getUsers(){return SEEDS.concat(DB.get('carerAccounts',[]));}
+function doLogin(){
+  var e=document.getElementById('le').value.trim().toLowerCase();
+  var p=document.getElementById('lp').value;
+  var u=getUsers().find(function(x){return x.email.toLowerCase()===e&&x.password===p});
+  if(!u){
+    document.getElementById('lerr').textContent='Invalid email or password. Please check your credentials.';
+    logActivity({type:'login_fail',portal:'carer',email:e,ts:Date.now()});
+    return;
+  }
+  loginAs(u);
+}
+function doRegister(){
+  var fn=document.getElementById('rfn').value.trim();
+  var ln=document.getElementById('rln').value.trim();
+  var em=document.getElementById('rem').value.trim().toLowerCase();
+  var ph=document.getElementById('rph').value.trim();
+  var rl=document.getElementById('rrl').value;
+  var pw=document.getElementById('rpw').value;
+  if(!fn||!ln||!em||!rl||!pw){document.getElementById('rerr').textContent='Please fill all fields.';return;}
+  if(pw.length<6){document.getElementById('rerr').textContent='Password must be 6+ characters.';return;}
+  if(getUsers().find(function(x){return x.email.toLowerCase()===em})){document.getElementById('rerr').textContent='Email already registered.';return;}
+  var reg=DB.get('carerAccounts',[]);
+  reg.push({email:em,password:pw,name:fn+' '+ln,role:rl,phone:ph,suburb:'',hourly:34.46,rating:0,quals:''});
+  DB.set('carerAccounts',reg);loginAs(reg[reg.length-1]);
+}
+function logActivity(entry){
+  try{var log=DB.get('gc_activityLog',[]);log.unshift(entry);if(log.length>500)log=log.slice(0,500);DB.set('gc_activityLog',log);}catch(e){}
+}
+function loginAs(u){
+  CU=u;DB.set('carerSession',{user:u,ts:Date.now()});
+  logActivity({type:'login',portal:'carer',name:u.name,email:u.email,ts:Date.now()});
+  SDB.log(u.email,'carer','login','session',{name:u.name});
+  SDB.subscribe('notifications',u.email,function(n){toast(n.title+(n.body?': '+n.body:''));});
+  document.getElementById('auth').style.display='none';document.getElementById('app').style.display='block';
+  var init=u.name.split(' ').map(function(w){return w[0]}).join('').slice(0,2).toUpperCase();
+  document.getElementById('topAv').textContent=init;
+  document.getElementById('topName').textContent=u.name.split(' ')[0];
+  clockedIn=DB.get('clockedIn_'+u.name,false);
+  startGPS();
+  document.getElementById('sosBtn').style.display='flex';
+  // Force password change if using temp password
+  if(u.mustChangePassword||u.password==='changeme123'){
+    document.getElementById('pwChangeModal').classList.add('on');
+    return;
+  }
+  loadFromSupabase().then(function(){ go('home'); }).catch(function(){ go('home'); });
+}
+function saveNewPassword(){
+  var np=document.getElementById('newPwInput').value;
+  var np2=document.getElementById('newPwInput2').value;
+  var err=document.getElementById('pwChangeErr');
+  if(!np||np.length<8){err.textContent='Password must be at least 8 characters.';return;}
+  if(np!==np2){err.textContent='Passwords do not match.';return;}
+  if(np==='changeme123'){err.textContent='Please choose a different password.';return;}
+  // Update in accounts
+  var accs=DB.get('carerAccounts',[]);
+  var idx=accs.findIndex(function(a){return a.email===CU.email;});
+  if(idx>-1){accs[idx].password=np;accs[idx].mustChangePassword=false;DB.set('carerAccounts',accs);}
+  CU.password=np;CU.mustChangePassword=false;
+  DB.set('carerSession',{user:CU,ts:Date.now()});
+  document.getElementById('pwChangeModal').classList.remove('on');
+  toast('Password updated successfully! 🔒');
+  go('home');
+}
+function logout(){
+  if(gps.watchId) navigator.geolocation.clearWatch(gps.watchId);
+  DB.set('carerSession',null);CU=null;clockedIn=false;gps={watching:false,coords:null,error:null,watchId:null};
+  document.getElementById('app').style.display='none';document.getElementById('auth').style.display='flex';
+  document.getElementById('sosBtn').style.display='none';
+}
+function go(v){
+  document.querySelectorAll('.sb,.bb').forEach(function(el){el.classList.remove('on')});
+  document.querySelectorAll('[data-v="'+v+'"]').forEach(function(el){el.classList.add('on')});
+  var views={home:vHome,shifts:vShifts,clock:vClock,clients:vClients,notes:vNotes,meds:vMeds,incidents:vInc,pay:vPay,profile:vProf,leave:vLeave,payslips:vPayslips,diary:vDiary,avail:vAvail,expenses:vExpenses,medadmin:vMedAdmin,vitals:vVitals,shiftcheck:vShiftCheck,shiftswap:vShiftSwap,myscore:vMyScore,timesheets:vTimesheets,compliance:vCompliance};
+  try{document.getElementById('content').innerHTML=(views[v]||vHome)();}
+  catch(e){document.getElementById('content').innerHTML='<div class="card">Error: '+e.message+'</div>';}
+  if(v==='home') setTimeout(startShiftTimer,250);
+  window.scrollTo(0,0);
+}
+function startShiftTimer(){
+  var el=document.getElementById('shiftTimerDisp');
+  if(!el) return;
+  clearInterval(window._stTimer);
+  var evts=DB.get('gc_allClockEvents',[]).filter(function(e){return e.carer===CU.name&&e.action==='in';});
+  var lastIn=evts.length>0?evts[0]:null;
+  if(!lastIn) return;
+  window._stTimer=setInterval(function(){
+    var e2=document.getElementById('shiftTimerDisp');
+    if(!e2){clearInterval(window._stTimer);return;}
+    var ms=Date.now()-lastIn.ts;
+    var h=Math.floor(ms/3600000);var m=Math.floor((ms%3600000)/60000);var s=Math.floor((ms%60000)/1000);
+    e2.textContent=(h>0?h+'h ':'')+m+'m '+s+'s';
+  },1000);
+}
+function toggleShiftTask(ti){
+  var key='shiftTask_'+CU.name+'_'+ti;
+  DB.set(key,!DB.get(key,false));
+  go('home');
+}
+function myS(){return SHIFTS[CU.name]||[]}
+function myC(){return CLIENTS[CU.name]||[]}
+function startGPS(cb){
+  if(!navigator.geolocation){gps.error='GPS not available on this device.';if(cb)cb();return;}
+  if(gps.watchId) navigator.geolocation.clearWatch(gps.watchId);
+  gps.watchId=navigator.geolocation.watchPosition(
+    function(pos){gps.coords={lat:pos.coords.latitude,lon:pos.coords.longitude,acc:Math.round(pos.coords.accuracy)};gps.error=null;if(cb)cb();},
+    function(err){gps.error=err.message;if(cb)cb();},
+    {enableHighAccuracy:true,maximumAge:10000,timeout:15000}
+  );
+}
+function coordStr(){
+  if(!gps.coords) return 'Locating…';
+  return gps.coords.lat.toFixed(5)+', '+gps.coords.lon.toFixed(5)+' (±'+gps.coords.acc+'m)';
+}
+function fmtTime(ts){return new Date(ts).toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit',hour12:true});}
+function doClock(action){
+  startGPS(function(){
+    var key='clockLog_'+CU.name;var log=DB.get(key,[]);
+    var entry={action:action,ts:Date.now(),coords:gps.coords,coordStr:coordStr(),error:gps.error,carer:CU.name};
+    log.unshift(entry);
+    if(log.length>50) log=log.slice(0,50);
+    DB.set(key,log);clockedIn=(action==='in');DB.set('clockedIn_'+CU.name,clockedIn);
+    logActivity({type:'clock_'+action,portal:'carer',name:CU.name,email:CU.email,coords:gps.coords,ts:Date.now()});
+    var allClock=DB.get('gc_allClockEvents',[]);allClock.unshift(entry);if(allClock.length>200)allClock=allClock.slice(0,200);DB.set('gc_allClockEvents',allClock);
+    toast('Clocked '+(action==='in'?'IN ✅':'OUT ✅')+' — GPS '+(gps.coords?'captured ±'+gps.coords.acc+'m':'not captured'));
+    if(action==='out'){
+      var cs=myC();var clientName=cs.length?cs[0].name:'Unknown Client';
+      setTimeout(function(){showPostShiftStory(clientName);},600);
+    } else {go('clock');}
+  });
+}
+var TIPS=[
+  {icon:'💛',tip:'A warm greeting sets the tone for the whole visit. Take a moment to make your client smile when you arrive.'},
+  {icon:'🌿',tip:'Small acts of kindness — a favourite song, a cup of tea their way — build trust that transforms care.'},
+  {icon:'📋',tip:'Clear, detailed notes protect your clients and demonstrate your professionalism. Write as if you\'re telling a story.'},
+  {icon:'🤝',tip:'Family members worry. When you notice something positive, share it — it means the world to them.'},
+  {icon:'💪',tip:'You are doing meaningful work. Every visit you make improves someone\'s quality of life.'},
+  {icon:'🌟',tip:'Consistency is a gift. When clients know what to expect from you, they feel safe and at ease.'}
+];
+function vHome(){
+  var _now=new Date();var today=_now.getFullYear()+'-'+(''+((_now.getMonth()+1))).padStart(2,'0')+'-'+(''+_now.getDate()).padStart(2,'0');
+  var _days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];var _months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var _todayStr=_days[_now.getDay()]+', '+_now.getDate()+' '+_months[_now.getMonth()]+' '+_now.getFullYear();
+  var todayS=myS().filter(function(s){return s.date===today});
+  var nextS=myS().filter(function(s){return s.status==='upcoming'}).slice(0,3);
+  var notes=DB.get('visitNotes_'+CU.name,[]);
+  var _weekStart=new Date(_now);_weekStart.setDate(_now.getDate()-_now.getDay());var _ws=_weekStart.toISOString().slice(0,10);
+  var wkNotes=notes.filter(function(n){return n.date>=_ws});
+  var hr=_now.getHours();
+  var greet=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
+  var tip=TIPS[_now.getDate()%TIPS.length];
+  var html='<div class="wband">'
+    +'<div class="wbt">'+_todayStr+'</div>'
+    +'<div class="wbn">'+greet+', '+CU.name.split(' ')[0]+'</div>'
+    +'<div class="wbr">'+CU.role+(CU.rating?' · <span style="color:var(--gold)">★ '+CU.rating+'</span>':'')+'</div></div>';
+  // Wellbeing check-in
+  var todayDate=new Date().toISOString().slice(0,10);
+  var wbKey='gc_wellbeingCheckins';
+  var wbCheckins=DB.get(wbKey,[]);
+  var alreadyCheckedIn=wbCheckins.some(function(c){return c.email===CU.email&&c.date===todayDate;});
+  if(!alreadyCheckedIn){
+    html+='<div class="card" style="border-left:3px solid var(--gold);margin-bottom:12px">'
+      +'<div class="chd">🌟 Daily Wellbeing Check-In</div>'
+      +'<div style="font-size:13px;color:var(--text2);margin-bottom:12px">How are you feeling today?</div>'
+      +'<div style="display:flex;justify-content:space-around;padding:4px 0">';
+    var wbEmojis=[['😞','1','Rough'],['😕','2','Low'],['😐','3','Okay'],['😊','4','Good'],['😄','5','Great']];
+    wbEmojis.forEach(function(e){
+      html+='<button onclick="submitWellbeing(\''+e[1]+'\')" style="display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 14px;border:2px solid var(--border);border-radius:var(--r);background:var(--surface);cursor:pointer;transition:.2s;font-size:28px" onmouseover="this.style.borderColor=\'var(--gold)\';this.style.background=\'var(--goldsft)\'" onmouseout="this.style.borderColor=\'var(--border)\';this.style.background=\'var(--surface)\'">'+e[0]+'<span style="font-size:10px;color:var(--text3);font-weight:700">'+e[2]+'</span></button>';
+    });
+    html+='</div></div>';
+  } else {
+    var myCheckin=wbCheckins.filter(function(c){return c.email===CU.email&&c.date===todayDate;})[0];
+    if(myCheckin){
+      html+='<div class="card" style="border-left:3px solid var(--sage);margin-bottom:12px;background:var(--sagesft)">'
+        +'<div style="font-size:13px;font-weight:800;color:var(--sage)">Thanks! Your team cares about you 💛</div>'
+        +'<div style="font-size:12px;color:var(--text3);margin-top:3px">Today\'s check-in recorded.</div>'
+        +'</div>';
+    }
+  }
+  // Appreciation wall
+  var appreciations=DB.get('gc_appreciations',[]);
+  var myAppreciations=appreciations.filter(function(a){return a.recipientEmail===CU.email;}).slice(0,3);
+  if(myAppreciations.length>0){
+    html+='<div class="card" style="border-left:3px solid var(--gold);margin-bottom:12px">'
+      +'<div class="chd">💛 Appreciation Wall</div>';
+    myAppreciations.forEach(function(a){
+      html+='<div style="padding:10px 0;border-bottom:1px solid var(--border)">'
+        +'<div style="font-size:13px;color:var(--text2);line-height:1.6">"'+a.message+'"</div>'
+        +'<div style="font-size:11px;color:var(--text3);margin-top:3px">— '+(a.senderName||'Your team')+' · '+(a.date||'')+'</div>'
+        +'</div>';
+    });
+    html+='</div>';
+  } else {
+    html+='<div class="card" style="border-left:3px solid var(--gold);margin-bottom:12px">'
+      +'<div style="font-size:13px;color:var(--text3)">💛 No appreciations yet — your work is valued!</div>'
+      +'</div>';
+  }
+  html+='<div class="tipcard"><div class="tipicon">'+tip.icon+'</div><div><div class="tiptitle">Care Tip of the Day</div><div class="tiptext">'+tip.tip+'</div></div></div>';
+  html+='<div class="g3" style="margin-bottom:14px">'
+    +'<div class="st"><div class="stn">'+myS().filter(function(s){return s.status==='completed'}).length+'</div><div class="stl">Visits done</div></div>'
+    +'<div class="st"><div class="stn">'+myC().length+'</div><div class="stl">My clients</div></div>'
+    +'<div class="st"><div class="stn">'+wkNotes.length+'</div><div class="stl">Notes this week</div></div>'
+    +'</div>';
+  var rate=(CU.hourly||36.23)*1.25;
+  var cmpltS=myS().filter(function(s){return s.status==='completed'});
+  var estHrs=cmpltS.reduce(function(a,s){try{var t=s.time.split('-');var sa=t[0].split(':'),ea=t[1].split(':');return a+(parseInt(ea[0])*60+parseInt(ea[1]||0)-parseInt(sa[0])*60-parseInt(sa[1]||0))/60;}catch(e2){return a;}},0);
+  var estEarn=estHrs*rate;
+  var pendExp=DB.get('gc_expenses_'+CU.name,[]).filter(function(e){return e.status==='pending'}).length;
+  html+='<div style="background:linear-gradient(135deg,#1e1a16,#3a2f24);color:#fff;border-radius:var(--r);padding:18px;margin-bottom:14px">'
+    +'<div style="font-size:11px;opacity:.55;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px">Performance This Period</div>'
+    +'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">'
+    +'<div style="text-align:center"><div style="font-family:\'Bodoni Moda\',serif;font-size:24px;color:var(--gold)">$'+Math.round(estEarn)+'</div><div style="font-size:10px;opacity:.55;text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Est. Earnings</div></div>'
+    +'<div style="text-align:center"><div style="font-family:\'Bodoni Moda\',serif;font-size:24px;color:var(--gold)">'+estHrs.toFixed(1)+'h</div><div style="font-size:10px;opacity:.55;text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Hours Worked</div></div>'
+    +'<div style="text-align:center"><div style="font-family:\'Bodoni Moda\',serif;font-size:24px;color:var(--gold)">'+(CU.rating||'—')+'</div><div style="font-size:10px;opacity:.55;text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Rating ★</div></div>'
+    +'</div>'
+    +(pendExp>0?'<div style="margin-top:12px;background:rgba(201,168,76,.15);border-radius:var(--rs);padding:8px 12px;font-size:12px;color:var(--gold)">🧾 You have '+pendExp+' pending expense claim'+(pendExp>1?'s':'')+'</div>':'')
+    +'</div>';
+  if(todayS.length>0){
+    html+='<div class="card"><div class="chd">📅 Today\'s Shifts</div>';
+    todayS.forEach(function(s){
+      var mapsUrl='https://maps.google.com/?q='+encodeURIComponent(s.addr+' '+s.suburb+' VIC Australia');
+      html+='<div class="srow"><div class="sr-top"><div>'
+        +'<div class="sr-cl">'+s.client+'</div>'
+        +'<div class="sr-me">⏰ '+s.time+' · '+s.type+'</div>'
+        +'<div class="sr-me">📍 '+s.addr+'</div></div>'
+        +'<span class="bdg '+(s.status==='completed'?'bg-g':'bg-gld')+'">'+s.status+'</span></div>'
+        +'<div class="sr-ac">'
+        +(s.status!=='completed'?'<button class="bsm b-gr" onclick="go(\'clock\')">🕐 Clock In</button>':'')
+        +'<button class="bsm b-gl" onclick="openNote(\''+s.client+'\')">📝 Note</button>'
+        +'<a href="'+mapsUrl+'" target="_blank" class="dir-btn">🗺 Directions</a>'
+        +'</div></div>';
+    });
+    html+='</div>';
+  }
+  // Active shift detection — shows live timer + checklist when clocked in
+  if(clockedIn){
+    var _cEvts=DB.get('gc_allClockEvents',[]).filter(function(e){return e.carer===CU.name&&e.action==='in';});
+    var _lastIn=_cEvts.length>0?_cEvts[0]:null;
+    var _shiftMs=_lastIn?Date.now()-_lastIn.ts:0;
+    var _sH=Math.floor(_shiftMs/3600000);var _sM=Math.floor((_shiftMs%3600000)/60000);
+    var _shiftStr=(_sH>0?_sH+'h ':'')+_sM+'m';
+    var _activeTasks=['🤝 Client greeted','🛡️ Safety check done','💊 Meds verified','📝 Notes ready','📞 Fam. contacted if needed'];
+    var _shiftClient=todayS.length>0?todayS[0].client:'';
+    html+='<div class="card" style="border:2px solid var(--gold);background:linear-gradient(135deg,var(--goldsft),#fff);margin-bottom:4px">'
+      +'<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">'
+      +'<div style="width:11px;height:11px;border-radius:50%;background:#4caf50;animation:pulseGreen 1.5s infinite;flex-shrink:0"></div>'
+      +'<div class="chd" style="margin:0;color:var(--gold2)">🕐 Active Shift</div>'
+      +'<div id="shiftTimerDisp" style="margin-left:auto;font-family:\'Bodoni Moda\',serif;font-size:22px;font-weight:600;color:var(--gold)">'+_shiftStr+'</div>'
+      +'</div>'
+      +(_shiftClient?'<div style="font-size:13px;color:var(--text2);margin-bottom:12px">👤 <strong>'+_shiftClient+'</strong></div>':'')
+      +'<div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin-bottom:8px">Visit Checklist</div>'
+      +'<div style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px">';
+    _activeTasks.forEach(function(t,ti){
+      var ck=DB.get('shiftTask_'+CU.name+'_'+ti,false);
+      html+='<div onclick="toggleShiftTask('+ti+')" style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:8px 10px;border-radius:var(--rs);background:'+(ck?'var(--sagesft)':'var(--surface2)')+';transition:.15s">'
+        +'<div style="width:18px;height:18px;border-radius:5px;border:2px solid '+(ck?'var(--sage)':'var(--border)')+';background:'+(ck?'var(--sage)':'transparent')+';flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:800">'+(ck?'✓':'')+'</div>'
+        +'<span style="font-size:13px;'+(ck?'color:var(--text3);text-decoration:line-through':'')+'">'+t+'</span>'
+        +'</div>';
+    });
+    html+='</div>'
+      +'<button class="bsm b-gr" onclick="go(\'clock\')" style="width:100%;padding:11px;text-align:center;font-weight:800">⏹ Clock Out</button>'
+      +'</div>';
+  }
+  html+='<div class="card"><div class="chd">🗓 Upcoming Visits</div>';
+  if(nextS.length>0){
+    nextS.forEach(function(s){
+      html+='<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)">'
+        +'<div><div style="font-size:13px;font-weight:800">'+s.day+' '+s.date.slice(5).replace('-','/')+'</div>'
+        +'<div style="font-size:12px;color:var(--text3)">'+s.time+' · '+s.client+'</div></div>'
+        +'<span class="bdg bg-b">'+s.type+'</span></div>';
+    });
+  } else {html+='<div style="font-size:13px;color:var(--text3)">No upcoming shifts.</div>';}
+  html+='</div>';
+  // My week at a glance
+  var _weekShifts=myS();var _today2=new Date().toISOString().slice(0,10);
+  var _ws2=new Date();_ws2.setDate(_ws2.getDate()-_ws2.getDay());var _ws2str=_ws2.toISOString().slice(0,10);
+  var _we2=new Date(_ws2);_we2.setDate(_ws2.getDate()+6);var _we2str=_we2.toISOString().slice(0,10);
+  var _weekDone=_weekShifts.filter(function(s){return s.status==='completed'&&s.date>=_ws2str&&s.date<=_we2str;});
+  var _weekUp=_weekShifts.filter(function(s){return s.status==='upcoming'&&s.date>=_today2&&s.date<=_we2str;});
+  var _weekHrs=_weekDone.reduce(function(a,s){try{var t=s.time.split('-');var sa=t[0].split(':'),ea=t[1].split(':');return a+(parseInt(ea[0])*60+parseInt(ea[1]||0)-parseInt(sa[0])*60-parseInt(sa[1]||0))/60;}catch(e3){return a;}},0);
+  html+='<div class="card" style="background:linear-gradient(135deg,#f8f4ef,#fff);border:none;box-shadow:var(--sh)">'
+    +'<div class="chd">📊 My Week at a Glance</div>'
+    +'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px">'
+    +'<div style="text-align:center;padding:10px 0"><div style="font-family:\'Bodoni Moda\',serif;font-size:26px;font-weight:600;color:var(--navy)">'+_weekDone.length+'</div><div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Done</div></div>'
+    +'<div style="text-align:center;padding:10px 0;border-left:1px solid var(--border);border-right:1px solid var(--border)"><div style="font-family:\'Bodoni Moda\',serif;font-size:26px;font-weight:600;color:var(--navy)">'+_weekHrs.toFixed(1)+'h</div><div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Hours</div></div>'
+    +'<div style="text-align:center;padding:10px 0"><div style="font-family:\'Bodoni Moda\',serif;font-size:26px;font-weight:600;color:var(--navy)">'+_weekUp.length+'</div><div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Remaining</div></div>'
+    +'</div>'
+    +(_weekUp.length>0?'<div style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px"><div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin-bottom:8px">Coming up this week</div>'
+      +_weekUp.slice(0,3).map(function(s){return '<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border)">'
+        +'<div><div style="font-size:13px;font-weight:700">'+s.client+'</div><div style="font-size:11px;color:var(--text3)">'+s.day+' · '+s.time+'</div></div>'
+        +'<span class="bdg bg-gld">'+s.type+'</span></div>';}).join('')
+      +'</div>':'')
+    +'</div>';
+  html+='<div class="card"><div class="chd">⚡ Quick Actions</div>'
+    +'<div style="display:flex;flex-wrap:wrap;gap:10px">'
+    +'<button class="bsm b-gr" onclick="go(\'clock\')">📍 Clock In/Out</button>'
+    +'<button class="bsm b-gl" onclick="openNote()">📝 Visit Note</button>'
+    +'<button class="bsm b-rd" onclick="openInc()">⚠️ Incident</button>'
+    +'<button class="bsm" style="background:var(--surface2);color:var(--text2)" onclick="go(\'shifts\')">📋 All Shifts</button>'
+    +'<button class="bsm" style="background:var(--surface2);color:var(--text2)" onclick="go(\'expenses\')">🧾 Log Expense</button>'
+    +'</div></div>';
+  return html;
+}
+function vShifts(){
+  var shifts=myS();
+  var upcoming=shifts.filter(function(s){return s.status==='upcoming'});
+  var past=shifts.filter(function(s){return s.status==='completed'});
+  var html='<h2 class="ptitle">My Shifts</h2>';
+  if(upcoming.length>0){
+    html+='<div class="card"><div class="chd">📅 Upcoming ('+upcoming.length+')</div>';
+    upcoming.forEach(function(s){
+      html+='<div class="srow"><div class="sr-top"><div>'
+        +'<div class="sr-cl">'+s.client+'</div>'
+        +'<div class="sr-me">'+s.day+' '+s.date.slice(5).replace('-','/')+' · '+s.time+'</div>'
+        +'<div class="sr-me">📍 '+s.addr+'</div>'
+        +'<div style="margin-top:5px"><span class="bdg bg-b">'+s.type+'</span></div>'
+        +'</div></div>'
+        +'<div class="sr-ac">'
+        +'<button class="bsm b-gr" onclick="go(\'clock\')">🕐 Clock In</button>'
+        +'<button class="bsm b-gl" onclick="openNote(\''+s.client+'\')">📝 Note</button>'
+        +'</div></div>';
+    });
+    html+='</div>';
+  }
+  if(past.length>0){
+    html+='<div class="card"><div class="chd">✅ Completed ('+past.length+')</div>';
+    past.forEach(function(s){
+      html+='<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)">'
+        +'<div><div style="font-size:13px;font-weight:700">'+s.client+'</div>'
+        +'<div style="font-size:12px;color:var(--text3)">'+s.date+' · '+s.time+'</div></div>'
+        +'<span class="bdg bg-g">Done</span></div>';
+    });
+    html+='</div>';
+  }
+  if(!shifts.length) html+='<div class="card"><div style="font-size:13px;color:var(--text3)">No shifts scheduled yet.</div></div>';
+  return html;
+}
+function toggleCheck(id){var el=document.getElementById(id);var mk=document.getElementById(id+'_mk');if(!el||!mk) return;var done=el.dataset.done==='1';el.dataset.done=done?'0':'1';mk.className='checkmark'+(done?'':' done');mk.textContent=done?'':' ✓';}
+function vClock(){
+  var key='clockLog_'+CU.name;var log=DB.get(key,[]);
+  var statusTxt=clockedIn?'Currently clocked IN':'Currently clocked OUT';
+  var html='<div class="card" style="margin-bottom:14px"><div class="chd">✅ Pre-Shift Checklist</div>'
+    +'<div style="font-size:12px;color:var(--text3);margin-bottom:10px">Confirm before clocking in:</div>';
+  var checks=[{id:'chk1',label:'PPE ready (gloves, apron as required)'},
+              {id:'chk2',label:'ID badge visible'},
+              {id:'chk3',label:'Care plan reviewed for today'}];
+  checks.forEach(function(c){
+    html+='<div class="checklist-item" id="'+c.id+'" data-done="0" onclick="toggleCheck(\''+c.id+'\')">'
+      +'<div class="checkmark" id="'+c.id+'_mk"></div>'
+      +'<span style="font-size:13px;color:var(--text2)">'+c.label+'</span></div>';
+  });
+  html+='</div>'
+    +'<div class="gps-card">'
+    +'<div class="gps-title">📍 GPS Clock In / Out</div>'
+    +'<div class="gps-sub">Your location is recorded with every clock event for compliance and safety.</div>'
+    +'<div class="gps-status">'
+    +'<div class="gdot '+(clockedIn?'ok':'off')+'"></div>'
+    +'<div><div style="font-size:13px;font-weight:700">'+statusTxt+'</div>'
+    +'<div class="gcoords">'+(gps.coords?coordStr():'Tap a button — location will be captured')+'</div></div></div>'
+    +'<div class="gbtns">'
+    +'<button class="bck bck-in" '+(clockedIn?'disabled':'')+' onclick="doClock(\'in\')">▶ Clock In</button>'
+    +'<button class="bck bck-out" '+(!clockedIn?'disabled':'')+' onclick="doClock(\'out\')">■ Clock Out</button>'
+    +'</div>';
+  if(log.length>0){
+    html+='<div class="clog">';
+    log.slice(0,6).forEach(function(e){
+      var d=new Date(e.ts);
+      html+='<div class="clrow">'
+        +'<span class="bdg '+(e.action==='in'?'bg-g':'bg-r')+'">'+(e.action==='in'?'IN':'OUT')+'</span>'
+        +'<span style="font-size:12px;opacity:.8">'+d.toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit',hour12:true})+'</span>'
+        +'<span class="cll">'+(e.coords?e.coords.lat.toFixed(4)+','+e.coords.lon.toFixed(4):(e.error?'No GPS':'—'))+'</span>'
+        +'</div>';
+    });
+    html+='</div>';
+  }
+  html+='</div>';
+  html+='<div class="card"><div class="chd">ℹ️ GPS Tracking</div>'
+    +'<div style="font-size:13px;color:var(--text2);line-height:1.8">'
+    +'<div>• Exact coordinates captured at every clock event</div>'
+    +'<div>• Confirms your presence at the client\'s address</div>'
+    +'<div>• All records stored for payroll and compliance</div>'
+    +'<div>• Accuracy shown in metres (±Xm)</div>'
+    +'<div style="margin-top:8px;font-size:12px;color:var(--text3)">If location is blocked, check your browser settings and allow location access for this site.</div>'
+    +'</div></div>';
+  if(log.length>0){
+    html+='<div class="card"><div class="chd">📊 Clock History</div>'
+      +'<div class="tw"><table><thead><tr><th>Action</th><th>Time</th><th>Date</th><th>Lat, Lon</th><th>Acc</th></tr></thead><tbody>';
+    log.forEach(function(e){
+      var d=new Date(e.ts);
+      html+='<tr><td><span class="bdg '+(e.action==='in'?'bg-g':'bg-r')+'">'+(e.action==='in'?'Clock IN':'Clock OUT')+'</span></td>'
+        +'<td>'+d.toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit',hour12:true})+'</td>'
+        +'<td>'+d.toLocaleDateString('en-AU')+'</td>'
+        +'<td style="font-family:monospace;font-size:11px">'+(e.coords?e.coords.lat.toFixed(5)+', '+e.coords.lon.toFixed(5):(e.error?'GPS unavailable':'—'))+'</td>'
+        +'<td>'+(e.coords?'±'+e.coords.acc+'m':'—')+'</td></tr>';
+    });
+    html+='</tbody></table></div></div>';
+  }
+  return html;
+}
+function vClients(){
+  var clients=myC();
+  var html='<h2 class="ptitle">My Clients</h2>';
+  if(!clients.length) return html+'<div class="card"><div style="font-size:13px;color:var(--text3)">No clients assigned yet.</div></div>';
+  clients.forEach(function(c){
+    html+='<div class="card">'
+      +'<div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">'
+      +'<div style="width:50px;height:50px;border-radius:50%;background:var(--goldsft);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">👤</div>'
+      +'<div><div style="font-size:17px;font-weight:800">'+c.name+'</div>'
+      +'<div style="font-size:12px;color:var(--text3)">Age '+c.age+' · '+c.suburb+'</div></div></div>'
+      +'<div class="ir"><span class="il">Diagnosis</span><span class="iv" style="text-align:right;max-width:60%">'+c.dx+'</span></div>'
+      +'<div class="ir"><span class="il">Allergies</span><span class="iv" style="color:var(--red)">'+c.allergies+'</span></div>'
+      +'<div class="ir"><span class="il">GP</span><span class="iv">'+c.primaryGP+'</span></div>'
+      +'<div class="ir"><span class="il">Emergency</span><span class="iv" style="text-align:right;max-width:65%">'+c.emergencyContact+'</span></div>'
+      +'<div style="margin-top:10px;background:var(--surface2);border-radius:var(--rs);padding:12px 14px">'
+      +'<div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin-bottom:4px">Care Plan</div>'
+      +'<div style="font-size:13px;color:var(--text2);line-height:1.7">'+c.carePlan+'</div></div>'
+      +'<div style="margin-top:8px;padding:10px 14px;background:var(--goldsft);border-radius:var(--rs)">'
+      +'<div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--gold2);margin-bottom:3px">Carer Notes</div>'
+      +'<div style="font-size:13px;color:var(--text2)">'+c.notes+'</div></div>'
+      +'<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">'
+      +'<button class="bsm b-gl" onclick="openNote(\''+c.name+'\')">📝 Visit Note</button>'
+      +'<button class="bsm b-rd" onclick="openInc(\''+c.name+'\')">⚠️ Incident</button>'
+      +'</div></div>';
+  });
+  return html;
+}
+function vNotes(){
+  var notes=DB.get('visitNotes_'+CU.name,[]);
+  var SEED=(CU.name==='Amara Osei'?[{client:'Dorothy Chen',date:'2026-11-09',time:'10:30',mood:'happy',meds:'yes',
+    food:'Full breakfast — porridge, toast, OJ',mob:'Walked to garden with frame',pc:'Full shower assisted',
+    vitals:'BP 128/82 · HR 74 · SpO2 97%',
+    note:'Dorothy was in great spirits today! Talked about her grandchildren and enjoyed the sunshine. Medication taken on time. Appetite excellent.'}]:[]);
+  var all=SEED.concat(notes);
+  var html='<h2 class="ptitle">Visit Notes</h2>'
+    +'<button class="bpr" style="margin-bottom:14px;padding:11px 20px;border-radius:var(--rs)" onclick="openNote()">+ New Visit Note</button>';
+  if(!all.length) return html+'<div class="card"><div style="font-size:13px;color:var(--text3)">No notes yet. Add your first visit note above.</div></div>';
+  html+='<div class="tl">';
+  all.slice().reverse().forEach(function(n){
+    var mc=n.mood==='happy'?'mhappy':n.mood==='okay'?'mokay':'mlow';
+    var ml=n.mood==='happy'?'Happy':n.mood==='okay'?'Calm':'Low';
+    html+='<div class="tli"><div class="tld"></div>'
+      +'<div class="tlw">'+n.date+' · '+n.time+'</div>'
+      +'<div class="tlb"><div class="tlc">'+n.client+'</div>'
+      +'<div class="mdrow"><div class="mdd '+mc+'"></div><span class="mdt">'+ml+'</span>'
+      +(n.meds==='yes'?'<span style="margin-left:8px;font-size:12px;color:var(--sage)">💊 Meds taken</span>':'')
+      +'</div>'
+      +'<div class="tlt" style="margin-top:5px">'+n.note+'</div>'
+      +(n.vitals?'<div style="font-size:11px;color:var(--text3);margin-top:5px;font-family:monospace">'+n.vitals+'</div>':'')
+      +'</div></div>';
+  });
+  return html+'</div>';
+}
+function vMeds(){
+  var meds=DB.get('medsLog_'+CU.name,[]);
+  var SEED=(CU.name==='Amara Osei'?[{client:'Dorothy Chen',date:'2026-11-09',time:'09:30',
+    meds:['Paracetamol 500mg','Calcium supplement','Amlodipine 5mg'],status:'administered',
+    note:'All taken with morning water. No issues.'}]:[]);
+  var all=SEED.concat(meds);
+  var html='<h2 class="ptitle">Medication Log</h2>';
+  html+='<div class="card"><div class="chd">⚠️ Reminder</div>'
+    +'<div style="font-size:13px;color:var(--text2);line-height:1.7">Only administer medications listed in the client\'s care plan. Record every medication event. Notify the care coordinator of any errors.</div></div>';
+  if(!all.length) return html+'<div class="card"><div style="font-size:13px;color:var(--text3)">No medication records yet.</div></div>';
+  all.slice().reverse().forEach(function(m){
+    html+='<div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:8px">'
+      +'<div style="font-size:14px;font-weight:800">'+m.client+'</div>'
+      +'<span class="bdg '+(m.status==='administered'?'bg-g':m.status==='refused'?'bg-r':'bg-o')+'">'+m.status+'</span></div>'
+      +'<div style="font-size:12px;color:var(--text3);margin-bottom:8px">'+m.date+' · '+m.time+'</div>'
+      +'<div style="display:flex;flex-wrap:wrap;gap:6px">';
+    m.meds.forEach(function(med){html+='<span style="background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:3px 10px;font-size:12px;color:var(--text2)">'+med+'</span>';});
+    html+='</div>'+(m.note?'<div style="font-size:12px;color:var(--text2);margin-top:8px">'+m.note+'</div>':'')+'</div>';
+  });
+  return html;
+}
+function vInc(){
+  var incs=DB.get('incidents_'+CU.name,[]);
+  var html='<h2 class="ptitle">Incident Reports</h2>'
+    +'<button class="bpr" style="margin-bottom:14px;padding:11px 20px;border-radius:var(--rs)" onclick="openInc()">+ Report Incident</button>';
+  if(!incs.length) return html+'<div class="card"><div style="font-size:13px;color:var(--text3)">No incidents recorded. That\'s great! 🌟</div></div>';
+  incs.slice().reverse().forEach(function(inc){
+    var sc=inc.sev==='high'?'bg-r':inc.sev==='med'?'bg-o':'bg-gld';
+    html+='<div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:6px">'
+      +'<div style="font-size:14px;font-weight:800">'+inc.type+'</div>'
+      +'<span class="bdg '+sc+'">'+inc.sev.toUpperCase()+'</span></div>'
+      +'<div style="font-size:12px;color:var(--text3);margin-bottom:8px">'+inc.client+' · '+inc.date+' '+inc.time+'</div>'
+      +'<div style="font-size:13px;color:var(--text2);line-height:1.6">'+inc.desc+'</div>'
+      +(inc.witnesses?'<div style="font-size:12px;color:var(--text3);margin-top:6px">'+inc.witnesses+'</div>':'')
+      +'</div>';
+  });
+  return html;
+}
+function vPay(){
+  var shifts=myS();var completed=shifts.filter(function(s){return s.status==='completed'});
+  var rate=CU.hourly||34.46;var casual=1.25;
+  function parseHrs(t){var p=t.split('-');if(p.length!==2) return 2;
+    function tm(s){var x=s.split(':');return parseInt(x[0])*60+parseInt(x[1]);}
+    return (tm(p[1])-tm(p[0]))/60;}
+  function pen(s){var d=new Date(s.date).getDay();return d===0?2.0:d===6?1.5:1.0;}
+  var totalH=0,totalP=0;
+  completed.forEach(function(s){var h=parseHrs(s.time);var p=pen(s);totalH+=h;totalP+=h*rate*casual*p;});
+  var html='<h2 class="ptitle">Pay & Hours</h2>';
+  html+='<div class="paycard">'
+    +'<div style="font-size:11px;opacity:.6;letter-spacing:.1em;text-transform:uppercase">Estimated earnings — Nov 2026</div>'
+    +'<div class="payamt">$'+totalP.toFixed(2)+'</div>'
+    +'<div style="font-size:12px;opacity:.6;margin-bottom:14px">Casual loading included</div>'
+    +'<div class="prow"><span>Base rate</span><span>$'+rate.toFixed(2)+'/hr</span></div>'
+    +'<div class="prow"><span>Casual loading</span><span>×1.25 (25%)</span></div>'
+    +'<div class="prow"><span>Total hours</span><span>'+totalH.toFixed(1)+'h</span></div>'
+    +'<div class="prow"><span>Super (12%)</span><span>$'+(totalP*0.12).toFixed(2)+'</span></div>'
+    +'</div>';
+  html+='<div class="card"><div class="chd">📊 SCHADS Award Rates</div>'
+    +'<div class="tw"><table><thead><tr><th>Day</th><th>Multiplier</th><th>Effective rate</th></tr></thead><tbody>'
+    +'<tr><td>Mon–Fri</td><td>×1.00</td><td>$'+(rate*casual).toFixed(2)+'/hr</td></tr>'
+    +'<tr><td>Saturday</td><td>×1.50</td><td>$'+(rate*casual*1.5).toFixed(2)+'/hr</td></tr>'
+    +'<tr><td>Sunday</td><td>×2.00</td><td>$'+(rate*casual*2).toFixed(2)+'/hr</td></tr>'
+    +'<tr><td>Public Holiday</td><td>×2.50</td><td>$'+(rate*casual*2.5).toFixed(2)+'/hr</td></tr>'
+    +'</tbody></table></div></div>';
+  if(completed.length>0){
+    html+='<div class="card"><div class="chd">📋 Completed Shifts</div>'
+      +'<div class="tw"><table><thead><tr><th>Date</th><th>Client</th><th>Hrs</th><th>Rate</th><th>Earnings</th></tr></thead><tbody>';
+    completed.forEach(function(s){
+      var h=parseHrs(s.time);var p=pen(s);var earn=h*rate*casual*p;
+      var d=new Date(s.date).getDay();
+      var dl=d===0?'Sun×2':d===6?'Sat×1.5':'Weekday';
+      html+='<tr><td>'+s.date+'<br><span style="font-size:11px;color:var(--text3)">'+dl+'</span></td>'
+        +'<td>'+s.client+'</td><td>'+h.toFixed(1)+'h</td>'
+        +'<td>$'+(rate*casual*p).toFixed(2)+'</td>'
+        +'<td style="font-weight:700;color:var(--gold)">$'+earn.toFixed(2)+'</td></tr>';
+    });
+    html+='</tbody></table></div></div>';
+  }
+  return html;
+}
+function vLeave(){
+  var key='gc_leaveRequests';var all=DB.get(key,[]);
+  var mine=all.filter(function(r){return r.email===CU.email;});
+  var pending=mine.filter(function(r){return r.status==='Pending';}).length;
+  var html='<h2 class="ptitle">Leave Requests</h2>';
+  html+='<div class="card" style="border-left:3px solid var(--gold)">'
+    +'<div class="chd">📋 Request Leave</div>'
+    +'<div class="form-row"><label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Leave Type</label>'
+    +'<select id="lvType" class="finput" style="width:100%">'
+    +'<option>Annual Leave</option><option>Sick Leave</option><option>Personal/Carer\'s Leave</option>'
+    +'<option>Compassionate Leave</option><option>Study Leave</option><option>Unpaid Leave</option>'
+    +'</select></div>'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0">'
+    +'<div><label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">From Date</label>'
+    +'<input type="date" id="lvFrom" class="finput" style="width:100%"></div>'
+    +'<div><label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">To Date</label>'
+    +'<input type="date" id="lvTo" class="finput" style="width:100%"></div>'
+    +'</div>'
+    +'<div style="margin-bottom:10px"><label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Reason / Notes</label>'
+    +'<textarea id="lvNote" class="finput" rows="3" style="width:100%;resize:vertical" placeholder="Please describe your reason for leave (optional)..."></textarea></div>'
+    +'<div style="margin-bottom:10px"><label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Medical Certificate attached?</label>'
+    +'<select id="lvCert" class="finput" style="width:100%"><option value="no">No</option><option value="yes">Yes — will provide separately</option></select></div>'
+    +'<button class="bsm b-gr" style="width:100%;padding:12px" onclick="submitLeave()">Submit Leave Request</button>'
+    +'</div>';
+  if(mine.length>0){
+    html+='<div class="card"><div class="chd">📜 My Leave History</div>';
+    mine.forEach(function(r){
+      var sc=r.status==='Approved'?'bg-g':r.status==='Rejected'?'bg-r':'bg-gld';
+      html+='<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)">'
+        +'<div style="flex:1"><div style="font-size:13px;font-weight:700">'+r.type+'</div>'
+        +'<div style="font-size:12px;color:var(--text3)">'+r.from+' → '+r.to+'</div>'
+        +(r.adminNote?'<div style="font-size:12px;color:var(--gold);margin-top:3px">Admin: '+r.adminNote+'</div>':'')
+        +'</div><span class="bdg '+sc+'">'+r.status+'</span></div>';
+    });
+    html+='</div>';
+  }
+  if(pending>0){html='<div class="card" style="background:#fff8e1;border:1px solid #e0c88a;margin-bottom:12px"><div style="font-size:13px;color:var(--navy)">⏳ You have <strong>'+pending+'</strong> pending leave request'+(pending>1?'s':'')+'</div></div>'+html;}
+  return html;
+}
+function submitLeave(){
+  var t=document.getElementById('lvType').value;
+  var f=document.getElementById('lvFrom').value;
+  var to=document.getElementById('lvTo').value;
+  var note=document.getElementById('lvNote').value.trim();
+  var cert=document.getElementById('lvCert').value;
+  if(!f||!to){toast('Please select start and end dates.');return;}
+  if(to<f){toast('End date must be after start date.');return;}
+  var req={id:Date.now(),email:CU.email,name:CU.name,type:t,from:f,to:to,note:note,cert:cert,status:'Pending',submitted:new Date().toISOString().slice(0,10)};
+  var key='gc_leaveRequests';var all=DB.get(key,[]);all.unshift(req);DB.set(key,all);
+  logActivity({type:'leave_request',portal:'carer',name:CU.name,email:CU.email,leaveType:t,from:f,to:to,ts:Date.now()});
+  toast('Leave request submitted ✅ Admin will review shortly.');go('leave');
+}
+
+function vPayslips(){
+  var rate=CU.hourly||34.46;var casual=1.25;
+  function parseHrs(t){var p=t.split('-');if(p.length!==2) return 2;
+    function tm(s){var x=s.split(':');return parseInt(x[0])*60+parseInt(x[1]);}
+    return (tm(p[1])-tm(p[0]))/60;}
+  function pen(s){var d=new Date(s.date).getDay();return d===0?2.0:d===6?1.5:1.0;}
+  var completed=myS().filter(function(s){return s.status==='completed'});
+  var totalH=0,totalGross=0;
+  completed.forEach(function(s){var h=parseHrs(s.time);var p=pen(s);totalH+=h;totalGross+=h*rate*casual*p;});
+  var super12=totalGross*0.12;var tfn=Math.max(0,totalGross*0.19);var net=totalGross-tfn;
+  var stored=DB.get('gc_payslips_'+CU.email,[]);
+  if(stored.length===0){
+    stored=[
+      {period:'October 2026',from:'2026-10-01',to:'2026-10-31',hours:68.5,gross:3214.80,super:385.78,tax:610.81,net:2603.99,status:'Paid'},
+      {period:'September 2026',from:'2026-09-01',to:'2026-09-30',hours:72.0,gross:3379.68,super:405.56,tax:641.94,net:2737.74,status:'Paid'},
+      {period:'August 2026',from:'2026-08-01',to:'2026-08-31',hours:64.0,gross:3004.16,super:360.50,tax:570.79,net:2433.37,status:'Paid'}
+    ];
+  }
+  var html='<h2 class="ptitle">My Payslips</h2>';
+  html+='<div class="paycard">'
+    +'<div style="font-size:11px;opacity:.6;letter-spacing:.1em;text-transform:uppercase">November 2026 — Current Period</div>'
+    +'<div class="payamt">$'+net.toFixed(2)+'<span style="font-size:14px;opacity:.6"> net</span></div>'
+    +'<div style="font-size:12px;opacity:.6;margin-bottom:14px">Based on completed shifts</div>'
+    +'<div class="prow"><span>Gross Pay</span><span>$'+totalGross.toFixed(2)+'</span></div>'
+    +'<div class="prow"><span>Total Hours</span><span>'+totalH.toFixed(1)+'h</span></div>'
+    +'<div class="prow"><span>Superannuation (12%)</span><span>$'+super12.toFixed(2)+'</span></div>'
+    +'<div class="prow"><span>Withholding Tax (est.)</span><span style="color:#e55">-$'+tfn.toFixed(2)+'</span></div>'
+    +'<div class="prow" style="font-weight:800;font-size:14px;color:var(--gold)"><span>Net Pay (est.)</span><span>$'+net.toFixed(2)+'</span></div>'
+    +'</div>';
+  html+='<div class="card"><div class="chd" style="display:flex;justify-content:space-between;align-items:center">📄 Pay History <button class="bsm b-gl" style="font-size:11px" onclick="reqPayslip()">📧 Email Me</button></div>'
+    +'<div class="tw"><table><thead><tr><th>Period</th><th>Hrs</th><th>Gross</th><th>Super</th><th>Net</th><th>Status</th></tr></thead><tbody>';
+  stored.forEach(function(p){
+    html+='<tr><td style="font-weight:700">'+p.period+'</td>'
+      +'<td>'+p.hours+'h</td>'
+      +'<td>$'+p.gross.toFixed(2)+'</td>'
+      +'<td>$'+p.super.toFixed(2)+'</td>'
+      +'<td style="font-weight:800;color:var(--gold)">$'+p.net.toFixed(2)+'</td>'
+      +'<td><span class="bdg bg-g">'+p.status+'</span></td></tr>';
+  });
+  html+='</tbody></table></div></div>';
+  html+='<div class="card"><div class="chd">📊 SCHADS Award Rates (Casual)</div>'
+    +'<div class="tw"><table><thead><tr><th>Day</th><th>Multiplier</th><th>Your Rate/hr</th></tr></thead><tbody>'
+    +'<tr><td>Mon–Fri</td><td>×1.00</td><td>$'+(rate*casual).toFixed(2)+'</td></tr>'
+    +'<tr><td>Saturday</td><td>×1.50</td><td style="color:var(--gold)">$'+(rate*casual*1.5).toFixed(2)+'</td></tr>'
+    +'<tr><td>Sunday</td><td>×2.00</td><td style="color:var(--gold)">$'+(rate*casual*2).toFixed(2)+'</td></tr>'
+    +'<tr><td>Public Holiday</td><td>×2.50</td><td style="color:var(--gold)">$'+(rate*casual*2.5).toFixed(2)+'</td></tr>'
+    +'</tbody></table></div></div>';
+  return html;
+}
+function reqPayslip(){
+  logActivity({type:'payslip_email_request',portal:'carer',name:CU.name,email:CU.email,ts:Date.now()});
+  toast('Payslip request sent to Admin ✅ — will be emailed to '+CU.email);
+}
+
+function vDiary(){
+  var today=new Date().toISOString().slice(0,10);
+  var key='gc_diary_'+CU.name;var entries=DB.get(key,[]);
+  var html='<h2 class="ptitle">Daily Care Diary</h2>';
+  html+='<div class="card" style="border-left:3px solid var(--gold)">'
+    +'<div class="chd">📝 New Entry — '+today+'</div>'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">'
+    +'<div><label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Client</label>'
+    +'<select id="dCl" class="finput" style="width:100%"><option value="">— Select client —</option>';
+  myC().forEach(function(c){html+='<option>'+c+'</option>';});
+  html+='</select></div>'
+    +'<div><label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Visit Date</label>'
+    +'<input type="date" id="dDt" class="finput" value="'+today+'" style="width:100%"></div>'
+    +'<div><label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Visit Time</label>'
+    +'<input type="time" id="dTm" class="finput" style="width:100%"></div>'
+    +'<div><label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Client Mood</label>'
+    +'<select id="dMo" class="finput" style="width:100%"><option>😊 Happy / Positive</option><option>😐 Neutral / Calm</option><option>😔 Sad / Withdrawn</option><option>😤 Agitated / Anxious</option><option>😴 Fatigued / Lethargic</option></select></div>'
+    +'</div>'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">'
+    +'<div><label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Meals / Nutrition</label>'
+    +'<select id="dFd" class="finput" style="width:100%"><option>Ate well</option><option>Ate some</option><option>Refused meals</option><option>Soft diet only</option></select></div>'
+    +'<div><label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Medication</label>'
+    +'<select id="dMd" class="finput" style="width:100%"><option>All given</option><option>Refused some</option><option>All refused</option><option>No meds today</option></select></div>'
+    +'<div><label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Mobility</label>'
+    +'<select id="dMb" class="finput" style="width:100%"><option>Walked independently</option><option>Used walking frame</option><option>Assisted mobility</option><option>Bed-bound today</option><option>Falls risk — monitored</option></select></div>'
+    +'<div><label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Personal Care</label>'
+    +'<select id="dPc" class="finput" style="width:100%"><option>Full shower assisted</option><option>Wash only</option><option>Independent</option><option>Refused</option></select></div>'
+    +'</div>'
+    +'<div style="margin-bottom:10px"><label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Vitals (if applicable)</label>'
+    +'<input id="dVt" class="finput" style="width:100%" placeholder="e.g. BP 130/80, Temp 36.8°C, HR 72bpm"></div>'
+    +'<div style="margin-bottom:10px"><label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Care Notes / Activities Done</label>'
+    +'<textarea id="dNt" class="finput" rows="3" style="width:100%;resize:vertical" placeholder="Describe what was done during the visit, any concerns, positive moments..."></textarea></div>'
+    +'<div style="margin-bottom:10px"><label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Flag for Management?</label>'
+    +'<select id="dFl" class="finput" style="width:100%" onchange="document.getElementById(\'dFlNote\').style.display=this.value?\'block\':\'none\'"><option value="">No — routine visit</option><option value="concern">Yes — has a concern to report</option><option value="urgent">🚨 URGENT — needs immediate attention</option></select></div>'
+    +'<div id="dFlNote" style="display:none;margin-bottom:10px"><label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Concern / Report to Management</label>'
+    +'<textarea id="dFlTxt" class="finput" rows="2" style="width:100%;resize:vertical" placeholder="Describe the concern in detail..."></textarea></div>'
+    +'<button class="bsm b-gr" style="width:100%;padding:12px" onclick="saveDiary()">Save Diary Entry</button>'
+    +'</div>';
+  if(entries.length>0){
+    html+='<div class="card"><div class="chd">📋 Recent Entries</div>';
+    entries.slice(0,10).forEach(function(e){
+      var flagCol=e.flag==='urgent'?'#e55':e.flag==='concern'?'var(--gold)':'var(--text3)';
+      html+='<div style="padding:12px 0;border-bottom:1px solid var(--border)">'
+        +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">'
+        +'<div style="font-size:13px;font-weight:700">'+e.client+' · '+e.date+'</div>'
+        +(e.flag?'<span style="font-size:11px;font-weight:800;color:'+flagCol+'">'+( e.flag==='urgent'?'🚨 URGENT':'⚠ Concern')+'</span>':'')
+        +'</div>'
+        +'<div style="font-size:12px;color:var(--text3)">'+e.mood+' · '+e.food+' · '+e.meds+'</div>'
+        +(e.note?'<div style="font-size:12px;margin-top:4px;color:var(--text2)">'+e.note.slice(0,120)+(e.note.length>120?'…':'')+'</div>':'')
+        +'</div>';
+    });
+    html+='</div>';
+  }
+  return html;
+}
+function saveDiary(){
+  var c=document.getElementById('dCl').value;var note=document.getElementById('dNt').value.trim();
+  if(!c){toast('Please select a client.');return;}
+  var flag=document.getElementById('dFl').value;
+  var flagTxt=flag?document.getElementById('dFlTxt').value.trim():'';
+  var entry={client:c,date:document.getElementById('dDt').value,time:document.getElementById('dTm').value,
+    mood:document.getElementById('dMo').value,food:document.getElementById('dFd').value,
+    meds:document.getElementById('dMd').value,mobility:document.getElementById('dMb').value,
+    pc:document.getElementById('dPc').value,vitals:document.getElementById('dVt').value.trim(),
+    note:note,flag:flag,flagTxt:flagTxt,carer:CU.name,ts:Date.now()};
+  var key='gc_diary_'+CU.name;var entries=DB.get(key,[]);entries.unshift(entry);DB.set(key,entries);
+  var allDiary=DB.get('gc_allDiaryEntries',[]);allDiary.unshift(entry);if(allDiary.length>500)allDiary=allDiary.slice(0,500);DB.set('gc_allDiaryEntries',allDiary);
+  logActivity({type:'diary_entry',portal:'carer',name:CU.name,email:CU.email,client:c,flag:flag,ts:Date.now()});
+  if(flag){var flags=DB.get('gc_flaggedReports',[]);flags.unshift(entry);DB.set('gc_flaggedReports',flags);}
+  toast('Diary entry saved ✅'+(flag?' — Management has been notified.':''));go('diary');
+}
+
+function vProf(){
+  var u=CU;var init=u.name.split(' ').map(function(w){return w[0]}).join('').slice(0,2).toUpperCase();
+  var html='<h2 class="ptitle">My Profile</h2>'
+    +'<div class="card" style="text-align:center">'
+    +'<div class="pav">'+init+'</div>'
+    +'<div style="font-family:\'Bodoni Moda\',serif;font-size:19px">'+u.name+'</div>'
+    +'<div style="font-size:13px;color:var(--text3);margin-top:3px">'+u.role+'</div>'
+    +(u.rating?'<div style="color:var(--gold);font-size:14px;margin-top:4px">★ '+u.rating+'</div>':'')
+    +'</div>'
+    +'<div class="card">'
+    +'<div class="ir"><span class="il">Email</span><span class="iv" style="font-size:13px">'+u.email+'</span></div>'
+    +'<div class="ir"><span class="il">Phone</span><span class="iv">'+(u.phone||'—')+'</span></div>'
+    +'<div class="ir"><span class="il">Suburb</span><span class="iv">'+(u.suburb||'—')+'</span></div>'
+    +'<div class="ir"><span class="il">Rate</span><span class="iv">$'+(u.hourly||34.46).toFixed(2)+'/hr</span></div>'
+    +'<div class="ir"><span class="il">Quals</span><span class="iv" style="text-align:right;max-width:60%;font-size:13px">'+(u.quals||'—')+'</span></div>'
+    +'</div>'
+    +'<div class="card"><div class="chd">📱 Gigi Care Contact</div>'
+    +'<div style="font-size:13px;color:var(--text2);line-height:1.9">'
+    +'<div>📧 hello@gigicare.com.au</div>'
+    +'<div>🏠 Melbourne, VIC, Australia</div>'
+    +'<div>ABN: 28 691 586 099</div>'
+    +'<div style="margin-top:8px;font-size:12px;color:var(--text3)">For roster changes, payroll queries or urgent client concerns, contact your care coordinator.</div>'
+    +'</div></div>';
+  return html;
+}
+function vAvail(){
+  var days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  var slots=[{k:'M',l:'Morning','t':'6am–12pm'},{k:'A',l:'Afternoon',t:'12pm–6pm'},{k:'E',l:'Evening',t:'6pm–10pm'}];
+  var key='gc_avail_'+CU.name;var avail=DB.get(key,{});
+  var html='<h2 class="ptitle">My Availability</h2>';
+  html+='<div class="card" style="border-left:3px solid var(--gold)">'
+    +'<div class="chd">📅 Weekly Availability</div>'
+    +'<div style="font-size:13px;color:var(--text2);margin-bottom:14px">Tap to toggle. Admin rostering will reflect your preferences within one business day.</div>'
+    +'<div style="overflow-x:auto"><div style="display:grid;grid-template-columns:52px repeat(3,1fr);gap:4px;min-width:300px;margin-bottom:12px">'
+    +'<div></div>';
+  slots.forEach(function(sl){html+='<div style="text-align:center;font-size:10px;font-weight:800;color:var(--text3);text-transform:uppercase;line-height:1.3;padding:4px 2px">'+sl.l+'<br><span style="font-weight:400;color:var(--text3)">'+sl.t+'</span></div>';});
+  days.forEach(function(d){
+    html+='<div style="font-size:12px;font-weight:800;color:var(--text2);display:flex;align-items:center;padding:4px 0">'+d+'</div>';
+    slots.forEach(function(sl){
+      var k=d+sl.k;var on=avail[k];
+      html+='<div id="av_'+k+'" onclick="toggleAvail(\''+key+'\',\''+k+'\')" style="text-align:center;padding:9px 4px;border-radius:var(--rs);cursor:pointer;border:2px solid '+(on?'var(--gold)':'var(--border)')+';background:'+(on?'var(--goldsft)':'var(--surface2)')+';font-size:17px;transition:.15s">'+(on?'✅':'☐')+'</div>';
+    });
+  });
+  html+='</div></div>'
+    +'<div style="display:flex;gap:12px;font-size:12px;color:var(--text3)"><span>✅ Available</span><span>☐ Unavailable</span></div>'
+    +'</div>';
+  var maxHrs=avail.maxHrs||38;
+  html+='<div class="card"><div class="chd">⏱ Maximum Weekly Hours</div>'
+    +'<div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">'
+    +'<input type="number" id="mhIn" class="finput" style="width:90px" value="'+maxHrs+'" min="1" max="76">'
+    +'<button class="bsm b-gl" onclick="saveMaxHrs(\''+key+'\')">Save</button></div>'
+    +'<div style="font-size:12px;color:var(--text3)">Your preference is shared with the Gigi Care scheduling team.</div></div>';
+  var cnt=Object.keys(avail).filter(function(k){return k!=='maxHrs'&&avail[k]}).length;
+  if(cnt>0){html+='<div class="card" style="background:var(--goldsft);border-color:var(--gold)"><div style="font-size:13px;font-weight:700;color:var(--gold2)">🗓 You have '+cnt+' available slot'+(cnt>1?'s':'')+' set this week</div></div>';}
+  return html;
+}
+function toggleAvail(key,slot){
+  var avail=DB.get(key,{});avail[slot]=!avail[slot];DB.set(key,avail);
+  var el=document.getElementById('av_'+slot);
+  if(el){var on=avail[slot];el.style.border='2px solid '+(on?'var(--gold)':'var(--border)');el.style.background=on?'var(--goldsft)':'var(--surface2)';el.textContent=on?'✅':'☐';}
+  logActivity({type:'avail_update',portal:'carer',name:CU.name,email:CU.email,slot:slot,on:avail[slot],ts:Date.now()});
+}
+function saveMaxHrs(key){
+  var v=parseInt(document.getElementById('mhIn').value)||38;var avail=DB.get(key,{});avail.maxHrs=v;DB.set(key,avail);toast('Max hours saved ✅');
+}
+function vExpenses(){
+  var key='gc_expenses_'+CU.name;var exps=DB.get(key,[]);
+  var today=new Date().toISOString().slice(0,10);
+  var html='<h2 class="ptitle">Mileage & Expenses</h2>';
+  html+='<div class="card" style="border-left:3px solid var(--gold)">'
+    +'<div class="chd">📋 Submit a Claim</div>'
+    +'<div class="fg2">'
+    +'<div class="f"><label>Date</label><input type="date" id="exDt" class="finput" value="'+today+'"></div>'
+    +'<div class="f"><label>Client / Visit</label><select id="exCl" class="finput"><option value="">General / Office</option>';
+  myC().forEach(function(c){html+='<option>'+c.name+'</option>';});
+  html+='</select></div></div>'
+    +'<div class="f"><label>Expense Type</label>'
+    +'<select id="exTy" class="finput" onchange="document.getElementById(\'exKmR\').style.display=this.value===\'mileage\'?\'grid\':\'none\';document.getElementById(\'exAmtR\').style.display=this.value===\'mileage\'?\'none\':\'block\'">'
+    +'<option value="mileage">🚗 Mileage (ATO rate — 88¢/km)</option>'
+    +'<option value="parking">🅿️ Parking</option><option value="tolls">🛣 Tolls</option>'
+    +'<option value="ppe">🧤 PPE / Supplies</option><option value="other">Other</option>'
+    +'</select></div>'
+    +'<div id="exKmR" class="fg2">'
+    +'<div class="f"><label>Kilometres</label><input type="number" id="exKm" class="finput" placeholder="e.g. 24" min="0" step="0.1" oninput="var km=parseFloat(this.value)||0;document.getElementById(\'exAmtD\').value=km>0?\'$\'+(km*0.88).toFixed(2):\'\'"></div>'
+    +'<div class="f"><label>Amount (auto-calculated)</label><input type="text" id="exAmtD" class="finput" placeholder="$0.00" readonly style="background:var(--surface2)"></div>'
+    +'</div>'
+    +'<div id="exAmtR" style="display:none" class="f"><label>Amount ($)</label><input type="number" id="exAmtM" class="finput" placeholder="e.g. 12.50" min="0" step="0.01"></div>'
+    +'<div class="f"><label>Notes / Description</label><input type="text" id="exNt" class="finput" placeholder="e.g. Travel to Dorothy Chen — Prahran to Brighton"></div>'
+    +'<button class="bsm b-gr" style="width:100%;padding:12px;margin-top:4px" onclick="saveExpense()">Submit Claim</button>'
+    +'</div>';
+  if(exps.length>0){
+    var pending=exps.filter(function(e){return e.status==='pending'});
+    var appd=exps.filter(function(e){return e.status!=='pending'});
+    html+='<div class="card"><div class="chd">💰 Summary</div><div class="g2">'
+      +'<div class="st"><div class="stn" style="color:var(--gold)">$'+pending.reduce(function(a,e){return a+e.amount},0).toFixed(2)+'</div><div class="stl">Pending approval</div></div>'
+      +'<div class="st"><div class="stn" style="color:var(--sage)">$'+appd.reduce(function(a,e){return a+e.amount},0).toFixed(2)+'</div><div class="stl">Approved / paid</div></div>'
+      +'</div></div>';
+    html+='<div class="card"><div class="chd">📋 Claim History</div>'
+      +'<div class="tw"><table><thead><tr><th>Date</th><th>Type</th><th>Client</th><th>Amount</th><th>Status</th></tr></thead><tbody>';
+    exps.slice(0,20).forEach(function(e){
+      html+='<tr><td style="font-size:12px">'+e.date+'</td><td style="font-size:12px">'+e.type+'</td>'
+        +'<td style="font-size:12px">'+(e.client||'General')+'</td>'
+        +'<td style="font-weight:800;color:var(--text)">$'+e.amount.toFixed(2)+'</td>'
+        +'<td><span class="bdg '+(e.status==='paid'?'bg-g':e.status==='approved'?'bg-b':'bg-o')+'">'+e.status+'</span></td></tr>';
+    });
+    html+='</tbody></table></div></div>';
+  } else {
+    html+='<div class="card"><div style="font-size:13px;color:var(--text3);text-align:center">No expense claims submitted yet.</div></div>';
+  }
+  return html;
+}
+function saveExpense(){
+  var dt=document.getElementById('exDt').value;
+  var ty=document.getElementById('exTy').value;
+  var cl=document.getElementById('exCl').value;
+  var nt=document.getElementById('exNt').value.trim();
+  var amt;
+  if(ty==='mileage'){
+    var km=parseFloat(document.getElementById('exKm').value)||0;
+    if(!km){toast('Please enter kilometres.');return;}
+    amt=parseFloat((km*0.88).toFixed(2));
+  } else {
+    amt=parseFloat(document.getElementById('exAmtM').value)||0;
+    if(!amt){toast('Please enter an amount.');return;}
+  }
+  var key='gc_expenses_'+CU.name;var exps=DB.get(key,[]);
+  var tyLabel=ty==='mileage'?'Mileage':ty==='parking'?'Parking':ty==='tolls'?'Tolls':ty==='ppe'?'PPE':'Other';
+  var entry={date:dt,type:tyLabel,client:cl,amount:amt,notes:nt,status:'pending',carer:CU.name,ts:Date.now()};
+  exps.unshift(entry);DB.set(key,exps);
+  var allExp=DB.get('gc_allExpenses',[]);allExp.unshift(entry);if(allExp.length>500)allExp=allExp.slice(0,500);DB.set('gc_allExpenses',allExp);
+  logActivity({type:'expense_claim',portal:'carer',name:CU.name,email:CU.email,amount:amt,type:tyLabel,ts:Date.now()});
+  SDB.save('expenses',{carer_email:CU.email,carer_name:CU.name,expense_date:dt,category:tyLabel,description:nt||tyLabel,amount:amt,status:'pending'});
+  toast('Claim submitted ✅ — $'+amt.toFixed(2)+' pending approval');go('expenses');
+}
+function openNote(client){
+  var sel=document.getElementById('nCl');sel.innerHTML='<option value="">Select client…</option>';
+  myC().forEach(function(c){var o=document.createElement('option');o.value=c.name;o.textContent=c.name;if(client&&c.name===client)o.selected=true;sel.appendChild(o);});
+  if(client) sel.value=client;
+  document.getElementById('nDt').value=new Date().toISOString().slice(0,10);document.getElementById('nTm').value=new Date().toTimeString().slice(0,5);
+  document.getElementById('noteModal').classList.add('on');
+}
+function openInc(client){
+  var sel=document.getElementById('iCl');sel.innerHTML='<option value="">Select client…</option>';
+  myC().forEach(function(c){var o=document.createElement('option');o.value=c.name;o.textContent=c.name;if(client&&c.name===client)o.selected=true;sel.appendChild(o);});
+  if(client) sel.value=client;
+  document.getElementById('iDt').value=new Date().toISOString().slice(0,10);document.getElementById('iTm').value=new Date().toTimeString().slice(0,5);
+  document.getElementById('incModal').classList.add('on');
+}
+function saveNote(){
+  var c=document.getElementById('nCl').value;var note=document.getElementById('nNt').value.trim();
+  if(!c||!note){toast('Please select a client and write a note.');return;}
+  var key='visitNotes_'+CU.name;var notes=DB.get(key,[]);
+  notes.push({client:c,date:document.getElementById('nDt').value,time:document.getElementById('nTm').value,
+    mood:document.getElementById('nMo').value,meds:document.getElementById('nMe').value,
+    food:document.getElementById('nFo').value,mob:document.getElementById('nMb').value,
+    pc:document.getElementById('nPc').value,note:note,vitals:document.getElementById('nVt').value.trim()});
+  DB.set(key,notes);closeModal('noteModal');toast('Visit note saved ✅');go('notes');
+}
+function saveIncident(){
+  var c=document.getElementById('iCl').value;var desc=document.getElementById('iDs').value.trim();
+  if(!c||!desc){toast('Please fill all required fields.');return;}
+  var key='incidents_'+CU.name;var incs=DB.get(key,[]);
+  incs.push({client:c,date:document.getElementById('iDt').value,time:document.getElementById('iTm').value,
+    type:document.getElementById('iTy').value,sev:document.getElementById('iSv').value,
+    desc:desc,witnesses:document.getElementById('iWi').value.trim(),ts:Date.now()});
+  DB.set(key,incs);closeModal('incModal');toast('Incident reported ✅');go('incidents');
+}
+function addActTag(btn,tag){
+  btn.classList.toggle('on');
+  var ta=document.getElementById('nNt');if(!ta) return;
+  var cur=ta.value;
+  if(btn.classList.contains('on')){
+    ta.value=(cur?cur+' ':'')+'['+tag+'] ';
+  } else {
+    ta.value=cur.replace('['+tag+'] ','').replace('['+tag+']','');
+  }
+}
+function submitWellbeing(score){
+  var todayDate=new Date().toISOString().slice(0,10);
+  var wbKey='gc_wellbeingCheckins';
+  var checkins=DB.get(wbKey,[]);
+  checkins.unshift({email:CU.email,name:CU.name,date:todayDate,score:parseInt(score),ts:Date.now()});
+  if(checkins.length>500) checkins=checkins.slice(0,500);
+  DB.set(wbKey,checkins);
+  logActivity({type:'wellbeing_checkin',portal:'carer',name:CU.name,email:CU.email,score:score,ts:Date.now()});
+  SDB.save('wellbeing_checkins',{carer_email:CU.email,carer_name:CU.name,score:parseInt(score),checkin_date:todayDate});
+  toast('Thanks! Your team cares about you 💛');go('home');
+}
+function vMedAdmin(){
+  /* eMAR — Electronic Medication Administration Record */
+  var clients=myC();
+  var today=new Date().toISOString().slice(0,10);
+  var now=new Date().toTimeString().slice(0,5);
+  var selCl=window._medAdminClient||(clients.length>0?clients[0].name:'');
+  var allClients=DB.get('clients',[]);var selClientRec=allClients.find(function(c){return c.name===selCl;})||{};
+  if(selClientRec.requires_medication===false){
+    return '<h2 class="ptitle">💊 eMAR — Medication Administration</h2>'
+      +'<div class="card" style="margin-bottom:12px"><div class="chd">Select Client</div>'
+      +'<div style="display:flex;gap:8px;flex-wrap:wrap">'
+      +clients.map(function(c){var on=c.name===selCl;return '<button onclick="window._medAdminClient=\''+c.name+'\';go(\'medadmin\')" style="padding:8px 16px;border-radius:20px;border:2px solid '+(on?'var(--gold)':'var(--border)')+';background:'+(on?'var(--goldsft)':'var(--surface)')+';font-size:13px;font-weight:800;cursor:pointer;color:'+(on?'var(--gold2)':'var(--text2)')+'">'+c.name+'</button>';}).join('')
+      +'</div></div>'
+      +'<div class="card" style="text-align:center;padding:36px 24px">'
+      +'<div style="font-size:40px;margin-bottom:12px">💊</div>'
+      +'<div style="font-size:16px;font-weight:800;color:var(--navy);margin-bottom:8px">No Medication Management Required</div>'
+      +'<div style="font-size:13px;color:var(--text3);max-width:280px;margin:0 auto;line-height:1.6">'+selCl+' does not have medication management as part of their care plan. No eMAR recording is required for this client.</div>'
+      +'</div>';
+  }
+  var SEED_MEDS={
+    'Dorothy Chen':[{name:'Paracetamol 500mg',dose:'1 tablet',time:'08:00',route:'Oral'},
+      {name:'Calcium+VitD supplement',dose:'1 tablet',time:'08:00',route:'Oral'},
+      {name:'Amlodipine 5mg',dose:'1 tablet',time:'08:00',route:'Oral'},
+      {name:'Metformin 500mg',dose:'1 tablet',time:'13:00',route:'Oral'}],
+    'Emmanuel Okafor':[{name:'Ramipril 5mg',dose:'1 tablet',time:'08:00',route:'Oral'},
+      {name:'Aspirin 100mg',dose:'1 tablet',time:'08:00',route:'Oral'},
+      {name:'Atorvastatin 40mg',dose:'1 tablet',time:'20:00',route:'Oral'}],
+    'Eleni Papadopoulos':[{name:'Risperidone 0.5mg',dose:'1 tablet',time:'08:00',route:'Oral'},
+      {name:'Metformin 500mg',dose:'1 tablet',time:'08:00',route:'Oral'},
+      {name:'Metformin 500mg',dose:'1 tablet',time:'18:00',route:'Oral'},
+      {name:'Melatonin 1mg',dose:'1 tablet',time:'20:00',route:'Oral'}]
+  };
+  var html='<h2 class="ptitle">💊 eMAR — Medication Administration</h2>';
+  html+='<div class="card" style="margin-bottom:12px"><div class="chd">Select Client</div>'
+    +'<div style="display:flex;gap:8px;flex-wrap:wrap">';
+  clients.forEach(function(c){
+    var on=c.name===selCl;
+    html+='<button onclick="window._medAdminClient=\''+c.name+'\';go(\'medadmin\')" style="padding:8px 16px;border-radius:20px;border:2px solid '+(on?'var(--gold)':'var(--border)')+';background:'+(on?'var(--goldsft)':'var(--surface)')+';font-size:13px;font-weight:800;cursor:pointer;color:'+(on?'var(--gold2)':'var(--text2)')+'">'+c.name+'</button>';
+  });
+  html+='</div></div>';
+  if(!selCl){html+='<div class="card"><div style="font-size:13px;color:var(--text3)">No clients assigned.</div></div>';return html;}
+  var gcMeds=DB.get('gc_medications_'+selCl,null);
+  var medList=gcMeds||(SEED_MEDS[selCl]||[]);
+  var recKey='gc_medAdminRecord_'+selCl;
+  var records=DB.get(recKey,[]);
+  var todayRec=records.filter(function(r){return r.date===today&&r.carer===CU.name});
+  html+='<div class="card" style="border-left:3px solid var(--navy)">';
+  html+='<div class="chd">📋 '+selCl+' — Medications for '+today+'</div>';
+  if(!medList.length){html+='<div style="font-size:13px;color:var(--text3)">No medications listed for this client.</div></div>';return html;}
+  html+='<div style="font-size:12px;color:var(--text3);margin-bottom:12px">Record each medication outcome. All entries are timestamped and logged.</div>';
+  medList.forEach(function(med,idx){
+    var isOverdue=now>med.time;
+    var given=todayRec.find(function(r){return r.medName===med.name&&r.scheduledTime===med.time});
+    var border=given?'var(--sage)':isOverdue?'var(--red)':'var(--border)';
+    var bg=given?'var(--sagesft)':isOverdue?'var(--redsft)':'var(--surface)';
+    html+='<div style="border:2px solid '+border+';background:'+bg+';border-radius:var(--rs);padding:14px;margin-bottom:10px">';
+    html+='<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">';
+    html+='<div><div style="font-size:14px;font-weight:800">'+med.name+'</div>';
+    html+='<div style="font-size:12px;color:var(--text3)">'+med.dose+' · '+med.route+' · Due: '+med.time+'</div></div>';
+    if(isOverdue&&!given){html+='<span class="bdg bg-r">OVERDUE</span>';}
+    else if(given){html+='<span class="bdg bg-g">'+given.outcome+'</span>';}
+    html+='</div>';
+    if(!given){
+      html+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">';
+      ['Given','Not Given','Refused','Withheld'].forEach(function(opt){
+        html+='<button onclick="recordMed(\''+selCl+'\',\''+med.name+'\',\''+med.time+'\',\''+opt+'\')" style="padding:6px 12px;border-radius:var(--rs);border:1.5px solid var(--border);background:var(--surface);font-size:12px;font-weight:800;cursor:pointer;transition:.15s">'+opt+'</button>';
+      });
+      html+='</div>';
+      html+='<input type="text" id="medObs_'+idx+'" class="finput" style="width:100%;font-size:12px" placeholder="Observation notes (optional)">';
+    } else {
+      html+='<div style="font-size:12px;color:var(--text2)">';
+      if(given.note) html+='📝 '+given.note+'<br>';
+      html+='Recorded at '+given.recordedAt+' by '+given.carer+'</div>';
+    }
+    html+='</div>';
+  });
+  html+='</div>';
+  if(todayRec.length>0){
+    html+='<div class="card"><div class="chd">✅ Today\'s Log ('+today+')</div>';
+    html+='<div class="tw"><table><thead><tr><th>Medication</th><th>Due</th><th>Outcome</th><th>Time</th><th>Notes</th></tr></thead><tbody>';
+    todayRec.forEach(function(r){
+      html+='<tr><td>'+r.medName+'</td><td>'+r.scheduledTime+'</td>'
+        +'<td><span class="bdg '+(r.outcome==='Given'?'bg-g':r.outcome==='Refused'?'bg-r':'bg-o')+'">'+r.outcome+'</span></td>'
+        +'<td>'+r.recordedAt+'</td><td style="font-size:11px">'+(r.note||'—')+'</td></tr>';
+    });
+    html+='</tbody></table></div></div>';
+  }
+  return html;
+}
+function recordMed(clientName,medName,scheduledTime,outcome){
+  var idx=0;document.querySelectorAll('[id^="medObs_"]').forEach(function(el,i){if(el.id==='medObs_'+i) idx=i;});
+  var noteEl=document.querySelector('[id^="medObs_"]');
+  var note=noteEl?noteEl.value.trim():'';
+  var now2=new Date();
+  var recKey='gc_medAdminRecord_'+clientName;
+  var records=DB.get(recKey,[]);
+  records.unshift({medName:medName,scheduledTime:scheduledTime,outcome:outcome,date:now2.toISOString().slice(0,10),
+    recordedAt:now2.toTimeString().slice(0,5),carer:CU.name,carerEmail:CU.email,note:note,ts:now2.getTime()});
+  DB.set(recKey,records);
+  var allMedLog=DB.get('gc_allMedAdminLogs',[]);
+  allMedLog.unshift({clientName:clientName,medName:medName,outcome:outcome,carer:CU.name,date:now2.toISOString().slice(0,10),ts:now2.getTime()});
+  if(allMedLog.length>1000) allMedLog=allMedLog.slice(0,1000);
+  DB.set('gc_allMedAdminLogs',allMedLog);
+  logActivity({type:'med_admin',portal:'carer',name:CU.name,email:CU.email,client:clientName,med:medName,outcome:outcome,ts:now2.getTime()});
+  SDB.save('mar_records',{client_name:clientName,medication_name:medName,outcome:outcome,carer_email:CU.email,carer_name:CU.name,administered_time:now2.toISOString(),observations:note});
+  toast(medName+' — '+outcome+' ✅');go('medadmin');
+}
+
+function vVitals(){
+  var clients=myC();
+  var selCl=window._vitalsClient||(clients.length>0?clients[0].name:'');
+  var today=new Date().toISOString().slice(0,10);
+  var html='<h2 class="ptitle">❤️ Client Vitals</h2>';
+  html+='<div class="card" style="margin-bottom:12px"><div class="chd">Select Client</div>'
+    +'<div style="display:flex;gap:8px;flex-wrap:wrap">';
+  clients.forEach(function(c){
+    var on=c.name===selCl;
+    html+='<button onclick="window._vitalsClient=\''+c.name+'\';go(\'vitals\')" style="padding:8px 16px;border-radius:20px;border:2px solid '+(on?'var(--gold)':'var(--border)')+';background:'+(on?'var(--goldsft)':'var(--surface)')+';font-size:13px;font-weight:800;cursor:pointer;color:'+(on?'var(--gold2)':'var(--text2)')+'">'+c.name+'</button>';
+  });
+  html+='</div></div>';
+  if(!selCl){html+='<div class="card"><div style="font-size:13px;color:var(--text3)">No clients assigned.</div></div>';return html;}
+  html+='<div class="card" style="border-left:3px solid var(--navy)">';
+  html+='<div class="chd">📊 Record Vitals — '+selCl+'</div>';
+  html+='<div class="fg2">';
+  html+='<div class="f"><label>Systolic BP (mmHg) <span style="font-size:10px;color:var(--text3)">(normal 90–120)</span></label><input type="number" id="vSys" class="finput" placeholder="120" min="60" max="250" oninput="colorVital(\'vSys\',this.value,90,120,139,180)"></div>';
+  html+='<div class="f"><label>Diastolic BP (mmHg) <span style="font-size:10px;color:var(--text3)">(normal 60–80)</span></label><input type="number" id="vDia" class="finput" placeholder="80" min="40" max="140" oninput="colorVital(\'vDia\',this.value,60,80,89,110)"></div>';
+  html+='<div class="f"><label>Heart Rate (bpm) <span style="font-size:10px;color:var(--text3)">(60–100)</span></label><input type="number" id="vHR" class="finput" placeholder="72" min="20" max="220" oninput="colorVital(\'vHR\',this.value,60,100,110,140)"></div>';
+  html+='<div class="f"><label>Temperature (°C) <span style="font-size:10px;color:var(--text3)">(36.1–37.2)</span></label><input type="number" id="vTemp" class="finput" placeholder="36.6" min="34" max="42" step="0.1" oninput="colorVital(\'vTemp\',this.value,36.1,37.2,37.5,38.5)"></div>';
+  html+='<div class="f"><label>O₂ Saturation (%) <span style="font-size:10px;color:var(--text3)">(95–100)</span></label><input type="number" id="vO2" class="finput" placeholder="97" min="50" max="100" oninput="colorVitalLow(\'vO2\',this.value,95,92)"></div>';
+  html+='<div class="f"><label>Blood Sugar (mmol/L) <span style="font-size:10px;color:var(--text3)">(4.0–7.8 fasting)</span></label><input type="number" id="vBSL" class="finput" placeholder="5.5" min="1" max="30" step="0.1" oninput="colorVital(\'vBSL\',this.value,4.0,7.8,10.0,15.0)"></div>';
+  html+='<div class="f"><label>Weight (kg)</label><input type="number" id="vWt" class="finput" placeholder="e.g. 68" min="20" max="300" step="0.1"></div>';
+  html+='<div class="f"><label>Respiratory Rate (breaths/min) <span style="font-size:10px;color:var(--text3)">(12–20)</span></label><input type="number" id="vRR" class="finput" placeholder="16" min="4" max="60" oninput="colorVital(\'vRR\',this.value,12,20,24,30)"></div>';
+  html+='</div>';
+  html+='<div class="f" style="margin-top:8px"><label>Pain Score (0=none, 10=worst)</label>';
+  html+='<input type="range" id="vPain" min="0" max="10" value="0" style="width:100%;accent-color:var(--gold)" oninput="document.getElementById(\'vPainDisp\').textContent=this.value+\'/10 \'+[\'😄\',\'😊\',\'🙂\',\'😐\',\'😕\',\'😟\',\'😣\',\'😖\',\'😫\',\'😩\',\'😭\'][parseInt(this.value)]">';
+  html+='<div id="vPainDisp" style="font-size:13px;text-align:center;margin-top:4px;font-weight:700">0/10 😄</div></div>';
+  html+='<div class="f"><label>Notes / Observations</label><textarea id="vNotes" class="finput" rows="2" placeholder="Any observations, context or concerns…"></textarea></div>';
+  html+='<button class="bsm b-gr" style="width:100%;padding:12px;margin-top:4px" onclick="saveVitals(\''+selCl+'\')">Save Vitals Record</button>';
+  html+='</div>';
+  var vKey='gc_vitals_'+selCl;
+  var history=DB.get(vKey,[]);
+  if(history.length>0){
+    html+='<div class="card"><div class="chd">📋 Recent Readings — '+selCl+'</div>';
+    html+='<div class="tw"><table><thead><tr><th>Date/Time</th><th>BP</th><th>HR</th><th>Temp</th><th>O₂</th><th>BSL</th><th>Pain</th><th>Carer</th></tr></thead><tbody>';
+    history.slice(0,10).forEach(function(r){
+      html+='<tr><td style="font-size:11px">'+r.date+'<br>'+r.time+'</td>'
+        +'<td>'+(r.sys&&r.dia?r.sys+'/'+r.dia:'—')+'</td>'
+        +'<td>'+(r.hr||'—')+'</td>'
+        +'<td>'+(r.temp?r.temp+'°C':'—')+'</td>'
+        +'<td>'+(r.o2?r.o2+'%':'—')+'</td>'
+        +'<td>'+(r.bsl?r.bsl+' mmol':'—')+'</td>'
+        +'<td>'+(r.pain!==undefined?r.pain+'/10':'—')+'</td>'
+        +'<td style="font-size:11px">'+r.carer.split(' ')[0]+'</td></tr>';
+    });
+    html+='</tbody></table></div></div>';
+  }
+  return html;
+}
+function colorVital(id,val,normLo,normHi,warnHi,dangerHi){
+  var el=document.getElementById(id);if(!el) return;var v=parseFloat(val);
+  if(isNaN(v)){el.style.borderColor='';return;}
+  if(v<normLo||v>dangerHi){el.style.borderColor='var(--red)';el.style.background='var(--redsft)';}
+  else if(v>normHi&&v<=warnHi){el.style.borderColor='#ff9800';el.style.background='#fff8e1';}
+  else if(v>=normLo&&v<=normHi){el.style.borderColor='var(--sage)';el.style.background='var(--sagesft)';}
+  else{el.style.borderColor='';el.style.background='';}
+}
+function colorVitalLow(id,val,warnLo,dangerLo){
+  var el=document.getElementById(id);if(!el) return;var v=parseFloat(val);
+  if(isNaN(v)){el.style.borderColor='';return;}
+  if(v<dangerLo){el.style.borderColor='var(--red)';el.style.background='var(--redsft)';}
+  else if(v<warnLo){el.style.borderColor='#ff9800';el.style.background='#fff8e1';}
+  else{el.style.borderColor='var(--sage)';el.style.background='var(--sagesft)';}
+}
+function saveVitals(clientName){
+  var sys=document.getElementById('vSys').value;
+  var dia=document.getElementById('vDia').value;
+  var hr=document.getElementById('vHR').value;
+  var temp=document.getElementById('vTemp').value;
+  var o2=document.getElementById('vO2').value;
+  var bsl=document.getElementById('vBSL').value;
+  var wt=document.getElementById('vWt').value;
+  var rr=document.getElementById('vRR').value;
+  var pain=document.getElementById('vPain').value;
+  var notes=document.getElementById('vNotes').value.trim();
+  if(!sys&&!hr&&!temp&&!o2){toast('Please enter at least one vital sign.');return;}
+  var now2=new Date();
+  var entry={date:now2.toISOString().slice(0,10),time:now2.toTimeString().slice(0,5),
+    sys:sys?parseFloat(sys):null,dia:dia?parseFloat(dia):null,
+    hr:hr?parseFloat(hr):null,temp:temp?parseFloat(temp):null,
+    o2:o2?parseFloat(o2):null,bsl:bsl?parseFloat(bsl):null,
+    wt:wt?parseFloat(wt):null,rr:rr?parseFloat(rr):null,
+    pain:parseInt(pain),notes:notes,carer:CU.name,carerEmail:CU.email,ts:now2.getTime()};
+  var vKey='gc_vitals_'+clientName;
+  var history=DB.get(vKey,[]);history.unshift(entry);if(history.length>200)history=history.slice(0,200);DB.set(vKey,history);
+  var allVitals=DB.get('gc_allVitals',[]);allVitals.unshift(Object.assign({clientName:clientName},entry));if(allVitals.length>1000)allVitals=allVitals.slice(0,1000);DB.set('gc_allVitals',allVitals);
+  logActivity({type:'vitals_recorded',portal:'carer',name:CU.name,email:CU.email,client:clientName,ts:now2.getTime()});
+  SDB.save('vitals',{client_name:clientName,carer_email:CU.email,carer_name:CU.name,bp_systolic:sys?parseInt(sys):null,bp_diastolic:dia?parseInt(dia):null,heart_rate:hr?parseInt(hr):null,temperature:temp?parseFloat(temp):null,oxygen_saturation:o2?parseInt(o2):null,blood_sugar:bsl?parseFloat(bsl):null,weight:wt?parseFloat(wt):null,pain_score:parseInt(pain)||0,notes:notes,recorded_at:now2.toISOString()});
+  toast('Vitals saved ✅');go('vitals');
+}
+
+var sosHoldTimer=null;
+function openSOS(){document.getElementById('sosOverlay').classList.add('on');document.getElementById('sosSentMsg').style.display='none';document.getElementById('sosHoldBtn').style.display='';}
+function closeSOS(){document.getElementById('sosOverlay').classList.remove('on');cancelSOSHold();}
+var scTasks=['Personal care / shower / dressing','Breakfast / meals','Medications given','Exercise / physio','Companionship / conversation','Domestic tasks (vacuuming, laundry, dishes)','Transport / social outing','Other'];
+var scChecked={};var scMood='';
+function toggleScTask(i){scChecked[i]=!scChecked[i];var ck=document.getElementById('scCheck_'+i);if(ck){ck.className='scCheck'+(scChecked[i]?' done':'');ck.textContent=scChecked[i]?'✓':'';}}
+function setScMood(m){scMood=m;['great','ok','concern'].forEach(function(x){var b=document.getElementById('mood_'+x);if(b){b.className='moodBtn'+(x===m?' sel':'');}});}
+function startShiftBrief(){var key='gc_shiftLog_'+CU.name;var log=DB.get(key,[]);log.unshift({action:'brief_started',ts:Date.now(),carer:CU.name,carerEmail:CU.email});DB.set(key,log);toast('Shift brief noted — have a great visit! 💛');go('shiftcheck');}
+function completeShift(){
+  var notes=document.getElementById('scNotes');var notesVal=notes?notes.value.trim():'';
+  if(!scMood){toast('Please select a mood before completing.');return;}
+  var done=scTasks.filter(function(t,i){return scChecked[i];});
+  var key='gc_shiftLog_'+CU.name;var log=DB.get(key,[]);
+  var now2=new Date();
+  var entry={action:'shift_completed',ts:now2.getTime(),date:now2.toISOString().slice(0,10),time:now2.toTimeString().slice(0,5),carer:CU.name,carerEmail:CU.email,tasksCompleted:done,mood:scMood,notes:notesVal,client:myC().length?myC()[0].name:''};
+  log.unshift(entry);DB.set(key,log);
+  var storyClient=myC().length?myC()[0].name:'';
+  if(storyClient){
+    var moodMap={great:'😄 Great day',ok:'😐 Okay day',concern:'😟 Needs attention'};
+    var storyText=done.length?'Completed today: '+done.join(', ')+'. '+(notesVal||'All went well.'):'Visit completed. '+(notesVal||'All went well.');
+    var stories=DB.get('gc_careStories',[]);
+    stories.unshift({client:storyClient,date:now2.toISOString().slice(0,10),carer:CU.name,carerEmail:CU.email,text:storyText,mood:scMood,moodLabel:moodMap[scMood]||scMood,tags:done.map(function(t){return '#'+t.split(' ')[0].toLowerCase();}),ts:now2.getTime()});
+    if(stories.length>500)stories=stories.slice(0,500);DB.set('gc_careStories',stories);
+    SDB.save('care_stories',{client_name:storyClient,carer_email:CU.email,carer_name:CU.name,story_text:storyText,mood:scMood,activity_tags:done});
+  }
+  SDB.save('shifts',{client_name:myC().length?myC()[0].name:'',carer_email:CU.email,carer_name:CU.name,actual_end:now2.toISOString(),tasks_completed:done,mood:scMood,notes:notesVal,status:'completed'});
+  SDB.log(CU.email,'carer','complete_shift','shift',{client:myC().length?myC()[0].name:'',mood:scMood});
+  scChecked={};scMood='';
+  toast('Shift wrap complete ✅ — care story posted for family');go('home');
+}
+function vShiftCheck(){
+  var nextShift=myS().filter(function(s){return s.status==='upcoming'})[0];
+  var html='<h2 class="ptitle">📋 Shift Brief & Wrap</h2>';
+  html+='<div class="card" style="border-left:4px solid var(--navy)">'
+    +'<div class="chd" style="font-size:16px">🌅 Pre-Shift Brief</div>'
+    +'<div style="font-size:12px;color:var(--text3);margin-bottom:14px">Read this before entering the home — takes 60 seconds</div>';
+  if(nextShift){
+    html+='<div style="background:var(--surface2);border-radius:var(--rs);padding:14px;margin-bottom:14px">'
+      +'<div style="font-size:15px;font-weight:800;color:var(--text);margin-bottom:4px">'+nextShift.client+'</div>'
+      +'<div style="font-size:13px;color:var(--text2)">⏰ '+nextShift.time+' · '+nextShift.type+'</div>'
+      +'<div style="font-size:13px;color:var(--text2)">📍 '+nextShift.addr+'</div>'
+      +'</div>';
+  }
+  var cl=myC()[0];
+  if(cl){
+    if(cl.allergies&&cl.allergies!=='None known'){
+      html+='<div style="background:var(--redsft);border-radius:var(--rs);padding:12px;margin-bottom:12px;border-left:3px solid var(--red)">'
+        +'<div style="font-size:11px;font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.07em">⚠️ Allergy Alert</div>'
+        +'<div style="font-size:13px;color:var(--red);margin-top:3px">'+cl.allergies+'</div></div>';
+    }
+    html+='<div style="margin-bottom:12px"><div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin-bottom:5px">Today\'s Care Plan</div>'
+      +'<div style="font-size:13px;color:var(--text2);line-height:1.6">'+cl.carePlan+'</div></div>'
+      +'<div style="margin-bottom:12px"><div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin-bottom:5px">Client Notes</div>'
+      +'<div style="font-size:13px;color:var(--text2);line-height:1.6">'+cl.notes+'</div></div>';
+  }
+  html+='<button class="bg" onclick="startShiftBrief()" style="margin-top:4px">✓ Brief reviewed — Starting now</button></div>';
+  html+='<div class="card" style="border-left:4px solid var(--gold);margin-top:4px">'
+    +'<div class="chd" style="font-size:16px">🌇 Post-Shift Wrap</div>'
+    +'<div style="font-size:12px;color:var(--text3);margin-bottom:14px">Complete after leaving — takes 2 minutes. This creates a care update for the family.</div>'
+    +'<div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--text2);margin-bottom:8px">What was completed today?</div>';
+  scTasks.forEach(function(t,i){
+    html+='<div class="scTask" onclick="toggleScTask('+i+')">'
+      +'<div class="scCheck" id="scCheck_'+i+'"></div>'
+      +'<div id="scTask_'+i+'" class="scTaskLabel">'+t+'</div></div>';
+  });
+  html+='<div style="margin-top:16px;margin-bottom:8px"><div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--text2);margin-bottom:8px">How did the visit go overall?</div>'
+    +'<div style="display:flex;gap:8px">'
+    +'<button class="moodBtn" id="mood_great" onclick="setScMood(\'great\')">😊<br><span style="font-size:10px;font-weight:800">Great</span></button>'
+    +'<button class="moodBtn" id="mood_ok" onclick="setScMood(\'ok\')">😐<br><span style="font-size:10px;font-weight:800">OK</span></button>'
+    +'<button class="moodBtn" id="mood_concern" onclick="setScMood(\'concern\')">😟<br><span style="font-size:10px;font-weight:800">Concern</span></button>'
+    +'</div></div>'
+    +'<div class="f" style="margin-top:14px"><label>Anything to note? <span style="font-weight:400;color:var(--text3)">(optional)</span></label>'
+    +'<textarea id="scNotes" class="finput" rows="2" placeholder="All good / Any concerns, observations or follow-ups…"></textarea></div>'
+    +'<button onclick="completeShift()" style="width:100%;padding:14px;border:none;border-radius:var(--rs);background:var(--navy);color:#fff;font-size:14px;font-weight:800;letter-spacing:.05em;margin-top:4px;cursor:pointer">Complete Shift & Post Care Story 💛</button>'
+    +'</div>';
+  return html;
+}
+function requestCover(shiftId,client,date,time){
+  var reqs=DB.get('gc_shiftSwapRequests',[]);
+  if(reqs.find(function(r){return r.shiftId===shiftId&&r.originalCarer===CU.name&&r.status==='open';})){toast('Already posted for cover.');return;}
+  reqs.unshift({shiftId:shiftId,originalCarer:CU.name,originalCarerEmail:CU.email,client:client,date:date,time:time,status:'open',ts:Date.now()});
+  DB.set('gc_shiftSwapRequests',reqs);
+  var n=DB.get('gc_notifications',[]);n.unshift({type:'shift_swap',title:'Shift cover needed — '+CU.name,body:CU.name+' needs cover for '+client+' on '+date+' '+time,ts:Date.now(),read:false});DB.set('gc_notifications',n);
+  toast('Cover request posted ✅');go('shiftswap');
+}
+function offerCover(idx){
+  var reqs=DB.get('gc_shiftSwapRequests',[]);
+  if(!reqs[idx]){toast('Request no longer available.');return;}
+  reqs[idx].interestedCarer=CU.name;reqs[idx].interestedCarerEmail=CU.email;reqs[idx].status='pending_approval';DB.set('gc_shiftSwapRequests',reqs);
+  var n=DB.get('gc_notifications',[]);n.unshift({type:'shift_swap_offer',title:CU.name+' offered to cover shift',body:CU.name+' can cover '+reqs[idx].client+' on '+reqs[idx].date+'. Please approve.',ts:Date.now(),read:false});DB.set('gc_notifications',n);
+  toast('Offer sent to admin for approval ✅');go('shiftswap');
+}
+function vShiftSwap(){
+  var html='<h2 class="ptitle">🔄 Shift Swap</h2>';
+  var upcoming=myS().filter(function(s){return s.status==='upcoming'});
+  html+='<div class="card"><div class="chd">📤 Request Cover for My Shift</div>'
+    +'<div style="font-size:12px;color:var(--text3);margin-bottom:12px">Can\'t make a shift? Post it and a colleague can offer to cover.</div>';
+  if(upcoming.length){
+    upcoming.forEach(function(s){
+      var reqs=DB.get('gc_shiftSwapRequests',[]);
+      var alreadyPosted=reqs.find(function(r){return r.shiftId===s.id&&r.originalCarer===CU.name&&r.status==='open';});
+      html+='<div class="swapCard" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">'
+        +'<div><div style="font-size:14px;font-weight:800">'+s.client+'</div>'
+        +'<div style="font-size:12px;color:var(--text3)">'+s.date+' · '+s.time+'</div></div>'
+        +(alreadyPosted?'<span class="bdg bg-o">Posted for cover</span>':'<button class="bsm b-rd" onclick="requestCover(\''+s.id+'\',\''+s.client+'\',\''+s.date+'\',\''+s.time+'\')">📤 Request Cover</button>')
+        +'</div>';
+    });
+  } else {html+='<div style="font-size:13px;color:var(--text3)">No upcoming shifts.</div>';}
+  html+='</div>';
+  var allReqs=DB.get('gc_shiftSwapRequests',[]).filter(function(r){return r.status==='open'&&r.originalCarer!==CU.name;});
+  html+='<div class="card"><div class="chd">📥 Available to Cover ('+(allReqs.length)+')</div>'
+    +'<div style="font-size:12px;color:var(--text3);margin-bottom:12px">Colleagues who need their shift covered — tap to offer your time.</div>';
+  if(allReqs.length){
+    allReqs.forEach(function(r,i){
+      html+='<div class="swapCard"><div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px">'
+        +'<div><div style="font-size:14px;font-weight:800">'+r.client+'</div>'
+        +'<div style="font-size:12px;color:var(--text3)">'+r.date+' · '+r.time+'</div>'
+        +'<div style="font-size:11px;color:var(--text3);margin-top:2px">Posted by: '+r.originalCarer+'</div></div>'
+        +'<button class="bsm b-gr" onclick="offerCover('+i+')">I\'ll cover this</button>'
+        +'</div></div>';
+    });
+  } else {html+='<div style="font-size:13px;color:var(--text3)">No open cover requests right now.</div>';}
+  html+='</div>';
+  return html;
+}
+var sosHoldTimer=null;var sosProgress=null;
+function startSOS(btn){
+  if(sosProgress) return;
+  var elapsed=0;
+  sosProgress=setInterval(function(){
+    elapsed+=100;
+    var pct=Math.round(elapsed/5000*100);
+    btn.style.background='conic-gradient(#dc2626 '+pct+'%, #fff '+pct+'%)';
+    if(elapsed>=5000){cancelSOSHold();sendSOS();}
+  },100);
+  sosHoldTimer=sosProgress;
+}
+function cancelSOSHold(){
+  if(sosProgress){clearInterval(sosProgress);sosProgress=null;}
+  sosHoldTimer=null;
+  var btn=document.getElementById('sosHoldBtn');
+  if(btn){btn.style.background='#fff';}
+}
+function sendSOS(){
+  startGPS(function(){
+    var alert={id:'SOS-'+Date.now(),carer:CU?CU.name:'Unknown',carerEmail:CU?CU.email:'',phone:CU?(CU.phone||''):'',coords:gps.coords,coordStr:coordStr(),ts:Date.now(),status:'active',msg:'Lone worker SOS triggered'};
+    var alerts=DB.get('gc_sosAlerts',[]);alerts.unshift(alert);DB.set('gc_sosAlerts',alerts);
+    var n=DB.get('gc_notifications',[]);
+    n.unshift({type:'sos',title:'🚨 SOS — '+alert.carer,body:'Location: '+alert.coordStr+' · '+new Date(alert.ts).toLocaleTimeString('en-AU'),ts:Date.now(),read:false,priority:'urgent'});
+    DB.set('gc_notifications',n);
+    var holdBtn=document.getElementById('sosHoldBtn');if(holdBtn)holdBtn.style.display='none';
+    var sentMsg=document.getElementById('sosSentMsg');if(sentMsg)sentMsg.style.display='block';
+  });
+}
+function closeModal(id){var el=document.getElementById(id);if(!el)return;el.classList.remove('on');el.style.display='none';}
+function toast(msg){var el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(function(){el.classList.remove('show')},3000);}
+
+// ── POST-SHIFT CARE STORY ─────────────────────────────────────
+function showPostShiftStory(clientName){
+  if(!clientName){var cs=myC();clientName=cs.length?cs[0].name:'Unknown Client';}
+  var html='<div style="padding:20px"><div style="font-size:17px;font-weight:800;margin-bottom:4px">📖 Complete Your Shift Report</div>'
+    +'<div style="font-size:13px;color:#666;margin-bottom:16px">Share a brief update for '+clientName+'\'s family</div>'
+    +'<div style="margin-bottom:14px"><div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">How was '+clientName+'\'s mood today?</div>'
+    +'<div style="display:flex;gap:10px;flex-wrap:wrap">'
+    +'<button onclick="window._psMood=\'happy\';document.querySelectorAll(\'.ps-mood\').forEach(function(b){b.style.background=\'#f5f5f5\'});this.style.background=\'#c9f0d8\'" class="ps-mood" style="padding:10px 18px;border:2px solid #ddd;border-radius:var(--r);background:#f5f5f5;cursor:pointer;font-size:18px">😊 Good</button>'
+    +'<button onclick="window._psMood=\'okay\';document.querySelectorAll(\'.ps-mood\').forEach(function(b){b.style.background=\'#f5f5f5\'});this.style.background=\'#fff3cc\'" class="ps-mood" style="padding:10px 18px;border:2px solid #ddd;border-radius:var(--r);background:#f5f5f5;cursor:pointer;font-size:18px">😐 Okay</button>'
+    +'<button onclick="window._psMood=\'low\';document.querySelectorAll(\'.ps-mood\').forEach(function(b){b.style.background=\'#f5f5f5\'});this.style.background=\'#fce8e8\'" class="ps-mood" style="padding:10px 18px;border:2px solid #ddd;border-radius:var(--r);background:#f5f5f5;cursor:pointer;font-size:18px">😟 Difficult</button>'
+    +'</div></div>'
+    +'<div style="margin-bottom:14px"><div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Activities completed</div>'
+    +'<div style="display:flex;flex-wrap:wrap;gap:7px">'
+    +['Personal Care','Medication','Meal Prep','Exercise','Companionship','Outing','Other'].map(function(a){
+      return '<label style="display:flex;align-items:center;gap:5px;cursor:pointer;padding:5px 11px;border:1.5px solid #ddd;border-radius:20px;font-size:12.5px;font-weight:700;background:#f9f9f9">'
+        +'<input type="checkbox" class="ps-act" value="'+a+'"> '+a+'</label>';
+    }).join('')
+    +'</div></div>'
+    +'<div style="margin-bottom:14px"><div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Write a note for the family</div>'
+    +'<textarea id="psStoryText" placeholder="Write a brief, warm note for the family… (500 chars max)" maxlength="500" style="width:100%;border:1.5px solid #ddd;border-radius:8px;padding:10px;font-size:13px;font-family:inherit;min-height:80px;resize:vertical"></textarea></div>'
+    +'<div style="margin-bottom:16px;display:flex;align-items:center;gap:8px">'
+    +'<input type="checkbox" id="psShared" checked style="width:16px;height:16px;cursor:pointer">'
+    +'<label for="psShared" style="font-size:13px;font-weight:700;cursor:pointer">Share with family portal</label></div>'
+    +'<div style="display:flex;gap:10px">'
+    +'<button onclick="submitPostShiftStory(\''+clientName+'\')" style="flex:1;background:#2a3550;color:#fff;border:none;border-radius:8px;padding:12px;font-size:14px;font-weight:800;cursor:pointer">Submit Story</button>'
+    +'<button onclick="closeModal(\'postShiftModal\');DB.set(\'gc_pendingStory_\'+CU.name,true);go(\'home\')" style="background:#f0f0f0;border:none;border-radius:8px;padding:12px 16px;font-size:13px;font-weight:700;cursor:pointer">Skip</button>'
+    +'</div></div>';
+  var modal=document.getElementById('postShiftModal');
+  if(!modal){
+    modal=document.createElement('div');modal.id='postShiftModal';
+    modal.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;align-items:flex-end;justify-content:center;display:none';
+    var inner=document.createElement('div');
+    inner.style.cssText='background:#fff;border-radius:18px 18px 0 0;width:100%;max-width:520px;max-height:90vh;overflow-y:auto';
+    modal.appendChild(inner);document.body.appendChild(modal);
+    modal.addEventListener('click',function(e){if(e.target===modal){closeModal('postShiftModal');}});
+  }
+  modal.firstChild.innerHTML=html;
+  modal.style.display='flex';
+}
+function submitPostShiftStory(clientName){
+  var txt=(document.getElementById('psStoryText')||{}).value||'';
+  var shared=(document.getElementById('psShared')||{}).checked;
+  if(!txt.trim()){toast('Please write a brief note first.');return;}
+  var acts=[];
+  document.querySelectorAll('.ps-act:checked').forEach(function(cb){acts.push(cb.value);});
+  var stories=DB.get('gc_careStories',[]);
+  stories.unshift({id:'cs'+Date.now(),date:new Date().toISOString().slice(0,10),client:clientName,carer:CU.name,mood:window._psMood||'okay',activities:acts,story:txt,shared:shared,ts:Date.now()});
+  DB.set('gc_careStories',stories);
+  DB.set('gc_pendingStory_'+CU.name,false);
+  closeModal('postShiftModal');
+  toast('Care story submitted'+(shared?' — shared with family':'')+' ✓');
+  go('home');
+}
+
+// ── MY SCORECARD ─────────────────────────────────────────────
+function vMyScore(){
+  if(!CU)return '<div class="card">Not logged in.</div>';
+  var scoreSeed={'Amara Osei':{punct:96,completion:98,notes:94,satisfaction:4.8,incidents:0,months:['Oct','Sep','Aug','Jul','Jun','May'],trend:[91,88,93,96,94,98]},'Linh Nguyen':{punct:88,completion:95,notes:92,satisfaction:4.7,incidents:1,months:['Oct','Sep','Aug','Jul','Jun','May'],trend:[82,85,88,90,92,95]},'Daniel Park':{punct:91,completion:97,notes:78,satisfaction:4.5,incidents:0,months:['Oct','Sep','Aug','Jul','Jun','May'],trend:[78,80,85,88,90,91]}};
+  var s=scoreSeed[CU.name]||{punct:85,completion:90,notes:80,satisfaction:4.4,incidents:0,months:['Oct','Sep','Aug','Jul','Jun','May'],trend:[75,78,80,82,83,85]};
+  var overall=Math.round(s.punct*0.25+s.completion*0.25+s.notes*0.25+(s.satisfaction/5*100)*0.2+(s.incidents===0?5:s.incidents===1?3:0));
+  var oCol=overall>=90?'#2d7a4a':overall>=70?'#c47a1a':'#b83232';
+  var html='<div style="margin-bottom:20px">';
+  html+='<div style="font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--text3);margin-bottom:4px">MY PERFORMANCE</div>';
+  html+='<div style="font-size:22px;font-weight:900;color:var(--navy)">My Scorecard</div></div>';
+  html+='<div class="card" style="text-align:center;border-left:4px solid '+oCol+'">';
+  html+='<div style="font-size:48px;font-weight:900;color:'+oCol+';line-height:1">'+overall+'<span style="font-size:18px;color:var(--text3)">/100</span></div>';
+  html+='<div style="font-size:15px;font-weight:800;color:'+oCol+';margin-top:4px">'+(overall>=90?'⭐ Top Performer this month!':overall>=80?'Very Good — keep it up!':'Good — here\'s how to improve')+'</div>';
+  html+='</div>';
+  var metrics=[
+    {label:'Punctuality',val:s.punct+'%',col:s.punct>=90?'#2d7a4a':s.punct>=75?'#c47a1a':'#b83232',tip:s.punct<90?'Aim to arrive 5 minutes early for every shift.':''},
+    {label:'Shift Completion',val:s.completion+'%',col:s.completion>=95?'#2d7a4a':'#c47a1a',tip:''},
+    {label:'Care Note Rate',val:s.notes+'%',col:s.notes>=90?'#2d7a4a':s.notes>=70?'#c47a1a':'#b83232',tip:s.notes<90?'Write your care notes before leaving each shift.':''},
+    {label:'Client Satisfaction',val:'★ '+s.satisfaction.toFixed(1)+'/5',col:'#c9a84c',tip:''},
+    {label:'Incidents (90 days)',val:s.incidents+'',col:s.incidents===0?'#2d7a4a':'#b83232',tip:''}
+  ];
+  html+='<div class="card"><div style="font-size:13px;font-weight:800;margin-bottom:12px;color:var(--navy)">Metric Breakdown</div>';
+  metrics.forEach(function(m){
+    html+='<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border)">'
+      +'<div><span style="font-size:13px;font-weight:700">'+m.label+'</span>'+(m.tip?'<div style="font-size:11px;color:#c47a1a;margin-top:2px">💡 '+m.tip+'</div>':'')+'</div>'
+      +'<span style="font-size:14px;font-weight:900;color:'+m.col+'">'+m.val+'</span></div>';
+  });
+  html+='</div>';
+  html+='<div class="card"><div style="font-size:13px;font-weight:800;margin-bottom:12px;color:var(--navy)">6-Month Trend</div>';
+  var maxT=Math.max.apply(null,s.trend);
+  html+='<div style="display:flex;align-items:flex-end;gap:6px;height:60px">';
+  s.trend.forEach(function(v,i){
+    var h=Math.round((v/maxT)*50);
+    html+='<div style="display:flex;flex-direction:column;align-items:center;flex:1">'
+      +'<div style="width:100%;height:'+h+'px;background:var(--navy);border-radius:3px 3px 0 0;opacity:'+(0.5+i*0.1)+';min-height:4px"></div>'
+      +'<div style="font-size:9px;color:var(--text3);margin-top:3px">'+s.months[i]+'</div>'
+      +'<div style="font-size:9px;font-weight:800;color:var(--navy)">'+v+'</div>'
+      +'</div>';
+  });
+  html+='</div></div>';
+  return html;
+}
+
+function vTimesheets(){
+  var key='gc_timesheets_'+CU.name;
+  var sheets=DB.get(key,[]);
+  var today=new Date();
+  var dow=today.getDay();
+  var monOffset=dow===0?-6:1-dow;
+  var weekStart=new Date(today);weekStart.setDate(today.getDate()+monOffset);weekStart.setHours(0,0,0,0);
+  var weekEnd=new Date(weekStart);weekEnd.setDate(weekStart.getDate()+6);weekEnd.setHours(23,59,59,999);
+  var weekLabel=weekStart.toLocaleDateString('en-AU',{day:'numeric',month:'short'})+' – '+weekEnd.toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'});
+  var shifts=myS().filter(function(s){
+    var sd=new Date(s.date);return sd>=weekStart&&sd<=weekEnd;
+  });
+  var clkEvts=DB.get('gc_allClockEvents',[]).filter(function(e){return e.carer===CU.name;});
+  function getClockHrs(shiftDate){
+    var ins=clkEvts.filter(function(e){var d=new Date(e.ts);return e.action==='in'&&d.toDateString()===new Date(shiftDate).toDateString();});
+    var outs=clkEvts.filter(function(e){var d=new Date(e.ts);return e.action==='out'&&d.toDateString()===new Date(shiftDate).toDateString();});
+    if(!ins.length||!outs.length) return null;
+    return ((outs[0].ts-ins[ins.length-1].ts)/3600000).toFixed(2);
+  }
+  var pendingSheet=sheets.find(function(s){return s.weekStart===weekStart.toISOString().slice(0,10)&&s.status==='pending';});
+  var submittedSheet=sheets.find(function(s){return s.weekStart===weekStart.toISOString().slice(0,10)&&s.status!=='pending';});
+  var html='<h2 class="ptitle">📋 Timesheets</h2>';
+  html+='<div class="card" style="border-left:3px solid var(--gold)">'
+    +'<div class="chd">Week of '+weekLabel+'</div>';
+  if(submittedSheet){
+    var sc=submittedSheet.status==='approved'?'var(--sage)':submittedSheet.status==='paid'?'var(--gold)':'var(--gold)';
+    html+='<div style="text-align:center;padding:16px 0">'
+      +'<div style="font-size:32px">'+( submittedSheet.status==='approved'?'✅':submittedSheet.status==='paid'?'💰':'⏳')+'</div>'
+      +'<div style="font-weight:800;font-size:15px;margin-top:6px;color:'+sc+'">Timesheet '+submittedSheet.status.charAt(0).toUpperCase()+submittedSheet.status.slice(1)+'</div>'
+      +'<div style="font-size:12px;color:var(--text3);margin-top:4px">Submitted '+new Date(submittedSheet.submittedAt).toLocaleDateString('en-AU')+'</div>'
+      +'<div style="font-size:13px;font-weight:700;margin-top:8px">Total: '+submittedSheet.totalHrs+' hrs</div>'
+      +'</div>';
+  } else {
+    html+='<div style="font-size:13px;color:var(--text2);margin-bottom:12px">Review your hours below and submit for admin approval.</div>';
+    html+='<div class="tw"><table><thead><tr><th>Date</th><th>Client</th><th>Sched Hrs</th><th>Clock Hrs</th><th>Adj Hrs</th></tr></thead><tbody>';
+    var days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    var totalAdj=0;
+    var rows=[];
+    for(var di=0;di<7;di++){
+      var d=new Date(weekStart);d.setDate(weekStart.getDate()+di);
+      var dStr=d.toISOString().slice(0,10);
+      var dayShifts=shifts.filter(function(s){return s.date===dStr;});
+      if(dayShifts.length===0) continue;
+      dayShifts.forEach(function(s){
+        var clkH=getClockHrs(dStr);
+        var schedH=parseFloat(s.hours)||0;
+        var adjH=clkH!==null?parseFloat(clkH):schedH;
+        totalAdj+=adjH;
+        rows.push({dStr:dStr,day:days[di],client:s.client||'—',schedH:schedH.toFixed(2),clkH:clkH!==null?clkH:'—',adjH:adjH.toFixed(2)});
+      });
+    }
+    if(rows.length===0){
+      html+='<tr><td colspan="5" style="text-align:center;color:var(--text3);font-size:13px">No shifts rostered this week</td></tr>';
+    } else {
+      rows.forEach(function(r){
+        html+='<tr><td style="font-size:12px">'+r.day+' '+r.dStr.slice(8)+'</td>'
+          +'<td style="font-size:12px">'+r.client+'</td>'
+          +'<td>'+r.schedH+'</td>'
+          +'<td>'+(r.clkH==='—'?'<span style="color:#b83232">'+r.clkH+'</span>':r.clkH)+'</td>'
+          +'<td><input type="number" id="adj_'+r.dStr+'" class="finput" style="width:72px;padding:4px 6px" value="'+r.adjH+'" min="0" step="0.25"></td>'
+          +'</tr>';
+      });
+    }
+    html+='</tbody></table></div>';
+    html+='<div style="margin-top:12px;display:flex;align-items:center;gap:12px">'
+      +'<div style="flex:1;font-size:13px;font-weight:700">Est. Total: <span id="tsTotal">'+totalAdj.toFixed(2)+'</span> hrs</div>'
+      +'</div>';
+    html+='<div class="f" style="margin-top:10px"><label>Notes for admin (optional)</label>'
+      +'<input type="text" id="tsNotes" class="finput" placeholder="e.g. client was in hospital Tuesday"></div>';
+    if(rows.length>0){
+      html+='<button class="bsm b-gr" style="width:100%;padding:12px;margin-top:4px" onclick="submitTimesheet(\''+weekStart.toISOString().slice(0,10)+'\',\''+weekEnd.toISOString().slice(0,10)+'\',[\''+rows.map(function(r){return r.dStr;}).join('\',\'')+'\'])">Submit Timesheet for Approval</button>';
+    }
+  }
+  html+='</div>';
+  if(sheets.length>0){
+    html+='<div class="card"><div class="chd">📂 Submission History</div>'
+      +'<div class="tw"><table><thead><tr><th>Week</th><th>Hrs</th><th>Status</th><th>Submitted</th></tr></thead><tbody>';
+    sheets.slice(0,10).forEach(function(s){
+      var sc=s.status==='approved'?'bg-g':s.status==='paid'?'bg-b':'bg-o';
+      html+='<tr><td style="font-size:12px">'+s.weekStart+' – '+s.weekEnd+'</td>'
+        +'<td style="font-weight:800">'+s.totalHrs+'</td>'
+        +'<td><span class="bdg '+sc+'">'+s.status+'</span></td>'
+        +'<td style="font-size:12px">'+new Date(s.submittedAt).toLocaleDateString('en-AU')+'</td></tr>';
+    });
+    html+='</tbody></table></div></div>';
+  }
+  return html;
+}
+function submitTimesheet(wStart,wEnd,dates){
+  var key='gc_timesheets_'+CU.name;
+  var sheets=DB.get(key,[]);
+  var rows=[];var total=0;
+  dates.forEach(function(dStr){
+    var inp=document.getElementById('adj_'+dStr);
+    if(inp){var h=parseFloat(inp.value)||0;total+=h;rows.push({date:dStr,hours:h});}
+  });
+  var notes=document.getElementById('tsNotes')?document.getElementById('tsNotes').value.trim():'';
+  var sheet={id:'TS_'+Date.now(),weekStart:wStart,weekEnd:wEnd,rows:rows,totalHrs:total.toFixed(2),notes:notes,status:'pending',submittedAt:Date.now(),carer:CU.name,carerEmail:CU.email};
+  sheets.unshift(sheet);if(sheets.length>52)sheets=sheets.slice(0,52);
+  DB.set(key,sheets);
+  var allTS=DB.get('gc_allTimesheets',[]);allTS.unshift(sheet);if(allTS.length>500)allTS=allTS.slice(0,500);DB.set('gc_allTimesheets',allTS);
+  logActivity({type:'timesheet_submitted',portal:'carer',name:CU.name,email:CU.email,weekStart:wStart,totalHrs:sheet.totalHrs,ts:Date.now()});
+  try{var an=JSON.parse(localStorage.getItem('gc_gc_admin_notifs')||'[]');an.unshift({id:'ts_'+Date.now(),icon:'📋',title:'Timesheet submitted',sub:CU.name+' — '+sheet.totalHrs+' hrs ('+wStart+')',time:Date.now(),read:false});if(an.length>200)an=an.slice(0,200);localStorage.setItem('gc_gc_admin_notifs',JSON.stringify(an));}catch(ex){}
+  toast('Timesheet submitted ✅ — awaiting admin approval');
+  go('timesheets');
+}
+function vCompliance(){
+  var key='gc_compliance_'+CU.name;
+  var comp=DB.get(key,{});
+  var today=Date.now();
+  function daysLeft(ds){if(!ds) return null;var d=new Date(ds);return Math.round((d.getTime()-today)/86400000);}
+  function statusBadge(ds,label){
+    var dl=daysLeft(ds);
+    if(dl===null) return '<span class="bdg bg-r">Not entered</span>';
+    if(dl<0) return '<span class="bdg bg-r">Expired '+Math.abs(dl)+'d ago</span>';
+    if(dl<=60) return '<span class="bdg bg-o">Expires in '+dl+'d</span>';
+    return '<span class="bdg bg-g">Current ('+dl+'d left)</span>';
+  }
+  function rowColor(ds){
+    var dl=daysLeft(ds);
+    if(dl===null||dl<0) return '#fdf2f2';
+    if(dl<=60) return '#fffbf0';
+    return '#f2fdf6';
+  }
+  var docs=[
+    {key:'wwcc',label:'WWCC / Worker Screening Check',hint:'Victorian Working With Children Check or NDIS Worker Screening clearance'},
+    {key:'police',label:'National Police Check',hint:'Must be less than 3 years old'},
+    {key:'firstaid',label:'First Aid Certificate (HLTAID011)',hint:'Valid 3 years'},
+    {key:'cpr',label:'CPR Certificate (HLTAID009)',hint:'Valid 1 year'},
+    {key:'manual',label:'Manual Handling',hint:'Training completion date'},
+    {key:'infcontrol',label:'Infection Control',hint:'COVID-safe training or equivalent'},
+    {key:'foodsafe',label:'Food Safety',hint:'Optional — required for clients with food prep tasks'}
+  ];
+  var html='<h2 class="ptitle">🛡 Compliance & Credentials</h2>';
+  var expired=docs.filter(function(d){var dl=daysLeft(comp[d.key+'_exp']);return dl===null||dl<0;}).length;
+  var expiring=docs.filter(function(d){var dl=daysLeft(comp[d.key+'_exp']);return dl!==null&&dl>=0&&dl<=60;}).length;
+  if(expired>0){
+    html+='<div class="card" style="background:#fdf2f2;border-color:#b83232">'
+      +'<div style="font-weight:800;color:#b83232;font-size:14px">⚠️ Action Required — '+expired+' credential'+(expired>1?'s':'')+' expired or missing</div>'
+      +'<div style="font-size:12px;color:var(--text2);margin-top:4px">Please update your records immediately and provide copies to your care coordinator.</div>'
+      +'</div>';
+  } else if(expiring>0){
+    html+='<div class="card" style="background:#fffbf0;border-color:#c47a1a">'
+      +'<div style="font-weight:800;color:#c47a1a;font-size:14px">⏰ '+expiring+' credential'+(expiring>1?'s':'')+' expiring within 60 days</div>'
+      +'<div style="font-size:12px;color:var(--text2);margin-top:4px">Plan your renewals now to avoid gaps in your compliance status.</div>'
+      +'</div>';
+  } else {
+    html+='<div class="card" style="background:#f2fdf6;border-color:#2d7a4a">'
+      +'<div style="font-weight:800;color:#2d7a4a;font-size:14px">✅ All credentials current</div>'
+      +'<div style="font-size:12px;color:var(--text2);margin-top:4px">Great work keeping your compliance up to date.</div>'
+      +'</div>';
+  }
+  html+='<div class="card"><div class="chd">📋 Credentials & Expiry Dates</div>'
+    +'<div style="font-size:12px;color:var(--text3);margin-bottom:12px">Enter expiry dates to track renewal alerts. 🟢 Current · 🟡 Due within 60 days · 🔴 Expired/missing</div>';
+  docs.forEach(function(doc){
+    var expVal=comp[doc.key+'_exp']||'';
+    var numVal=comp[doc.key+'_num']||'';
+    var bg=rowColor(expVal);
+    html+='<div style="background:'+bg+';border-radius:var(--rs);padding:12px;margin-bottom:10px;border:1px solid var(--border)">'
+      +'<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">'
+      +'<div><div style="font-weight:800;font-size:13px">'+doc.label+'</div>'
+      +'<div style="font-size:11px;color:var(--text3);margin-top:2px">'+doc.hint+'</div></div>'
+      +statusBadge(expVal,'')
+      +'</div>'
+      +'<div class="fg2">'
+      +'<div class="f"><label style="font-size:11px">Reference / ID Number</label>'
+      +'<input type="text" id="cn_'+doc.key+'" class="finput" style="font-size:12px;padding:6px 8px" placeholder="e.g. WWC1234567A" value="'+numVal+'"></div>'
+      +'<div class="f"><label style="font-size:11px">Expiry Date</label>'
+      +'<input type="date" id="ce_'+doc.key+'" class="finput" style="font-size:12px;padding:6px 8px" value="'+expVal+'"></div>'
+      +'</div>'
+      +'</div>';
+  });
+  html+='<button class="bsm b-gr" style="width:100%;padding:12px;margin-top:4px" onclick="saveCompliance([\''+docs.map(function(d){return d.key;}).join('\',\'')+'\'])">Save All Credentials</button>'
+    +'</div>';
+  html+='<div class="card"><div class="chd">📎 Document Upload</div>'
+    +'<div style="font-size:13px;color:var(--text2);line-height:1.8">'
+    +'<div>To submit copies of your credentials:</div>'
+    +'<div>📧 Email to <strong>hello@gigicare.com.au</strong></div>'
+    +'<div>Subject: <strong>Credentials — [Your Name]</strong></div>'
+    +'<div style="font-size:12px;color:var(--text3);margin-top:8px">Your care coordinator will confirm receipt within 1 business day.</div>'
+    +'</div></div>';
+  html+='<div class="card"><div class="chd">📅 Training Requirements (ACQSC)</div>'
+    +'<div class="tw"><table><thead><tr><th>Training</th><th>Frequency</th><th>Status</th></tr></thead><tbody>'
+    +'<tr><td style="font-size:12px">Manual Handling</td><td style="font-size:12px">Every 2 years</td><td><span class="bdg '+(daysLeft(comp['manual_exp'])>=0&&daysLeft(comp['manual_exp'])!==null?'bg-g':'bg-r')+'">'+(comp['manual_exp']?'Recorded':'Not entered')+'</span></td></tr>'
+    +'<tr><td style="font-size:12px">Infection Control</td><td style="font-size:12px">Annually</td><td><span class="bdg '+(daysLeft(comp['infcontrol_exp'])>=0&&daysLeft(comp['infcontrol_exp'])!==null?'bg-g':'bg-r')+'">'+(comp['infcontrol_exp']?'Recorded':'Not entered')+'</span></td></tr>'
+    +'<tr><td style="font-size:12px">First Aid / CPR</td><td style="font-size:12px">CPR annually, FA 3 yrs</td><td><span class="bdg '+(daysLeft(comp['cpr_exp'])>=0&&daysLeft(comp['cpr_exp'])!==null?'bg-g':'bg-r')+'">'+(comp['cpr_exp']?'Recorded':'Not entered')+'</span></td></tr>'
+    +'<tr><td style="font-size:12px">WWCC/Worker Screening</td><td style="font-size:12px">3–5 years (varies)</td><td><span class="bdg '+(daysLeft(comp['wwcc_exp'])>=0&&daysLeft(comp['wwcc_exp'])!==null?'bg-g':'bg-r')+'">'+(comp['wwcc_exp']?'Recorded':'Not entered')+'</span></td></tr>'
+    +'</tbody></table></div></div>';
+  return html;
+}
+function saveCompliance(keys){
+  var key='gc_compliance_'+CU.name;
+  var comp=DB.get(key,{});
+  keys.forEach(function(k){
+    var nEl=document.getElementById('cn_'+k);var eEl=document.getElementById('ce_'+k);
+    if(nEl) comp[k+'_num']=nEl.value.trim();
+    if(eEl) comp[k+'_exp']=eEl.value;
+  });
+  comp.updatedAt=Date.now();comp.carerName=CU.name;comp.carerEmail=CU.email;
+  DB.set(key,comp);
+  var allComp=DB.get('gc_allCompliance',[]);
+  var idx=allComp.findIndex(function(c){return c.carerEmail===CU.email;});
+  if(idx>=0) allComp[idx]=comp; else allComp.unshift(comp);
+  DB.set('gc_allCompliance',allComp);
+  logActivity({type:'compliance_updated',portal:'carer',name:CU.name,email:CU.email,ts:Date.now()});
+  toast('Credentials saved ✅');
+  go('compliance');
+}
+(function(){var sess=DB.get('carerSession',null);if(sess&&sess.user&&(Date.now()-sess.ts)<86400000){loginAs(sess.user);}})();
+(function(){try{var m={name:'Gigi Care Carer',short_name:'GC Carer',start_url:location.href.split('#')[0],display:'standalone',background_color:'#faf9f7',theme_color:'#2a3550',icons:[{src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%232a3550'/%3E%3Ccircle cx='96' cy='80' r='28' fill='%23c9a84c' opacity='.7'/%3E%3Ccircle cx='96' cy='80' r='14' fill='%23c9a84c'/%3E%3C/svg%3E",sizes:'192x192',type:'image/svg+xml'}]};var b=new Blob([JSON.stringify(m)],{type:'application/manifest+json'});var l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(b);document.head.appendChild(l);}catch(e){}})();
+</script>
+
+</body></html>
