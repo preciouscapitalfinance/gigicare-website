@@ -221,12 +221,12 @@ create table if not exists invoices (
 -- ============================================================
 create table if not exists notifications (
   id uuid primary key default uuid_generate_v4(),
-  target_role text not null check (target_role in ('admin','carer','family','all')),
-  target_id uuid,
+  recipient_email text,
+  recipient_role text not null check (recipient_role in ('admin','carer','family','referral','all')),
   title text not null,
-  message text not null,
-  type text default 'info' check (type in ('info','warning','urgent','success')),
-  read boolean default false,
+  body text not null default '',
+  type text default 'info' check (type in ('info','warning','urgent','success','payment')),
+  is_read boolean default false,
   created_at timestamptz default now()
 );
 
@@ -274,6 +274,30 @@ create policy "Service role full access" on invoices for all using (auth.role() 
 create policy "Service role full access" on notifications for all using (auth.role() = 'service_role');
 create policy "Service role full access" on messages for all using (auth.role() = 'service_role');
 
+-- Anon access — portals use anon key with their own auth
+-- (login is handled client-side with seed/hardcoded accounts)
+create policy "Anon full access" on carers for all using (true) with check (true);
+create policy "Anon full access" on clients for all using (true) with check (true);
+create policy "Anon full access" on shifts for all using (true) with check (true);
+create policy "Anon full access" on timesheets for all using (true) with check (true);
+create policy "Anon full access" on shift_notes for all using (true) with check (true);
+create policy "Anon full access" on compliance for all using (true) with check (true);
+create policy "Anon full access" on service_requests for all using (true) with check (true);
+create policy "Anon full access" on referrals for all using (true) with check (true);
+create policy "Anon full access" on invoices for all using (true) with check (true);
+create policy "Anon full access" on notifications for all using (true) with check (true);
+create policy "Anon full access" on messages for all using (true) with check (true);
+create policy "Anon full access" on app_data for all using (true) with check (true);
+create policy "Anon full access" on audit_log for all using (true) with check (true);
+
+-- Enable RLS on new tables
+alter table app_data enable row level security;
+alter table audit_log enable row level security;
+
+-- Service role access for new tables
+create policy "Service role full access" on app_data for all using (auth.role() = 'service_role');
+create policy "Service role full access" on audit_log for all using (auth.role() = 'service_role');
+
 -- ============================================================
 -- HELPFUL INDEXES
 -- ============================================================
@@ -283,37 +307,37 @@ create index if not exists idx_shifts_start on shifts(scheduled_start);
 create index if not exists idx_compliance_carer on compliance(carer_id);
 create index if not exists idx_compliance_expiry on compliance(expiry_date);
 create index if not exists idx_referrals_status on referrals(status);
-create index if not exists idx_notifications_target on notifications(target_role, target_id);
+create index if not exists idx_notifications_recipient on notifications(recipient_role, recipient_email);
 
 -- ───────────────────────────────────────────────
 -- app_data  — key-value store used by all portals
+-- Portals upsert {key, value, portal, updated_at}
+-- with onConflict:'key'
 -- ───────────────────────────────────────────────
 create table if not exists app_data (
   id uuid default gen_random_uuid() primary key,
-  portal text not null,           -- 'admin' | 'family' | 'carer' | 'referral'
-  section text not null,          -- logical group, e.g. 'accounts', 'shifts'
-  key text not null,
+  key text not null unique,       -- unique key for upsert
   value jsonb not null default '{}',
+  portal text not null,           -- 'admin' | 'family' | 'carer' | 'referral'
   created_at timestamptz default now(),
   updated_at timestamptz default now()
 );
 create index if not exists idx_app_data_portal on app_data(portal);
-create index if not exists idx_app_data_section on app_data(portal, section);
 
 -- ───────────────────────────────────────────────
 -- audit_log  — immutable event log for compliance
+-- Column names match what all portals insert:
+--   {user_email, user_role, action, entity_type, details}
 -- ───────────────────────────────────────────────
 create table if not exists audit_log (
   id uuid default gen_random_uuid() primary key,
-  portal text not null,
-  actor text,                     -- email or system
+  user_email text,                -- who performed the action
+  user_role text,                 -- 'admin', 'family', 'carer', 'referral'
   action text not null,           -- e.g. 'login', 'create_account', 'update_shift'
-  target_type text,               -- e.g. 'carer', 'client', 'shift'
-  target_id text,
+  entity_type text,               -- e.g. 'carer', 'client', 'shift'
   details jsonb default '{}',
-  ip_address text,
   created_at timestamptz default now()
 );
-create index if not exists idx_audit_log_portal on audit_log(portal);
-create index if not exists idx_audit_log_actor on audit_log(actor);
+create index if not exists idx_audit_log_email on audit_log(user_email);
+create index if not exists idx_audit_log_role on audit_log(user_role);
 create index if not exists idx_audit_log_created on audit_log(created_at);
