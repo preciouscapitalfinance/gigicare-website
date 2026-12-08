@@ -1559,10 +1559,11 @@ html.txt-xl { font-size: 125%; }
     <p class="lede">Secure online access for clients and their families, Gigi Care carers and authorised staff. Please select your portal.</p>
   </div></section>
   <section class="band"><div class="wrap">
-    <div class="grid3">
+    <div class="grid4">
       <div class="card portal-card"><span class="who">Clients and families</span><h3>Client portal</h3><p>Upcoming visits, visit notes, care plans, invoices and change requests.</p><a class="btn solid" href="#client-portal">Client portal</a></div>
       <div class="card portal-card"><span class="who">Gigi Care carers</span><h3>Carer portal</h3><p>Rosters, care plans, visit check-in, notes, incident reporting and payslips. Can be installed on your mobile device.</p><a class="btn solid" href="#carer-portal">Carer portal</a></div>
-      <div class="card portal-card"><h3>Admin portal</h3><a class="btn ghost" href="#admin-portal">Admin portal</a></div>
+      <div class="card portal-card"><span class="who">Healthcare &amp; social work</span><h3>Referral portal</h3><p>Submit referrals, track outcomes, view SLAs and manage your partner account.</p><a class="btn ghost" href="#referral-portal">Referral portal</a></div>
+      <div class="card portal-card"><span class="who">Gigi Care staff</span><h3>Admin portal</h3><p>Staff management, roster, compliance, billing and business reports.</p><a class="btn ghost" href="#admin-portal">Admin portal</a></div>
     </div>
     <div class="secure"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><p style="margin:0">For your security, logins are hosted on our secure care management and business systems, not on this website. We will never ask for your password by email, text or phone.</p></div>
   </div></section>
@@ -1634,8 +1635,45 @@ html.txt-xl { font-size: 125%; }
 <div data-page="admin-portal" hidden>
   <section class="phero"><div class="wrap">
     <p class="crumbs"><a href="#home">Home</a> / <a href="#portals">Log in</a> / Admin portal</p>
+    <span class="eyebrow">Staff only</span>
     <h1>Admin portal</h1>
-    <p style="margin-top:24px"><a class="btn solid" data-link="careAdmin" href="#">Log in</a></p>
+    <p class="lede">Staff management, roster scheduling, compliance tracking, billing and business reports for authorised Gigi Care staff.</p>
+    <p style="margin-top:24px"><a class="btn solid" data-link="careAdmin" href="#">Log in to admin portal</a></p>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <div class="secure"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><p style="margin:0">Admin portal access is restricted to authorised Gigi Care staff. If you have forgotten your credentials, please contact your manager. Never share your login.</p></div>
+  </div></section>
+</div>
+
+<div data-page="referral-portal" hidden>
+  <section class="phero"><div class="wrap">
+    <p class="crumbs"><a href="#home">Home</a> / <a href="#portals">Log in</a> / Referral portal</p>
+    <span class="eyebrow">Healthcare &amp; social work referrers</span>
+    <h1>Referral portal</h1>
+    <p class="lede">Submit referrals, track intake progress, view service level agreements and manage your partner account with Gigi Care.</p>
+    <p style="margin-top:24px"><a class="btn solid" href="/referral-portal.html">Log in to referral portal</a></p>
+  </div></section>
+  <section class="band"><div class="wrap split">
+    <div>
+      <h2>Portal features</h2>
+      <ul class="plist">
+        <li>Submit new client referrals with a structured form</li>
+        <li>Track referral status and intake outcomes in real time</li>
+        <li>View SLAs — Routine (5 days), Priority (48 hours), Urgent (4 hours)</li>
+        <li>Download outcome letters and care commencement notices</li>
+        <li>Access the full Gigi Care service catalogue</li>
+        <li>Direct messaging with the intake team</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Becoming a referral partner</h3>
+      <p>Gigi Care partners with hospitals, GPs, social workers, discharge planners and community organisations across Melbourne and regional Victoria.</p>
+      <p style="margin-top:12px">To set up a referral partner account, please contact our intake team.</p>
+      <a class="btn solid" href="#contact" style="margin-top:16px;display:inline-block">Contact intake team</a>
+    </div>
+  </div></section>
+  <section class="band tint"><div class="wrap">
+    <div class="secure"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><p style="margin:0">Referral portal access is provided to verified partner organisations. Client information submitted through this portal is handled in accordance with our <a href="#privacy">privacy policy</a> and applicable Victorian health privacy legislation.</p></div>
   </div></section>
 </div>
 
@@ -1718,7 +1756,7 @@ html.txt-xl { font-size: 125%; }
       </div>
       <div><h4>Explore</h4><ul><li><a href="#home">Home</a></li><li><a href="#services">Services</a></li><li><a href="#packages">Packages</a></li><li><a href="#getting-started">Getting started</a></li><li><a href="#plan">Care plan builder</a></li><li><a href="#areas">Areas</a></li><li><a href="#about">About us</a></li></ul></div>
       <div><h4>Help</h4><ul><li><a href="#faq">FAQ</a></li><li><a href="#careers">Careers</a></li><li><a href="#privacy">Privacy policy</a></li><li><a href="#policies">Feedback and complaints</a></li><li><a href="#terms">Terms of service</a></li><li><a href="#contact">Contact</a></li></ul></div>
-      <div><h4>Log in</h4><ul><li><a href="#client-portal">Client portal</a></li><li><a href="#carer-portal">Carer portal</a></li><li><a href="#admin-portal">Admin portal</a></li></ul></div>
+      <div><h4>Log in</h4><ul><li><a href="#client-portal">Client portal</a></li><li><a href="#carer-portal">Carer portal</a></li><li><a href="#referral-portal">Referral portal</a></li><li><a href="#admin-portal">Admin portal</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="tel:+61359109999" class="ph" style="color:inherit;text-decoration:none">(03) 5910 9999</a></li><li><a href="mailto:hello@gigicare.com.au">hello@gigicare.com.au</a></li><li>Office Mon to Fri, 8am to 6pm</li><li>Urgent support for clients 7 days</li><li>Melbourne, Victoria</li></ul></div>
     </div>
     <div class="fbottom">
@@ -1794,10 +1832,10 @@ html.txt-xl { font-size: 125%; }
 
   // Portal links: fill these in once your care platform, apps and payroll are set up.
   var LINKS = {
-    familyPortal: '',     // Client & family portal login (e.g. ShiftCare Family Portal)
-    carerWeb: '',         // Carer web login (care platform)
-    payroll: '',          // Payslips (payroll provider)
-    careAdmin: '',        // Care platform admin login
+    familyPortal: '/family-portal.html',
+    carerWeb: '/carer-portal.html',
+    payroll: '/carer-portal.html',
+    careAdmin: '/admin-portal.html',
     email: 'https://mail.google.com',
     drive: 'https://drive.google.com',
     accounts: 'https://login.xero.com'
