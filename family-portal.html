@@ -362,7 +362,7 @@ tr:last-child td{border-bottom:none}
 
 <div id="toast"></div>
 
-<!-- Stripe loads on the live Netlify deployment; gracefully absent in preview -->
+<!-- Stripe loads on the live Cloudflare deployment; gracefully absent in preview -->
 <script>window.stripeInstance=null;</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -1131,7 +1131,7 @@ async function submitPayment(){
   try{
     var amount=currentPayInvoice?Math.round((currentPayInvoice.total||0)*100):0;
     var invoiceId=currentPayInvoice?(currentPayInvoice.invoice_number||currentPayInvoice.id||''):'';
-    var resp=await fetch('/.netlify/functions/create-payment-intent',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({amount:amount,currency:'aud',invoiceId:invoiceId,clientName:CU?CU.client:''})});
+    var resp=await fetch('/functions/create-payment-intent',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({amount:amount,currency:'aud',invoiceId:invoiceId,clientName:CU?CU.client:''})});
     if(!resp.ok)throw new Error('Payment service unavailable');
     var data=await resp.json();
     var result=await stripeInstance.confirmCardPayment(data.clientSecret,{payment_method:{card:stripeCardElement}});

@@ -12,13 +12,6 @@
   try{var b=new Blob([JSON.stringify(m)],{type:'application/json'});var u=URL.createObjectURL(b);var l=document.createElement('link');l.rel='manifest';l.href=u;document.head.appendChild(l);}catch(e){}
 })();
 </script>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="GC Admin">
-<meta name="theme-color" content="#3f1d3d">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%233f1d3d'/%3E%3Ccircle cx='90' cy='78' r='34' fill='%23b8955a' opacity='.25'/%3E%3Ccircle cx='90' cy='78' r='22' fill='%23b8955a' opacity='.6'/%3E%3Ccircle cx='90' cy='78' r='11' fill='%23b8955a'/%3E%3Ctext x='90' y='148' font-size='24' text-anchor='middle' fill='%23b8955a' font-family='Georgia,serif' font-weight='bold' letter-spacing='2'%3EADMIN%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Nunito+Sans:wght@300;400;600;700&display=swap">
 <style>
@@ -5507,12 +5500,12 @@ function actionSvcReq(id,status){
 // ── SENDGRID EMAIL HELPER ────────────────────────────────────
 function sendEmail(type, to, data) {
   if (!to || !type) return;
-  fetch('/.netlify/functions/send-email', {
+  fetch('/functions/send-email', {
     method: 'POST',
     headers: {'Content-Type':'application/json'},
     body: JSON.stringify({type: type, to: to, data: data || {}})
   }).then(function(r){ if(!r.ok) r.text().then(function(t){console.warn('Email send failed:',t);}); })
-    .catch(function(e){ console.warn('Email unavailable (not on Netlify yet):', e.message); });
+    .catch(function(e){ console.warn('Email send failed:', e.message); });
 }
 
 // ── INIT ─────────────────────────────────────────────────────

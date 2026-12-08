@@ -261,7 +261,7 @@ alter table invoices enable row level security;
 alter table notifications enable row level security;
 alter table messages enable row level security;
 
--- Service role (used by Netlify functions) can do everything
+-- Service role (used by Cloudflare functions) can do everything
 create policy "Service role full access" on carers for all using (auth.role() = 'service_role');
 create policy "Service role full access" on clients for all using (auth.role() = 'service_role');
 create policy "Service role full access" on shifts for all using (auth.role() = 'service_role');

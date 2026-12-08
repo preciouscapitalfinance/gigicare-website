@@ -616,12 +616,12 @@ function renderRefer(){
 
 function sendEmail(type, to, data) {
   if (!to || !type) return;
-  fetch('/.netlify/functions/send-email', {
+  fetch('/functions/send-email', {
     method: 'POST',
     headers: {'Content-Type':'application/json'},
     body: JSON.stringify({type: type, to: to, data: data || {}})
   }).then(function(r){ if(!r.ok) r.text().then(function(t){console.warn('Email send failed:',t);}); })
-    .catch(function(e){ console.warn('Email unavailable (not on Netlify yet):', e.message); });
+    .catch(function(e){ console.warn('Email send failed:', e.message); });
 }
 
 function submitReferral(){

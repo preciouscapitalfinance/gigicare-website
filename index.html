@@ -52,7 +52,6 @@
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: var(--s0); line-height: 1.7; font-weight: 400; letter-spacing: 0.005em; -webkit-font-smoothing: antialiased; }
-[data-netlify-badge], .netlify-badge, a[href*="netlify.com/powered-by"] { display: none !important; }
 .wrap { max-width: 1160px; margin: 0 auto; padding-inline: 20px; }
 h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; color: var(--plum); line-height: 1.15; text-wrap: balance; margin: 0; }
 h2 { font-size: var(--s2); }
@@ -688,33 +687,6 @@ html.txt-xl { font-size: 125%; }
 </style>
 </head>
 <body>
-<!-- Netlify form detection (hidden copies for the deploy bot) -->
-<form name="enquiry" netlify netlify-honeypot="bot-field" hidden>
-  <input name="form-name" type="hidden" value="enquiry">
-  <input name="bot-field">
-  <input name="e-name">
-  <input name="e-email">
-  <input name="e-phone">
-  <input name="e-suburb">
-  <input name="e-care">
-  <input name="e-msg">
-  <input name="e-consent" type="checkbox">
-</form>
-<form name="careers" netlify netlify-honeypot="bot-field" hidden>
-  <input name="form-name" type="hidden" value="careers">
-  <input name="bot-field">
-  <input name="j-name">
-  <input name="j-email">
-  <input name="j-phone">
-  <input name="j-suburb">
-  <input name="j-role">
-  <input name="j-qual">
-  <input name="j-exp">
-  <input name="j-police">
-  <input name="j-car">
-  <input name="j-hours">
-  <input name="j-msg">
-</form>
 <a class="skip" href="#main">Skip to main content</a>
 
 <div class="strip">
@@ -1358,8 +1330,7 @@ html.txt-xl { font-size: 125%; }
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Patience, kindness and a good sense of humour</li>
       </ul>
     </div>
-    <form class="f" id="job-form" name="careers" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-      <input type="hidden" name="form-name" value="careers"><p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <form class="f" id="job-form" name="careers" novalidate>
       <h3>Express your interest</h3>
       <div class="two">
         <div class="field"><label for="j-name">Full name</label><input id="j-name" name="j-name" autocomplete="name" required></div>
@@ -1449,8 +1420,7 @@ html.txt-xl { font-size: 125%; }
         <li>Inner Melbourne and east</li><li>Bayside and south-east</li><li>Northern suburbs</li><li>Western suburbs</li><li>Mornington Peninsula</li><li>Phillip Island and regional Victoria</li><li><a href="#areas">All areas</a></li>
       </ul>
     </div>
-    <form class="f" id="enq-form" name="enquiry" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-      <input type="hidden" name="form-name" value="enquiry"><p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <form class="f" id="enq-form" name="enquiry" novalidate>
       <p class="emerg"><b>In an emergency, call Triple Zero (000).</b> This form is for care enquiries. Enquiries received by 4pm on business days get a call back the same day.</p>
       <h3>Send an enquiry</h3>
       <div class="two">
@@ -1821,9 +1791,11 @@ html.txt-xl { font-size: 125%; }
       if (missing) return;
       var done = function () { ok.hidden = false; f.reset(); };
       if (/^https?:$/.test(location.protocol)) {
-        fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() })
+        var fd = new FormData(f);
+        var data = {}; fd.forEach(function(v,k){ data[k]=v; });
+        fetch(‘/functions/send-email’, { method: ‘POST’, headers: { ‘Content-Type’: ‘application/json’ }, body: JSON.stringify({ to: ‘hello@gigicare.com.au’, subject: f.name === ‘careers’ ? ‘New carer expression of interest’ : ‘New care enquiry from website’, html: Object.keys(data).map(function(k){ return ‘<b>’+k+’</b>: ‘+data[k]; }).join(‘<br>’) }) })
           .then(function (r) { if (!r.ok) throw new Error(r.status); done(); })
-          .catch(function () { err.textContent = 'Sorry, that didn’t send. Please email us at hello@gigicare.com.au or call the office.'; err.hidden = false; });
+          .catch(function () { err.textContent = ‘Sorry, that didn’t send. Please email us at hello@gigicare.com.au or call the office.’; err.hidden = false; });
       } else { done(); }
     });
   }
