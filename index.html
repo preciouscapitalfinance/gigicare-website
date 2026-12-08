@@ -1751,7 +1751,7 @@ html.txt-xl { font-size: 125%; }
   var nav = document.getElementById('nav');
   var menuBtn = document.getElementById('menu-btn');
 
-  var TITLES = { home: 'Premium private home care across Victoria', services: 'Our services', packages: 'Care packages', areas: 'Areas we serve', 'getting-started': 'Getting started and prices', about: 'About us', careers: 'Careers', faq: 'Frequently asked questions', contact: 'Contact us', policies: 'Feedback and complaints', privacy: 'Privacy policy', portals: 'Secure portals', 'client-portal': 'Client portal', 'carer-portal': 'Carer portal', 'admin-portal': 'Admin portal', plan: 'Care plan builder', terms: 'Terms of service' };
+  var TITLES = { home: 'Premium private home care across Victoria', services: 'Our services', packages: 'Care packages', areas: 'Areas we serve', 'getting-started': 'Getting started and prices', about: 'About us', careers: 'Careers', faq: 'Frequently asked questions', contact: 'Contact us', policies: 'Feedback and complaints', privacy: 'Privacy policy', portals: 'Secure portals', 'client-portal': 'Client portal', 'carer-portal': 'Carer portal', 'admin-portal': 'Admin portal', 'referral-portal': 'Referral portal', plan: 'Care plan builder', terms: 'Terms of service' };
   function show(name, jump) {
     if (names.indexOf(name) === -1) name = 'home';
     document.title = 'Gigi Care Australia · ' + (TITLES[name] || TITLES.home);
@@ -1776,9 +1776,12 @@ html.txt-xl { font-size: 125%; }
     var a = e.target.closest('a[href^="#"]');
     if (!a) return;
     var target = a.getAttribute('href').slice(1);
+    if (!target) return;
     var jump = a.getAttribute('data-jump');
-    if (jump) { e.preventDefault(); if (current() !== target) location.hash = target; show(target, jump); return; }
-    if (target === current()) { e.preventDefault(); show(target); }
+    e.preventDefault();
+    if (jump) { if (current() !== target) location.hash = '#' + target; show(target, jump); return; }
+    location.hash = '#' + target;
+    show(target);
   });
 
   menuBtn.addEventListener('click', function () {
