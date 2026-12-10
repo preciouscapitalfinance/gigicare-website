@@ -1,13 +1,15 @@
 -- Gigi Care — Supabase Database Setup
 -- Run this in Supabase SQL Editor (project: mcasfdvxuzcecfahjrym)
 -- Go to: supabase.com → your project → SQL Editor → New query → paste → Run
+-- Safe to re-run: uses IF NOT EXISTS and drops policies before recreating them
 
 -- Enable UUID extension
 create extension if not exists "uuid-ossp";
 
 -- ============================================================
--- CARERS
+-- TABLES (all created first, in dependency order)
 -- ============================================================
+
 create table if not exists carers (
   id uuid primary key default uuid_generate_v4(),
   first_name text not null,
@@ -25,9 +27,6 @@ create table if not exists carers (
   updated_at timestamptz default now()
 );
 
--- ============================================================
--- CLIENTS
--- ============================================================
 create table if not exists clients (
   id uuid primary key default uuid_generate_v4(),
   first_name text not null,
@@ -54,9 +53,6 @@ create table if not exists clients (
   updated_at timestamptz default now()
 );
 
--- ============================================================
--- SHIFTS / ROSTER
--- ============================================================
 create table if not exists shifts (
   id uuid primary key default uuid_generate_v4(),
   carer_id uuid references carers(id) on delete set null,
@@ -78,9 +74,6 @@ create table if not exists shifts (
   updated_at timestamptz default now()
 );
 
--- ============================================================
--- TIMESHEETS
--- ============================================================
 create table if not exists timesheets (
   id uuid primary key default uuid_generate_v4(),
   carer_id uuid references carers(id) on delete cascade,
@@ -96,9 +89,6 @@ create table if not exists timesheets (
   created_at timestamptz default now()
 );
 
--- ============================================================
--- SHIFT NOTES
--- ============================================================
 create table if not exists shift_notes (
   id uuid primary key default uuid_generate_v4(),
   shift_id uuid references shifts(id) on delete cascade,
@@ -113,9 +103,6 @@ create table if not exists shift_notes (
   created_at timestamptz default now()
 );
 
--- ============================================================
--- INCIDENTS
--- ============================================================
 create table if not exists incidents (
   id uuid primary key default uuid_generate_v4(),
   shift_id uuid references shifts(id),
@@ -131,9 +118,6 @@ create table if not exists incidents (
   created_at timestamptz default now()
 );
 
--- ============================================================
--- COMPLIANCE (carer credentials)
--- ============================================================
 create table if not exists compliance (
   id uuid primary key default uuid_generate_v4(),
   carer_id uuid references carers(id) on delete cascade,
@@ -151,9 +135,6 @@ create table if not exists compliance (
   updated_at timestamptz default now()
 );
 
--- ============================================================
--- SERVICE REQUESTS (from family portal)
--- ============================================================
 create table if not exists service_requests (
   id uuid primary key default uuid_generate_v4(),
   client_id uuid references clients(id),
@@ -168,9 +149,6 @@ create table if not exists service_requests (
   updated_at timestamptz default now()
 );
 
--- ============================================================
--- REFERRALS (from referral partner portal)
--- ============================================================
 create table if not exists referrals (
   id uuid primary key default uuid_generate_v4(),
   reference_number text unique default 'GC-' || to_char(now(),'YYYYMMDD') || '-' || floor(random()*9000+1000)::text,
@@ -193,9 +171,6 @@ create table if not exists referrals (
   updated_at timestamptz default now()
 );
 
--- ============================================================
--- INVOICES
--- ============================================================
 create table if not exists invoices (
   id uuid primary key default uuid_generate_v4(),
   client_id uuid references clients(id),
@@ -216,9 +191,6 @@ create table if not exists invoices (
   created_at timestamptz default now()
 );
 
--- ============================================================
--- NOTIFICATIONS (cross-portal)
--- ============================================================
 create table if not exists notifications (
   id uuid primary key default uuid_generate_v4(),
   recipient_email text,
@@ -230,9 +202,6 @@ create table if not exists notifications (
   created_at timestamptz default now()
 );
 
--- ============================================================
--- MESSAGES (portal chat)
--- ============================================================
 create table if not exists messages (
   id uuid primary key default uuid_generate_v4(),
   sender_role text not null check (sender_role in ('admin','carer','family','referral')),
@@ -245,9 +214,27 @@ create table if not exists messages (
   created_at timestamptz default now()
 );
 
+create table if not exists app_data (
+  id uuid default gen_random_uuid() primary key,
+  key text not null unique,
+  value jsonb not null default '{}',
+  portal text not null,
+  created_at timestamptz default now(),
+  updated_at timestamptz default now()
+);
+
+create table if not exists audit_log (
+  id uuid default gen_random_uuid() primary key,
+  user_email text,
+  user_role text,
+  action text not null,
+  entity_type text,
+  details jsonb default '{}',
+  created_at timestamptz default now()
+);
+
 -- ============================================================
--- ROW LEVEL SECURITY (basic)
--- Enable RLS then add policies per your auth setup
+-- ENABLE ROW LEVEL SECURITY
 -- ============================================================
 alter table carers enable row level security;
 alter table clients enable row level security;
@@ -260,8 +247,41 @@ alter table referrals enable row level security;
 alter table invoices enable row level security;
 alter table notifications enable row level security;
 alter table messages enable row level security;
+alter table app_data enable row level security;
+alter table audit_log enable row level security;
 
--- Service role (used by Cloudflare functions) can do everything
+-- ============================================================
+-- POLICIES (drop first so re-running is safe)
+-- ============================================================
+drop policy if exists "Service role full access" on carers;
+drop policy if exists "Service role full access" on clients;
+drop policy if exists "Service role full access" on shifts;
+drop policy if exists "Service role full access" on timesheets;
+drop policy if exists "Service role full access" on shift_notes;
+drop policy if exists "Service role full access" on compliance;
+drop policy if exists "Service role full access" on service_requests;
+drop policy if exists "Service role full access" on referrals;
+drop policy if exists "Service role full access" on invoices;
+drop policy if exists "Service role full access" on notifications;
+drop policy if exists "Service role full access" on messages;
+drop policy if exists "Service role full access" on app_data;
+drop policy if exists "Service role full access" on audit_log;
+
+drop policy if exists "Anon full access" on carers;
+drop policy if exists "Anon full access" on clients;
+drop policy if exists "Anon full access" on shifts;
+drop policy if exists "Anon full access" on timesheets;
+drop policy if exists "Anon full access" on shift_notes;
+drop policy if exists "Anon full access" on compliance;
+drop policy if exists "Anon full access" on service_requests;
+drop policy if exists "Anon full access" on referrals;
+drop policy if exists "Anon full access" on invoices;
+drop policy if exists "Anon full access" on notifications;
+drop policy if exists "Anon full access" on messages;
+drop policy if exists "Anon full access" on app_data;
+drop policy if exists "Anon full access" on audit_log;
+
+-- Service role (used by Netlify functions) can do everything
 create policy "Service role full access" on carers for all using (auth.role() = 'service_role');
 create policy "Service role full access" on clients for all using (auth.role() = 'service_role');
 create policy "Service role full access" on shifts for all using (auth.role() = 'service_role');
@@ -273,9 +293,10 @@ create policy "Service role full access" on referrals for all using (auth.role()
 create policy "Service role full access" on invoices for all using (auth.role() = 'service_role');
 create policy "Service role full access" on notifications for all using (auth.role() = 'service_role');
 create policy "Service role full access" on messages for all using (auth.role() = 'service_role');
+create policy "Service role full access" on app_data for all using (auth.role() = 'service_role');
+create policy "Service role full access" on audit_log for all using (auth.role() = 'service_role');
 
--- Anon access — portals use anon key with their own auth
--- (login is handled client-side with seed/hardcoded accounts)
+-- Anon role can read/write (portals use Supabase Auth on top of this)
 create policy "Anon full access" on carers for all using (true) with check (true);
 create policy "Anon full access" on clients for all using (true) with check (true);
 create policy "Anon full access" on shifts for all using (true) with check (true);
@@ -290,16 +311,8 @@ create policy "Anon full access" on messages for all using (true) with check (tr
 create policy "Anon full access" on app_data for all using (true) with check (true);
 create policy "Anon full access" on audit_log for all using (true) with check (true);
 
--- Enable RLS on new tables
-alter table app_data enable row level security;
-alter table audit_log enable row level security;
-
--- Service role access for new tables
-create policy "Service role full access" on app_data for all using (auth.role() = 'service_role');
-create policy "Service role full access" on audit_log for all using (auth.role() = 'service_role');
-
 -- ============================================================
--- HELPFUL INDEXES
+-- INDEXES
 -- ============================================================
 create index if not exists idx_shifts_carer on shifts(carer_id);
 create index if not exists idx_shifts_client on shifts(client_id);
@@ -308,36 +321,7 @@ create index if not exists idx_compliance_carer on compliance(carer_id);
 create index if not exists idx_compliance_expiry on compliance(expiry_date);
 create index if not exists idx_referrals_status on referrals(status);
 create index if not exists idx_notifications_recipient on notifications(recipient_role, recipient_email);
-
--- ───────────────────────────────────────────────
--- app_data  — key-value store used by all portals
--- Portals upsert {key, value, portal, updated_at}
--- with onConflict:'key'
--- ───────────────────────────────────────────────
-create table if not exists app_data (
-  id uuid default gen_random_uuid() primary key,
-  key text not null unique,       -- unique key for upsert
-  value jsonb not null default '{}',
-  portal text not null,           -- 'admin' | 'family' | 'carer' | 'referral'
-  created_at timestamptz default now(),
-  updated_at timestamptz default now()
-);
 create index if not exists idx_app_data_portal on app_data(portal);
-
--- ───────────────────────────────────────────────
--- audit_log  — immutable event log for compliance
--- Column names match what all portals insert:
---   {user_email, user_role, action, entity_type, details}
--- ───────────────────────────────────────────────
-create table if not exists audit_log (
-  id uuid default gen_random_uuid() primary key,
-  user_email text,                -- who performed the action
-  user_role text,                 -- 'admin', 'family', 'carer', 'referral'
-  action text not null,           -- e.g. 'login', 'create_account', 'update_shift'
-  entity_type text,               -- e.g. 'carer', 'client', 'shift'
-  details jsonb default '{}',
-  created_at timestamptz default now()
-);
 create index if not exists idx_audit_log_email on audit_log(user_email);
 create index if not exists idx_audit_log_role on audit_log(user_role);
 create index if not exists idx_audit_log_created on audit_log(created_at);
