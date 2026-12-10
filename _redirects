@@ -1,2 +1,11 @@
-# Redirects are managed in netlify.toml
-# This file is kept empty to avoid conflicts
+# Portal friendly URLs (works on both Cloudflare Pages and Netlify)
+/admin    /admin-portal.html    301
+/carer    /carer-portal.html    301
+/family   /family-portal.html   301
+/referral /referral-portal.html 301
+
+# Function proxies for Netlify (ignored by Cloudflare since netlify paths don't exist)
+/functions/send-email              /.netlify/functions/send-email           200
+/functions/create-payment-intent   /.netlify/functions/create-payment-intent 200
+/functions/referral-notify         /.netlify/functions/referral-notify      200
+/functions/stripe-webhook          /.netlify/functions/stripe-webhook       200
