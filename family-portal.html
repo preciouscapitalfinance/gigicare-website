@@ -953,8 +953,8 @@ function vSched(){
 function vNotes(){
   var key='familyNotes_'+CU.client;var notes=DB.get(key,[]);
   var SEED=[
-    {author:'Margaret Chen',date:'2026-11-07',text:'Dorothy seems to really enjoy when Amara plays soft classical music during the morning routine. Please continue this — it helps her stay calm and positive for the whole day.',visibility:'carers'},
-    {author:'Care Team',date:'2026-11-06',text:'Family note received — we will keep the music routine in place. Amara has also noted Dorothy enjoys 1950s Australian jazz. We\'ll try that next week!',visibility:'all'}
+    {author:'Margaret Chen',date:'2027-01-08',text:'Dorothy seems to really enjoy when Amara plays soft classical music during the morning routine. Please continue this — it helps her stay calm and positive for the whole day.',visibility:'carers'},
+    {author:'Care Team',date:'2027-01-07',text:'Family note received — we will keep the music routine in place. Amara has also noted Dorothy enjoys 1950s Australian jazz. We\'ll try that next week!',visibility:'all'}
   ];
   var all=(CU.client==='Dorothy Chen'?SEED:[]).concat(notes);
   var html='<h2 class="ptitle">Family Notes</h2>'
@@ -1404,35 +1404,35 @@ function saveNote(){
 // ── NEW VIEWS ──────────────────────────────────────────────────
 var MED_SEEDS={
   'Dorothy Chen':[
-    {name:'Warfarin 5mg',prescriber:'Dr James Smith',frequency:'Once daily — morning',route:'Oral',indication:'Anticoagulation / Blood thinning',lastGiven:'2026-11-11 09:15',givenBy:'Amara Osei',status:'Active',notes:'Check INR monthly. Hold if bleeding noted.'},
-    {name:'Metoprolol 50mg',prescriber:'Dr James Smith',frequency:'Twice daily — morning & evening',route:'Oral',indication:'Heart rate control',lastGiven:'2026-11-11 09:15',givenBy:'Amara Osei',status:'Active',notes:'Monitor pulse before administering'},
-    {name:'Paracetamol 500mg',prescriber:'Dr James Smith',frequency:'PRN — as needed for pain',route:'Oral',indication:'Pain relief',lastGiven:'2026-11-10 14:00',givenBy:'Amara Osei',status:'PRN',notes:'Max 8 tablets in 24 hours'}
+    {name:'Warfarin 5mg',prescriber:'Dr James Smith',frequency:'Once daily — morning',route:'Oral',indication:'Anticoagulation / Blood thinning',lastGiven:'2027-01-13 09:15',givenBy:'Amara Osei',status:'Active',notes:'Check INR monthly. Hold if bleeding noted.'},
+    {name:'Metoprolol 50mg',prescriber:'Dr James Smith',frequency:'Twice daily — morning & evening',route:'Oral',indication:'Heart rate control',lastGiven:'2027-01-13 09:15',givenBy:'Amara Osei',status:'Active',notes:'Monitor pulse before administering'},
+    {name:'Paracetamol 500mg',prescriber:'Dr James Smith',frequency:'PRN — as needed for pain',route:'Oral',indication:'Pain relief',lastGiven:'2027-01-12 14:00',givenBy:'Amara Osei',status:'PRN',notes:'Max 8 tablets in 24 hours'}
   ],
   'Emmanuel Okafor':[
-    {name:'Aspirin 100mg',prescriber:'Dr Maria Santos',frequency:'Once daily — morning',route:'Oral',indication:'Secondary stroke prevention',lastGiven:'2026-11-11 08:30',givenBy:'Linh Nguyen',status:'Active',notes:'Take with food'},
-    {name:'Atorvastatin 40mg',prescriber:'Dr Maria Santos',frequency:'Once daily — evening',route:'Oral',indication:'Cholesterol management',lastGiven:'2026-11-10 20:00',givenBy:'Linh Nguyen',status:'Active',notes:''}
+    {name:'Aspirin 100mg',prescriber:'Dr Maria Santos',frequency:'Once daily — morning',route:'Oral',indication:'Secondary stroke prevention',lastGiven:'2027-01-13 08:30',givenBy:'Linh Nguyen',status:'Active',notes:'Take with food'},
+    {name:'Atorvastatin 40mg',prescriber:'Dr Maria Santos',frequency:'Once daily — evening',route:'Oral',indication:'Cholesterol management',lastGiven:'2027-01-12 20:00',givenBy:'Linh Nguyen',status:'Active',notes:''}
   ],
   'Eleni Papadopoulos':[
-    {name:'Donepezil 10mg',prescriber:'Dr Helen Papadoulos',frequency:'Once daily — bedtime',route:'Oral',indication:'Alzheimer\'s / dementia symptom management',lastGiven:'2026-11-10 21:00',givenBy:'Fatima Al-Hassan',status:'Active',notes:'May cause vivid dreams'},
-    {name:'Risperidone 0.5mg',prescriber:'Dr Helen Papadoulos',frequency:'Once daily — evening',route:'Oral',indication:'Behavioural symptoms of dementia',lastGiven:'2026-11-10 20:00',givenBy:'Fatima Al-Hassan',status:'Active',notes:'Review every 3 months'},
-    {name:'Vitamin D 1000IU',prescriber:'Dr Helen Papadoulos',frequency:'Once daily — morning',route:'Oral',indication:'Bone health / deficiency prevention',lastGiven:'2026-11-11 09:00',givenBy:'Fatima Al-Hassan',status:'Active',notes:''}
+    {name:'Donepezil 10mg',prescriber:'Dr Helen Papadoulos',frequency:'Once daily — bedtime',route:'Oral',indication:'Alzheimer\'s / dementia symptom management',lastGiven:'2027-01-12 21:00',givenBy:'Fatima Al-Hassan',status:'Active',notes:'May cause vivid dreams'},
+    {name:'Risperidone 0.5mg',prescriber:'Dr Helen Papadoulos',frequency:'Once daily — evening',route:'Oral',indication:'Behavioural symptoms of dementia',lastGiven:'2027-01-12 20:00',givenBy:'Fatima Al-Hassan',status:'Active',notes:'Review every 3 months'},
+    {name:'Vitamin D 1000IU',prescriber:'Dr Helen Papadoulos',frequency:'Once daily — morning',route:'Oral',indication:'Bone health / deficiency prevention',lastGiven:'2027-01-13 09:00',givenBy:'Fatima Al-Hassan',status:'Active',notes:''}
   ]
 };
 var VITALS_SEEDS={
   'Dorothy Chen':[
-    {date:'2026-11-11',bp:'128/82',pulse:72,weight:68.5,temp:36.7,o2:98,bloodSugar:6.2,recordedBy:'Amara Osei'},
-    {date:'2026-11-10',bp:'132/85',pulse:75,weight:68.5,temp:36.8,o2:97,bloodSugar:6.5,recordedBy:'Amara Osei'},
-    {date:'2026-11-09',bp:'126/80',pulse:71,weight:68.4,temp:36.6,o2:98,bloodSugar:6.0,recordedBy:'Amara Osei'},
-    {date:'2026-11-08',bp:'134/88',pulse:78,weight:68.6,temp:36.9,o2:96,bloodSugar:6.8,recordedBy:'Amara Osei'},
-    {date:'2026-11-07',bp:'130/83',pulse:73,weight:68.5,temp:36.7,o2:97,bloodSugar:6.3,recordedBy:'Amara Osei'}
+    {date:'2027-01-13',bp:'128/82',pulse:72,weight:68.5,temp:36.7,o2:98,bloodSugar:6.2,recordedBy:'Amara Osei'},
+    {date:'2027-01-12',bp:'132/85',pulse:75,weight:68.5,temp:36.8,o2:97,bloodSugar:6.5,recordedBy:'Amara Osei'},
+    {date:'2027-01-10',bp:'126/80',pulse:71,weight:68.4,temp:36.6,o2:98,bloodSugar:6.0,recordedBy:'Amara Osei'},
+    {date:'2027-01-09',bp:'134/88',pulse:78,weight:68.6,temp:36.9,o2:96,bloodSugar:6.8,recordedBy:'Amara Osei'},
+    {date:'2027-01-08',bp:'130/83',pulse:73,weight:68.5,temp:36.7,o2:97,bloodSugar:6.3,recordedBy:'Amara Osei'}
   ],
   'Emmanuel Okafor':[
-    {date:'2026-11-11',bp:'142/90',pulse:68,weight:82.0,temp:36.5,o2:97,bloodSugar:null,recordedBy:'Linh Nguyen'},
-    {date:'2026-11-10',bp:'138/88',pulse:70,weight:82.1,temp:36.6,o2:97,bloodSugar:null,recordedBy:'Linh Nguyen'}
+    {date:'2027-01-13',bp:'142/90',pulse:68,weight:82.0,temp:36.5,o2:97,bloodSugar:null,recordedBy:'Linh Nguyen'},
+    {date:'2027-01-12',bp:'138/88',pulse:70,weight:82.1,temp:36.6,o2:97,bloodSugar:null,recordedBy:'Linh Nguyen'}
   ],
   'Eleni Papadopoulos':[
-    {date:'2026-11-11',bp:'118/76',pulse:65,weight:61.0,temp:36.4,o2:98,bloodSugar:null,recordedBy:'Fatima Al-Hassan'},
-    {date:'2026-11-10',bp:'122/78',pulse:67,weight:61.2,temp:36.5,o2:98,bloodSugar:null,recordedBy:'Fatima Al-Hassan'}
+    {date:'2027-01-13',bp:'118/76',pulse:65,weight:61.0,temp:36.4,o2:98,bloodSugar:null,recordedBy:'Fatima Al-Hassan'},
+    {date:'2027-01-12',bp:'122/78',pulse:67,weight:61.2,temp:36.5,o2:98,bloodSugar:null,recordedBy:'Fatima Al-Hassan'}
   ]
 };
 function vMeds(){
@@ -1543,17 +1543,17 @@ function submitHealthFlag(){
 }
 function vStories(){
   var STORY_SEEDS=[
-    {id:1,date:'2026-11-11',carer:'Amara Osei',carerInitial:'AO',carerColor:'#8B5CF6',
+    {id:1,date:'2027-01-13',carer:'Amara Osei',carerInitial:'AO',carerColor:'#8B5CF6',
      title:'A beautiful morning walk 🌸',
      story:'Dorothy was in wonderful spirits today! We went for a gentle walk in the garden and she told me all about her grandchildren. She ate a full breakfast — scrambled eggs, her favourite. Her mood was bright and she was singing along to some old tunes on the radio.',
      mood:'😊',activities:['Personal Care','Meals','Social','Exercise'],
      highlight:'Dorothy mentioned she\'d love to video call with her daughter this weekend',ts:Date.now()-3600000},
-    {id:2,date:'2026-11-10',carer:'Amara Osei',carerInitial:'AO',carerColor:'#8B5CF6',
+    {id:2,date:'2027-01-12',carer:'Amara Osei',carerInitial:'AO',carerColor:'#8B5CF6',
      title:'Quiet but comfortable day',
      story:'Dorothy rested more than usual today — she had a slight headache in the morning which settled after lunch. We did some light stretching and watched her favourite afternoon show together. She ate well at lunch though dinner appetite was lower.',
      mood:'😐',activities:['Personal Care','Meals','Domestic'],
      highlight:'Blood pressure was slightly elevated — noted and monitored',ts:Date.now()-90000000},
-    {id:3,date:'2026-11-09',carer:'Amara Osei',carerInitial:'AO',carerColor:'#8B5CF6',
+    {id:3,date:'2027-01-10',carer:'Amara Osei',carerInitial:'AO',carerColor:'#8B5CF6',
      title:'Dorothy\'s favourite song 🎵',
      story:'What a lovely morning! Dorothy was already humming when I arrived. We listened to her Frank Sinatra playlist while doing her morning care and she sang every word. She completed her exercises without complaint and had a hearty lunch.',
      mood:'😊',activities:['Personal Care','Meals','Social','Exercise'],
@@ -1628,7 +1628,7 @@ function vRequests(){
     +'</select></div>'
     +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">'
     +'<div class="f"><label style="font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text2);display:block;margin-bottom:5px">Preferred Date</label>'
-    +'<input type="date" id="reqDate" style="width:100%;border:1.5px solid var(--border);border-radius:var(--rs);padding:11px 14px;font-size:14px;-webkit-appearance:none" value="2026-11-12"></div>'
+    +'<input type="date" id="reqDate" style="width:100%;border:1.5px solid var(--border);border-radius:var(--rs);padding:11px 14px;font-size:14px;-webkit-appearance:none" value="2027-01-14"></div>'
     +'<div class="f"><label style="font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text2);display:block;margin-bottom:5px">Preferred Time</label>'
     +'<select id="reqTime" style="width:100%;border:1.5px solid var(--border);border-radius:var(--rs);padding:11px 14px;font-size:14px;-webkit-appearance:none;appearance:none">'
     +'<option>Morning (7am–12pm)</option><option>Afternoon (12pm–5pm)</option><option>Evening (5pm–9pm)</option><option>Flexible</option>'

@@ -521,26 +521,26 @@ var SEEDS=[
 ];
 var SHIFTS={
   'Amara Osei':[
-    {id:'s1',client:'Dorothy Chen',date:'2026-11-10',day:'Mon',time:'09:00-11:00',suburb:'Brighton',addr:'14 Bay St, Brighton',type:'Morning Care',status:'upcoming'},
-    {id:'s2',client:'Dorothy Chen',date:'2026-11-12',day:'Wed',time:'09:00-11:00',suburb:'Brighton',addr:'14 Bay St, Brighton',type:'Morning Care',status:'upcoming'},
-    {id:'s3',client:'Dorothy Chen',date:'2026-11-14',day:'Fri',time:'09:00-12:00',suburb:'Brighton',addr:'14 Bay St, Brighton',type:'Extended + Physio',status:'upcoming'},
-    {id:'s4',client:'Dorothy Chen',date:'2026-11-09',day:'Sun',time:'09:00-11:00',suburb:'Brighton',addr:'14 Bay St, Brighton',type:'Morning Care',status:'completed'}
+    {id:'s1',client:'Dorothy Chen',date:'2027-01-13',day:'Tue',time:'09:00-11:00',suburb:'Brighton',addr:'14 Bay St, Brighton',type:'Morning Care',status:'upcoming'},
+    {id:'s2',client:'Dorothy Chen',date:'2027-01-15',day:'Thu',time:'09:00-11:00',suburb:'Brighton',addr:'14 Bay St, Brighton',type:'Morning Care',status:'upcoming'},
+    {id:'s3',client:'Dorothy Chen',date:'2027-01-17',day:'Sat',time:'09:00-12:00',suburb:'Brighton',addr:'14 Bay St, Brighton',type:'Extended + Physio',status:'upcoming'},
+    {id:'s4',client:'Dorothy Chen',date:'2027-01-10',day:'Fri',time:'09:00-11:00',suburb:'Brighton',addr:'14 Bay St, Brighton',type:'Morning Care',status:'completed'}
   ],
   'Linh Nguyen':[
-    {id:'s5',client:'Emmanuel Okafor',date:'2026-11-10',day:'Mon',time:'10:00-12:00',suburb:'Doncaster',addr:'22 High St, Doncaster',type:'Therapy Session',status:'upcoming'},
-    {id:'s6',client:'Emmanuel Okafor',date:'2026-11-13',day:'Thu',time:'10:00-12:00',suburb:'Doncaster',addr:'22 High St, Doncaster',type:'Therapy Session',status:'upcoming'},
-    {id:'s7',client:'Emmanuel Okafor',date:'2026-11-09',day:'Sun',time:'10:00-12:00',suburb:'Doncaster',addr:'22 High St, Doncaster',type:'Therapy Session',status:'completed'}
+    {id:'s5',client:'Emmanuel Okafor',date:'2027-01-13',day:'Tue',time:'10:00-12:00',suburb:'Doncaster',addr:'22 High St, Doncaster',type:'Therapy Session',status:'upcoming'},
+    {id:'s6',client:'Emmanuel Okafor',date:'2027-01-16',day:'Fri',time:'10:00-12:00',suburb:'Doncaster',addr:'22 High St, Doncaster',type:'Therapy Session',status:'upcoming'},
+    {id:'s7',client:'Emmanuel Okafor',date:'2027-01-10',day:'Fri',time:'10:00-12:00',suburb:'Doncaster',addr:'22 High St, Doncaster',type:'Therapy Session',status:'completed'}
   ],
   'Yianna Kostopoulos':[
-    {id:'s8',client:'Eleni Papadopoulos',date:'2026-11-10',day:'Mon',time:'08:30-12:00',suburb:'Oakleigh',addr:'7 Station Rd, Oakleigh',type:'Morning Care',status:'upcoming'},
-    {id:'s9',client:'Eleni Papadopoulos',date:'2026-11-11',day:'Tue',time:'08:30-12:00',suburb:'Oakleigh',addr:'7 Station Rd, Oakleigh',type:'Morning Care',status:'upcoming'},
-    {id:'s10',client:'Eleni Papadopoulos',date:'2026-11-09',day:'Sun',time:'08:30-12:00',suburb:'Oakleigh',addr:'7 Station Rd, Oakleigh',type:'Morning Care',status:'completed'}
+    {id:'s8',client:'Eleni Papadopoulos',date:'2027-01-13',day:'Tue',time:'08:30-12:00',suburb:'Oakleigh',addr:'7 Station Rd, Oakleigh',type:'Morning Care',status:'upcoming'},
+    {id:'s9',client:'Eleni Papadopoulos',date:'2027-01-14',day:'Tue',time:'08:30-12:00',suburb:'Oakleigh',addr:'7 Station Rd, Oakleigh',type:'Morning Care',status:'upcoming'},
+    {id:'s10',client:'Eleni Papadopoulos',date:'2027-01-10',day:'Fri',time:'08:30-12:00',suburb:'Oakleigh',addr:'7 Station Rd, Oakleigh',type:'Morning Care',status:'completed'}
   ],
   'Daniel Park':[
-    {id:'s11',client:'Eleni Papadopoulos',date:'2026-11-14',day:'Fri',time:'08:30-14:00',suburb:'Oakleigh',addr:'7 Station Rd, Oakleigh',type:'Extended Care',status:'upcoming'}
+    {id:'s11',client:'Eleni Papadopoulos',date:'2027-01-17',day:'Sat',time:'08:30-14:00',suburb:'Oakleigh',addr:'7 Station Rd, Oakleigh',type:'Extended Care',status:'upcoming'}
   ],
   'Hiromi Watanabe':[
-    {id:'s12',client:'Dorothy Chen',date:'2026-11-15',day:'Sat',time:'09:00-12:00',suburb:'Brighton',addr:'14 Bay St, Brighton',type:'Weekend Care',status:'upcoming'}
+    {id:'s12',client:'Dorothy Chen',date:'2027-01-18',day:'Sat',time:'09:00-12:00',suburb:'Brighton',addr:'14 Bay St, Brighton',type:'Weekend Care',status:'upcoming'}
   ]
 };
 var CLIENTS={
@@ -1037,7 +1037,7 @@ function vClients(){
 }
 function vNotes(){
   var notes=DB.get('visitNotes_'+CU.name,[]);
-  var SEED=(CU.name==='Amara Osei'?[{client:'Dorothy Chen',date:'2026-11-09',time:'10:30',mood:'happy',meds:'yes',
+  var SEED=(CU.name==='Amara Osei'?[{client:'Dorothy Chen',date:'2027-01-10',time:'10:30',mood:'happy',meds:'yes',
     food:'Full breakfast — porridge, toast, OJ',mob:'Walked to garden with frame',pc:'Full shower assisted',
     vitals:'BP 128/82 · HR 74 · SpO2 97%',
     note:'Dorothy was in great spirits today! Talked about her grandchildren and enjoyed the sunshine. Medication taken on time. Appetite excellent.'}]:[]);
@@ -1063,7 +1063,7 @@ function vNotes(){
 }
 function vMeds(){
   var meds=DB.get('medsLog_'+CU.name,[]);
-  var SEED=(CU.name==='Amara Osei'?[{client:'Dorothy Chen',date:'2026-11-09',time:'09:30',
+  var SEED=(CU.name==='Amara Osei'?[{client:'Dorothy Chen',date:'2027-01-10',time:'09:30',
     meds:['Paracetamol 500mg','Calcium supplement','Amlodipine 5mg'],status:'administered',
     note:'All taken with morning water. No issues.'}]:[]);
   var all=SEED.concat(meds);

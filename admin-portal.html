@@ -2316,7 +2316,7 @@ function showCreateAccountModal() {
           +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">'
             +'<div class="fg"><label class="fl">Job Title / Role</label>'
               +'<select id="newCarerRole" class="fc"><option>Personal Care Worker</option><option>Community Care Worker</option><option>Enrolled Nurse</option><option>Registered Nurse</option><option>Companion Carer</option><option>Overnight Carer</option></select></div>'
-            +'<div class="fg"><label class="fl">Hourly Rate (AUD)</label><input id="newCarerRate" class="fc" placeholder="e.g. 34.46" type="number" step="0.01" value="34.46"></div>'
+            +'<div class="fg"><label class="fl">Hourly Rate (AUD)</label><input id="newCarerRate" class="fc" placeholder="e.g. 36.23" type="number" step="0.01" value="36.23"></div>'
             +'<div class="fg"><label class="fl">Qualifications / Certs</label><input id="newCarerQuals" class="fc" placeholder="e.g. Cert III, First Aid"></div>'
             +'<div class="fg"><label class="fl">Employment Type</label>'
               +'<select id="newCarerType" class="fc"><option>Casual</option><option>Part-time</option><option>Full-time</option></select></div>'
@@ -2354,7 +2354,7 @@ function createAccount(){
 
   if(role==='Caregiver'){
     var crole=(document.getElementById('newCarerRole')||{}).value||'Personal Care Worker';
-    var crate=parseFloat((document.getElementById('newCarerRate')||{}).value||34.46);
+    var crate=parseFloat((document.getElementById('newCarerRate')||{}).value||36.23);
     var cquals=(document.getElementById('newCarerQuals')||{}).value||'';
     var ctype=(document.getElementById('newCarerType')||{}).value||'Casual';
     var carAcc=DB.get('carerAccounts',[]);
@@ -2697,7 +2697,7 @@ function showCarerProfile(email){
     +'</div>';}
   if(activeTab==='skills'){tabContent='<div class="ph-sub mb8">Click skills to add or remove</div>'+skillsHtml+'<hr class="divider"><div class="ph-sub mb8 mt8">Specialisations</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">'+specHtml+'</div>';}
   if(activeTab==='pay'){tabContent='<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">'
-    +'<div class="fg"><label class="fl">Hourly Rate (AUD)</label><input class="fc" id="hrRate" type="number" step="0.01" value="'+(p.hourlyRate||34.46)+'"></div>'
+    +'<div class="fg"><label class="fl">Hourly Rate (AUD)</label><input class="fc" id="hrRate" type="number" step="0.01" value="'+(p.hourlyRate||36.23)+'"></div>'
     +'<div class="fg"><label class="fl">SCHADS Award Level</label><select class="fc" id="hrLevel"><option'+(p.awardLevel==='Level 1'?' selected':'')+'>Level 1</option><option'+(p.awardLevel==='Level 2'?' selected':'')+'>Level 2</option><option'+(p.awardLevel==='Level 3'?' selected':'')+'>Level 3</option><option'+(p.awardLevel==='Level 4'?' selected':'')+'>Level 4</option><option'+(p.awardLevel==='Level 5'?' selected':'')+'>Level 5</option></select></div>'
     +'<div class="fg"><label class="fl">TFN</label><select class="fc" id="hrTFN"><option'+(p.tfn==='on file'?' selected':'')+'>on file</option><option'+(p.tfn==='not provided'?' selected':'')+'>not provided</option></select></div>'
     +'<div class="fg"><label class="fl">Superannuation</label><select class="fc" id="hrSuper"><option'+(p.super==='on file'?' selected':'')+'>on file</option><option'+(p.super==='not provided'?' selected':'')+'>not provided</option></select></div>'
@@ -4241,7 +4241,7 @@ function vTimesheets() {
   if (!ts.length) { ts = seedTS; DB.set('gc_timesheets', ts); }
   var carerSubmitted = DB.get('gc_allTimesheets', []);
   var normalized = carerSubmitted.map(function(s){
-    return {id:s.id,carer:s.carer,client:'Weekly summary',date:s.weekStart+' – '+s.weekEnd,start:'—',end:'—',hours:parseFloat(s.totalHrs)||0,rate:34.46,total:(parseFloat(s.totalHrs)||0)*34.46,status:s.status==='pending'?'Pending':s.status==='approved'?'Approved':s.status.charAt(0).toUpperCase()+s.status.slice(1),notes:s.notes||'',source:'carer',carerEmail:s.carerEmail};
+    return {id:s.id,carer:s.carer,client:'Weekly summary',date:s.weekStart+' – '+s.weekEnd,start:'—',end:'—',hours:parseFloat(s.totalHrs)||0,rate:36.23,total:(parseFloat(s.totalHrs)||0)*36.23,status:s.status==='pending'?'Pending':s.status==='approved'?'Approved':s.status.charAt(0).toUpperCase()+s.status.slice(1),notes:s.notes||'',source:'carer',carerEmail:s.carerEmail};
   });
   var combined = normalized.concat(ts.filter(function(t){return t.source!=='carer';}));
   window._tsCombined = combined;
@@ -4293,7 +4293,7 @@ function tsAction(i, status) {
       carerName: item.carer||tsData.carer,
       period: (tsData.date||''),
       hours: tsData.hours||'',
-      rate: (tsData.rate||34.46).toFixed(2),
+      rate: (tsData.rate||36.23).toFixed(2),
       total: (tsData.total||0).toFixed(2),
       portalUrl: 'https://gigicare.com.au/carer'
     });
