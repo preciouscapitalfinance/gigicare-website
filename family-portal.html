@@ -206,7 +206,7 @@ tr:last-child td{border-bottom:none}
         <div class="f"><label>Password</label><input type="password" id="lp" placeholder="••••••••" autocomplete="current-password"></div>
         <button class="bg" onclick="doLogin()">Sign In</button>
         <div class="aerr" id="lerr"></div>
-        <div class="dhint">Forgot your password? Contact <a href="mailto:hello@gigicare.com.au">hello@gigicare.com.au</a></div>
+        <div class="dhint"><a href="#" onclick="doForgotPassword();return false;" style="color:var(--gold);font-weight:700">Forgot your password?</a> We'll email you a reset link.</div>
       </div>
       <div id="rf" style="display:none">
         <div class="f"><label>Your Full Name</label><input type="text" id="rname" placeholder="e.g. James Wilson"></div>
@@ -513,13 +513,35 @@ function authTab(t){
   document.getElementById('lf').style.display=t==='l'?'block':'none';
   document.getElementById('rf').style.display=t==='r'?'block':'none';
 }
-function getUsers(){return SEEDS.concat(DB.get('familyAccounts',[]));}
+function sbUserToFamily(user){
+  var m=user.user_metadata||{};
+  return {
+    email:user.email,
+    name:m.full_name||m.name||user.email.split('@')[0],
+    relation:m.relation||'',
+    client:m.client_name||m.client||'',
+    clients:m.clients||(m.client_name?[m.client_name]:(m.client?[m.client]:[])),
+    package:m.package||'Standard',
+    hours:m.hours||0,
+    carePlan:m.care_plan||'',
+    primaryCarer:m.primary_carer||'Your Care Team',
+    phone:m.phone||''
+  };
+}
 function doLogin(){
   var e=document.getElementById('le').value.trim().toLowerCase();
   var p=document.getElementById('lp').value;
-  var u=getUsers().find(function(x){return x.email.toLowerCase()===e&&x.password===p});
-  if(!u){document.getElementById('lerr').textContent='Invalid email or password.';return;}
-  loginAs(u);
+  var errEl=document.getElementById('lerr');
+  errEl.textContent='';
+  if(!e||!p){errEl.textContent='Please enter your email and password.';return;}
+  if(!sb){errEl.textContent='Service unavailable. Please try again later.';return;}
+  sb.auth.signInWithPassword({email:e,password:p}).then(function(result){
+    if(result.error){
+      errEl.textContent=result.error.message==='Invalid login credentials'?'Invalid email or password.':result.error.message;
+      return;
+    }
+    loginAs(sbUserToFamily(result.data.user));
+  }).catch(function(err){errEl.textContent='Sign in failed. Please try again.';});
 }
 function doRegister(){
   var name=document.getElementById('rname').value.trim();
@@ -527,12 +549,32 @@ function doRegister(){
   var cl=document.getElementById('rcl').value.trim();
   var em=document.getElementById('rem').value.trim().toLowerCase();
   var pw=document.getElementById('rpw').value;
-  if(!name||!rel||!cl||!em||!pw){document.getElementById('rerr').textContent='All fields required.';return;}
-  if(pw.length<6){document.getElementById('rerr').textContent='Password must be 6+ characters.';return;}
-  if(getUsers().find(function(x){return x.email.toLowerCase()===em})){document.getElementById('rerr').textContent='Email already registered.';return;}
-  var reg=DB.get('familyAccounts',[]);
-  var newU={email:em,password:pw,name:name,relation:rel,client:cl,clientAge:null,suburb:'',package:'Standard',hours:0,carePlan:'',primaryCarer:'Your Care Team',phone:''};
-  reg.push(newU);DB.set('familyAccounts',reg);loginAs(newU);
+  var errEl=document.getElementById('rerr');
+  errEl.textContent='';
+  if(!name||!rel||!cl||!em||!pw){errEl.textContent='All fields required.';return;}
+  if(pw.length<6){errEl.textContent='Password must be at least 6 characters.';return;}
+  if(!sb){errEl.textContent='Service unavailable. Please try again later.';return;}
+  sb.auth.signUp({
+    email:em,password:pw,
+    options:{data:{full_name:name,relation:rel,client_name:cl,clients:[cl],portal:'family'}}
+  }).then(function(result){
+    if(result.error){errEl.textContent=result.error.message;return;}
+    if(result.data&&result.data.user&&result.data.user.identities&&result.data.user.identities.length===0){
+      errEl.textContent='An account with this email already exists. Please sign in.';return;
+    }
+    loginAs(sbUserToFamily(result.data.user));
+  }).catch(function(err){errEl.textContent='Registration failed. Please try again.';});
+}
+function doForgotPassword(){
+  var e=document.getElementById('le').value.trim().toLowerCase();
+  var errEl=document.getElementById('lerr');
+  if(!e){errEl.textContent='Enter your email address above first.';return;}
+  if(!sb){errEl.textContent='Service unavailable.';return;}
+  sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin+'/family-portal.html'}).then(function(result){
+    if(result.error){errEl.textContent=result.error.message;return;}
+    errEl.style.color='var(--sage)';errEl.textContent='Reset link sent! Check your email.';
+    setTimeout(function(){errEl.style.color='';errEl.textContent='';},6000);
+  });
 }
 function loginAs(u){
   // Normalise: support both old .client (string) and new .clients (array)
@@ -586,7 +628,8 @@ function switchClient(name){
   go('home');
 }
 function logout(){
-  DB.set('familySession',null);CU=null;
+  CU=null;
+  if(sb){sb.auth.signOut().catch(function(){});}
   document.getElementById('app').style.display='none';document.getElementById('auth').style.display='flex';
 }
 function go(v){
@@ -1624,7 +1667,25 @@ function dismissSurvey(){DB.set('survey_'+(CU?CU.email:'x')+'_'+(CU?CU.client:'x
 function closeModal(id){document.getElementById(id).classList.remove('on');}
 function toast(msg){var el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(function(){el.classList.remove('show')},3000);}
 function showToast(msg){toast(msg);}
-(function(){var sess=DB.get('familySession',null);if(sess&&sess.user&&(Date.now()-sess.ts)<86400000){loginAs(sess.user);}})();
+(function(){
+  if(!sb){return;}
+  sb.auth.getSession().then(function(result){
+    if(result.data&&result.data.session&&result.data.session.user){
+      loginAs(sbUserToFamily(result.data.session.user));
+    }
+  }).catch(function(){});
+  sb.auth.onAuthStateChange(function(event,session){
+    if((event==='SIGNED_IN'||event==='TOKEN_REFRESHED')&&session&&session.user&&!CU){
+      loginAs(sbUserToFamily(session.user));
+    }
+    if(event==='SIGNED_OUT'){CU=null;document.getElementById('app').style.display='none';document.getElementById('auth').style.display='flex';}
+    if(event==='PASSWORD_RECOVERY'&&session&&session.user){
+      document.getElementById('auth').style.display='flex';
+      document.getElementById('lerr').style.color='var(--sage)';
+      document.getElementById('lerr').textContent='Set your new password via the Reset link in your email.';
+    }
+  });
+})();
 (function(){try{var m={name:'Gigi Care Family',short_name:'GC Family',start_url:location.href.split('#')[0],display:'standalone',background_color:'#faf9f7',theme_color:'#2a3550',icons:[{src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%232a3550'/%3E%3Ccircle cx='80' cy='75' r='22' fill='%23c9a84c' opacity='.8'/%3E%3Ccircle cx='112' cy='75' r='16' fill='%23c9a84c' opacity='.5'/%3E%3C/svg%3E",sizes:'192x192',type:'image/svg+xml'}]};var b=new Blob([JSON.stringify(m)],{type:'application/manifest+json'});var l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(b);document.head.appendChild(l);}catch(e){}})();
 </script>
 

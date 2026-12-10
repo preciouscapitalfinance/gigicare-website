@@ -340,10 +340,10 @@ tr:hover td{background:rgba(63,29,61,.02)}
     </div>
     <div class="fg mb20">
       <label class="fl">Password</label>
-      <input class="fc" id="loginPass" type="password" placeholder="••••••••" value="admin123">
+      <input class="fc" id="loginPass" type="password" placeholder="••••••••">
     </div>
     <button class="btn btn-primary" style="width:100%;justify-content:center;padding:12px" onclick="doLogin()">Sign In to Admin Portal</button>
-    <div style="text-align:center;margin-top:16px;font-size:12px;color:var(--fg-muted)">Forgot your password? Contact your manager.</div>
+    <div style="text-align:center;margin-top:16px;font-size:12px;color:var(--fg-muted)"><a href="#" onclick="doAdminForgotPassword();return false;" style="color:var(--gold)">Forgot your password?</a></div>
   </div>
 </div>
 
@@ -646,42 +646,67 @@ var referrals = [
 ];
 
 // ── AUTH ─────────────────────────────────────────────────────
-const ADMIN_USERS = [
-  { email: 'hello@gigicare.com.au', password: 'admin123', name: 'Admin — Precious Solace' },
-  { email: 'info@preciouscapitalfinance.com', password: 'gigicare2026', name: 'Owner' }
-];
+// Admin access: only these emails are permitted after Supabase auth
+const ADMIN_EMAILS = ['hello@gigicare.com.au', 'info@preciouscapitalfinance.com'];
 
-function doLogin() {
-  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
-  const pass = document.getElementById('loginPass').value;
-  const user = ADMIN_USERS.find(u => u.email.toLowerCase() === email && u.password === pass);
+function adminLoginSuccess(user) {
+  const email = user.email.toLowerCase();
+  const name = (user.user_metadata && (user.user_metadata.full_name || user.user_metadata.name)) ||
+    (email === 'hello@gigicare.com.au' ? 'Admin — Precious Solace' : 'Owner');
   const err = document.getElementById('loginErr');
-  var lockKey='adminLock_'+email;var lock=DB.get(lockKey,{count:0,until:0});
-  if(lock.until>Date.now()){err.textContent='Account locked for '+Math.ceil((lock.until-Date.now())/60000)+' min.';err.style.display='block';return;}
-  if (!user) {
-    lock.count=(lock.count||0)+1;if(lock.count>=5){lock.until=Date.now()+15*60*1000;lock.count=0;}
-    DB.set(lockKey,lock);
-    err.textContent='Invalid credentials.'+(lock.count>=3?' '+(5-lock.count)+' attempts before lockout.':'');err.style.display='block';
-    var log=DB.get('gc_activityLog',[]);log.unshift({type:'login_fail',portal:'admin',email:email,ts:Date.now()});DB.set('gc_activityLog',log);
-    return;
-  }
-  DB.set(lockKey,{count:0,until:0});
   err.style.display = 'none';
-  DB.set('adminSession', { email: user.email, name: user.name, ts: Date.now() });
-  var log=DB.get('gc_activityLog',[]);log.unshift({type:'login',portal:'admin',name:user.name,email:user.email,ts:Date.now()});DB.set('gc_activityLog',log);
+  DB.set('adminSession', { email: email, name: name, ts: Date.now() });
+  var log=DB.get('gc_activityLog',[]);log.unshift({type:'login',portal:'admin',name:name,email:email,ts:Date.now()});DB.set('gc_activityLog',log);
   document.getElementById('login').style.display = 'none';
   document.getElementById('app').className = 'visible';
-  document.getElementById('sf-name').textContent = user.name;
-  var sfAvt=document.getElementById('sf-avt');if(sfAvt){var pts=user.name.trim().split(' ');sfAvt.textContent=pts.length>=2?pts[0][0]+pts[pts.length-1][0]:user.name.slice(0,2).toUpperCase();}
+  document.getElementById('sf-name').textContent = name;
+  var sfAvt=document.getElementById('sf-avt');if(sfAvt){var pts=name.trim().split(' ');sfAvt.textContent=pts.length>=2?pts[0][0]+pts[pts.length-1][0]:name.slice(0,2).toUpperCase();}
   if(window.Notification && Notification.permission==='default') Notification.requestPermission();
   syncNotifications(); updateNotifBadge();
-  SDB.log(user.email, 'admin', 'login', 'session', {name: user.name});
-  SDB.subscribe('notifications', user.email, function(n){ showToast(n.title + (n.body ? ': ' + n.body : '')); updateNotifBadge(); });
+  SDB.log(email, 'admin', 'login', 'session', {name: name});
+  SDB.subscribe('notifications', email, function(n){ showToast(n.title + (n.body ? ': ' + n.body : '')); updateNotifBadge(); });
   SDB.subscribe('sos_alerts', null, function(a){ showToast('🆘 SOS ALERT: ' + a.carer_name + ' needs help!'); });
   loadFromSupabase().then(function(){ go('dash'); }).catch(function(){ go('dash'); });
 }
 
+function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const pass = document.getElementById('loginPass').value;
+  const err = document.getElementById('loginErr');
+  err.textContent = 'Incorrect email or password.';
+  err.style.display = 'none';
+  if (!email || !pass) { err.textContent = 'Please enter your email and password.'; err.style.display = 'block'; return; }
+  if (!sb) { err.textContent = 'Service unavailable. Try again shortly.'; err.style.display = 'block'; return; }
+  sb.auth.signInWithPassword({ email: email, password: pass }).then(function(result) {
+    if (result.error) {
+      var log=DB.get('gc_activityLog',[]);log.unshift({type:'login_fail',portal:'admin',email:email,ts:Date.now()});DB.set('gc_activityLog',log);
+      err.textContent = result.error.message === 'Invalid login credentials' ? 'Invalid email or password.' : result.error.message;
+      err.style.display = 'block'; return;
+    }
+    const userEmail = result.data.user.email.toLowerCase();
+    if (!ADMIN_EMAILS.includes(userEmail)) {
+      sb.auth.signOut();
+      err.textContent = 'Access denied. This portal is for Gigi Care administrators only.';
+      err.style.display = 'block'; return;
+    }
+    adminLoginSuccess(result.data.user);
+  }).catch(function() { err.textContent = 'Sign in failed. Please try again.'; err.style.display = 'block'; });
+}
+
+function doAdminForgotPassword() {
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const err = document.getElementById('loginErr');
+  if (!email) { err.textContent = 'Enter your email address above first.'; err.style.display = 'block'; return; }
+  if (!sb) { err.textContent = 'Service unavailable.'; err.style.display = 'block'; return; }
+  sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/admin-portal.html' }).then(function(result) {
+    if (result.error) { err.textContent = result.error.message; err.style.display = 'block'; return; }
+    err.style.color = '#2e7d32'; err.textContent = 'Reset link sent — check your email.'; err.style.display = 'block';
+    setTimeout(function() { err.style.color = ''; err.style.display = 'none'; }, 6000);
+  });
+}
+
 function doLogout() {
+  if (sb) { sb.auth.signOut().catch(function() {}); }
   DB.set('adminSession', null);
   document.getElementById('app').className = '';
   document.getElementById('login').style.display = 'flex';
@@ -5510,13 +5535,30 @@ function sendEmail(type, to, data) {
 
 // ── INIT ─────────────────────────────────────────────────────
 (function() {
-  const session = DB.get('adminSession', null);
-  if (session && session.ts && (Date.now() - session.ts) < 86400000) {
-    document.getElementById('login').style.display = 'none';
-    document.getElementById('app').className = 'visible';
-    document.getElementById('sf-name').textContent = session.name || 'Admin';
-    loadFromSupabase().then(function(){ go('dash'); }).catch(function(){ go('dash'); });
-  }
+  if (!sb) { return; }
+  sb.auth.getSession().then(function(result) {
+    if (result.data && result.data.session && result.data.session.user) {
+      const userEmail = result.data.session.user.email.toLowerCase();
+      if (ADMIN_EMAILS.includes(userEmail)) {
+        adminLoginSuccess(result.data.session.user);
+      } else {
+        sb.auth.signOut();
+      }
+    }
+  }).catch(function() {});
+  sb.auth.onAuthStateChange(function(event, session) {
+    if ((event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') && session && session.user) {
+      const userEmail = session.user.email.toLowerCase();
+      if (ADMIN_EMAILS.includes(userEmail) && document.getElementById('app').className !== 'visible') {
+        adminLoginSuccess(session.user);
+      }
+    }
+    if (event === 'SIGNED_OUT') {
+      DB.set('adminSession', null);
+      document.getElementById('app').className = '';
+      document.getElementById('login').style.display = 'flex';
+    }
+  });
 })();
 
 // PWA manifest for Android "Add to Home Screen"

@@ -275,7 +275,7 @@ tr:last-child td{border-bottom:none}
         <div class="f"><label>Password</label><input type="password" id="lp" placeholder="••••••••" autocomplete="current-password"></div>
         <button class="bg" onclick="doLogin()">Sign In</button>
         <div class="aerr" id="lerr"></div>
-        <div class="dhint">Forgot your password? Contact <a href="mailto:hello@gigicare.com.au">hello@gigicare.com.au</a></div>
+        <div class="dhint"><a href="#" onclick="doForgotPassword();return false;" style="color:var(--gold);font-weight:700">Forgot your password?</a> We'll email you a reset link.</div>
       </div>
       <div id="rf" style="display:none">
         <div class="fg2">
@@ -574,17 +574,34 @@ function authTab(t){
   document.getElementById('lf').style.display=t==='l'?'block':'none';
   document.getElementById('rf').style.display=t==='r'?'block':'none';
 }
-function getUsers(){return SEEDS.concat(DB.get('carerAccounts',[]));}
+function sbUserToCarer(user){
+  var m=user.user_metadata||{};
+  return {
+    email:user.email,
+    name:m.full_name||m.name||user.email.split('@')[0],
+    role:m.role||'Personal Care Worker',
+    phone:m.phone||'',
+    suburb:m.suburb||'',
+    hourly:34.46,
+    rating:m.rating||0,
+    quals:m.quals||''
+  };
+}
 function doLogin(){
   var e=document.getElementById('le').value.trim().toLowerCase();
   var p=document.getElementById('lp').value;
-  var u=getUsers().find(function(x){return x.email.toLowerCase()===e&&x.password===p});
-  if(!u){
-    document.getElementById('lerr').textContent='Invalid email or password. Please check your credentials.';
-    logActivity({type:'login_fail',portal:'carer',email:e,ts:Date.now()});
-    return;
-  }
-  loginAs(u);
+  var errEl=document.getElementById('lerr');
+  errEl.textContent='';
+  if(!e||!p){errEl.textContent='Please enter your email and password.';return;}
+  if(!sb){errEl.textContent='Service unavailable. Please try again later.';return;}
+  sb.auth.signInWithPassword({email:e,password:p}).then(function(result){
+    if(result.error){
+      logActivity({type:'login_fail',portal:'carer',email:e,ts:Date.now()});
+      errEl.textContent=result.error.message==='Invalid login credentials'?'Invalid email or password.':result.error.message;
+      return;
+    }
+    loginAs(sbUserToCarer(result.data.user));
+  }).catch(function(err){errEl.textContent='Sign in failed. Please try again.';});
 }
 function doRegister(){
   var fn=document.getElementById('rfn').value.trim();
@@ -593,18 +610,38 @@ function doRegister(){
   var ph=document.getElementById('rph').value.trim();
   var rl=document.getElementById('rrl').value;
   var pw=document.getElementById('rpw').value;
-  if(!fn||!ln||!em||!rl||!pw){document.getElementById('rerr').textContent='Please fill all fields.';return;}
-  if(pw.length<6){document.getElementById('rerr').textContent='Password must be 6+ characters.';return;}
-  if(getUsers().find(function(x){return x.email.toLowerCase()===em})){document.getElementById('rerr').textContent='Email already registered.';return;}
-  var reg=DB.get('carerAccounts',[]);
-  reg.push({email:em,password:pw,name:fn+' '+ln,role:rl,phone:ph,suburb:'',hourly:34.46,rating:0,quals:''});
-  DB.set('carerAccounts',reg);loginAs(reg[reg.length-1]);
+  var errEl=document.getElementById('rerr');
+  errEl.textContent='';
+  if(!fn||!ln||!em||!rl||!pw){errEl.textContent='Please fill all required fields.';return;}
+  if(pw.length<6){errEl.textContent='Password must be at least 6 characters.';return;}
+  if(!sb){errEl.textContent='Service unavailable. Please try again later.';return;}
+  sb.auth.signUp({
+    email:em,password:pw,
+    options:{data:{full_name:fn+' '+ln,role:rl,phone:ph,portal:'carer'}}
+  }).then(function(result){
+    if(result.error){errEl.textContent=result.error.message;return;}
+    if(result.data&&result.data.user&&result.data.user.identities&&result.data.user.identities.length===0){
+      errEl.textContent='An account with this email already exists. Please sign in.';return;
+    }
+    loginAs(sbUserToCarer(result.data.user));
+  }).catch(function(err){errEl.textContent='Registration failed. Please try again.';});
+}
+function doForgotPassword(){
+  var e=document.getElementById('le').value.trim().toLowerCase();
+  var errEl=document.getElementById('lerr');
+  if(!e){errEl.textContent='Enter your email address above first.';return;}
+  if(!sb){errEl.textContent='Service unavailable.';return;}
+  sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin+'/carer-portal.html'}).then(function(result){
+    if(result.error){errEl.textContent=result.error.message;return;}
+    errEl.style.color='var(--sage)';errEl.textContent='Reset link sent! Check your email.';
+    setTimeout(function(){errEl.style.color='';errEl.textContent='';},6000);
+  });
 }
 function logActivity(entry){
   try{var log=DB.get('gc_activityLog',[]);log.unshift(entry);if(log.length>500)log=log.slice(0,500);DB.set('gc_activityLog',log);}catch(e){}
 }
 function loginAs(u){
-  CU=u;DB.set('carerSession',{user:u,ts:Date.now()});
+  CU=u;
   logActivity({type:'login',portal:'carer',name:u.name,email:u.email,ts:Date.now()});
   SDB.log(u.email,'carer','login','session',{name:u.name});
   SDB.subscribe('notifications',u.email,function(n){toast(n.title+(n.body?': '+n.body:''));});
@@ -628,15 +665,12 @@ function saveNewPassword(){
   var err=document.getElementById('pwChangeErr');
   if(!np||np.length<8){err.textContent='Password must be at least 8 characters.';return;}
   if(np!==np2){err.textContent='Passwords do not match.';return;}
-  if(np==='changeme123'){err.textContent='Please choose a different password.';return;}
-  // Update in accounts
-  var accs=DB.get('carerAccounts',[]);
-  var idx=accs.findIndex(function(a){return a.email===CU.email;});
-  if(idx>-1){accs[idx].password=np;accs[idx].mustChangePassword=false;DB.set('carerAccounts',accs);}
-  CU.password=np;CU.mustChangePassword=false;
-  DB.set('carerSession',{user:CU,ts:Date.now()});
-  document.getElementById('pwChangeModal').classList.remove('on');
-  toast('Password updated successfully! 🔒');
+  if(!sb){err.textContent='Service unavailable.';return;}
+  sb.auth.updateUser({password:np}).then(function(result){
+    if(result.error){err.textContent=result.error.message;return;}
+    document.getElementById('pwChangeModal').classList.remove('on');
+    toast('Password updated successfully! 🔒');
+  }).catch(function(){err.textContent='Password update failed. Please try again.';});
   go('home');
 }
 function logout(){
@@ -2136,7 +2170,20 @@ function saveCompliance(keys){
   toast('Credentials saved ✅');
   go('compliance');
 }
-(function(){var sess=DB.get('carerSession',null);if(sess&&sess.user&&(Date.now()-sess.ts)<86400000){loginAs(sess.user);}})();
+(function(){
+  if(!sb){return;}
+  sb.auth.getSession().then(function(result){
+    if(result.data&&result.data.session&&result.data.session.user){
+      loginAs(sbUserToCarer(result.data.session.user));
+    }
+  }).catch(function(){});
+  sb.auth.onAuthStateChange(function(event,session){
+    if((event==='SIGNED_IN'||event==='TOKEN_REFRESHED')&&session&&session.user&&!CU){
+      loginAs(sbUserToCarer(session.user));
+    }
+    if(event==='SIGNED_OUT'){CU=null;document.getElementById('app').style.display='none';document.getElementById('auth').style.display='flex';}
+  });
+})();
 (function(){try{var m={name:'Gigi Care Carer',short_name:'GC Carer',start_url:location.href.split('#')[0],display:'standalone',background_color:'#faf9f7',theme_color:'#2a3550',icons:[{src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%232a3550'/%3E%3Ccircle cx='96' cy='80' r='28' fill='%23c9a84c' opacity='.7'/%3E%3Ccircle cx='96' cy='80' r='14' fill='%23c9a84c'/%3E%3C/svg%3E",sizes:'192x192',type:'image/svg+xml'}]};var b=new Blob([JSON.stringify(m)],{type:'application/manifest+json'});var l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(b);document.head.appendChild(l);}catch(e){}})();
 </script>
 

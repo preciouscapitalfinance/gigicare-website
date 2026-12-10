@@ -286,7 +286,8 @@ tr:hover td{background:rgba(63,29,61,.02)}
     <button class="btn btn-primary" style="width:100%;justify-content:center;padding:11px" onclick="doLogin()">Sign In to Portal</button>
     <div class="login-tagline" style="margin-top:16px">Caring for the ones you refer, every step of the way.</div>
     <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border);font-size:11px;color:var(--fg-muted)">
-      Forgot your password? Contact <a href="mailto:hello@gigicare.com.au">hello@gigicare.com.au</a>
+      <a href="#" onclick="doForgotPassword();return false;" style="color:var(--gold);font-weight:700">Forgot your password?</a> We'll email you a reset link. &nbsp;|&nbsp;
+      New partner? <a href="mailto:hello@gigicare.com.au?subject=Referral Partner Portal Access" style="color:var(--gold)">Request access</a>
     </div>
   </div>
 </div>
@@ -365,46 +366,61 @@ var DB={
   }
 };
 
-var PARTNERS=[
-  {email:'dr.sarah.mitchell@alfredhealth.com.au',pass:'partner123',name:'Dr. Sarah Mitchell',title:'Rehabilitation Physician',org:'Alfred Health',refs:34},
-  {email:'j.okafor@rmh.org.au',pass:'partner123',name:'Dr. James Okafor',title:'Geriatrician',org:'Royal Melbourne Hospital',refs:18},
-  {email:'p.sharma@fitzroymed.com.au',pass:'partner123',name:'Dr. Priya Sharma',title:'General Practitioner',org:'Fitzroy Medical Centre',refs:7},
-  {email:'h.tran@monashhealth.org',pass:'partner123',name:'Dr. Hannah Tran',title:'Social Worker',org:'Monash Health',refs:4}
-];
-
 var currentUser=null;
 
-function doLogin(){
-  var e=document.getElementById('l-email').value.trim().toLowerCase();
-  var p=document.getElementById('l-pass').value;
-  var lockKey='refLock_'+e;
-  var lock={count:0,until:0};
-  try{var ls=localStorage.getItem(lockKey);if(ls)lock=JSON.parse(ls);}catch(err){}
-  if(lock.until>Date.now()){
-    document.getElementById('login-err').textContent='Too many attempts. Try again in '+Math.ceil((lock.until-Date.now())/60000)+' min.';
-    document.getElementById('login-err').style.display='block';return;
-  }
-  var u=PARTNERS.find(function(x){return x.email===e&&x.pass===p;});
-  if(!u){
-    lock.count=(lock.count||0)+1;
-    if(lock.count>=5){lock.until=Date.now()+15*60*1000;lock.count=0;}
-    try{localStorage.setItem(lockKey,JSON.stringify(lock));}catch(err){}
-    document.getElementById('login-err').textContent='Invalid email or password.'+(lock.count>=3?' '+(5-lock.count)+' attempts left.':'');
-    document.getElementById('login-err').style.display='block';return;
-  }
-  try{localStorage.setItem(lockKey,JSON.stringify({count:0,until:0}));}catch(err){}
-  document.getElementById('login-err').style.display='none';
+function sbUserToPartner(user){
+  var m=user.user_metadata||{};
+  return {
+    email:user.email,
+    name:m.full_name||m.name||user.email.split('@')[0],
+    title:m.title||m.role||'Referral Partner',
+    org:m.org||m.organisation||'',
+    refs:m.refs||0
+  };
+}
+
+function loginAsPartner(u){
   currentUser=u;
+  document.getElementById('login-err').style.display='none';
   document.getElementById('login').style.display='none';
   document.getElementById('app').className='visible';
   document.getElementById('sf-name').textContent=u.name;
-  document.getElementById('sf-org').textContent=u.org;
+  document.getElementById('sf-org').textContent=u.org||u.title||'';
   document.getElementById('tb-name').textContent=u.name;
   showView('overview');
 }
 
+function doLogin(){
+  var e=document.getElementById('l-email').value.trim().toLowerCase();
+  var p=document.getElementById('l-pass').value;
+  var errEl=document.getElementById('login-err');
+  errEl.style.display='none';
+  if(!e||!p){errEl.textContent='Please enter your email and password.';errEl.style.display='block';return;}
+  if(!sb){errEl.textContent='Service unavailable. Please try again shortly.';errEl.style.display='block';return;}
+  sb.auth.signInWithPassword({email:e,password:p}).then(function(result){
+    if(result.error){
+      errEl.textContent=result.error.message==='Invalid login credentials'?'Invalid email or password.':result.error.message;
+      errEl.style.display='block';return;
+    }
+    loginAsPartner(sbUserToPartner(result.data.user));
+  }).catch(function(){errEl.textContent='Sign in failed. Please try again.';errEl.style.display='block';});
+}
+
+function doForgotPassword(){
+  var e=document.getElementById('l-email').value.trim().toLowerCase();
+  var errEl=document.getElementById('login-err');
+  if(!e){errEl.textContent='Enter your email address above first.';errEl.style.display='block';return;}
+  if(!sb){errEl.textContent='Service unavailable.';errEl.style.display='block';return;}
+  sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin+'/referral-portal.html'}).then(function(result){
+    if(result.error){errEl.textContent=result.error.message;errEl.style.display='block';return;}
+    errEl.style.color='#2e7d32';errEl.textContent='Reset link sent! Check your email.';errEl.style.display='block';
+    setTimeout(function(){errEl.style.color='';errEl.style.display='none';},6000);
+  });
+}
+
 function doLogout(){
   currentUser=null;
+  if(sb){sb.auth.signOut().catch(function(){});}
   document.getElementById('app').className='';
   document.getElementById('login').style.display='flex';
   document.getElementById('l-pass').value='';
@@ -1188,11 +1204,26 @@ function addDocsToRef(refId,input){
   closeModal();
 }
 
-// init chat after login
-var origLogin=doLogin;
-doLogin=function(){
-  origLogin();
-  if(currentUser){setTimeout(function(){initChat();},400);}
-};
+// session restore via Supabase auth
+(function(){
+  if(!sb){return;}
+  sb.auth.getSession().then(function(result){
+    if(result.data&&result.data.session&&result.data.session.user){
+      loginAsPartner(sbUserToPartner(result.data.session.user));
+      setTimeout(function(){if(currentUser)initChat();},400);
+    }
+  }).catch(function(){});
+  sb.auth.onAuthStateChange(function(event,session){
+    if((event==='SIGNED_IN'||event==='TOKEN_REFRESHED')&&session&&session.user&&!currentUser){
+      loginAsPartner(sbUserToPartner(session.user));
+      setTimeout(function(){if(currentUser)initChat();},400);
+    }
+    if(event==='SIGNED_OUT'){
+      currentUser=null;
+      document.getElementById('app').className='';
+      document.getElementById('login').style.display='flex';
+    }
+  });
+})();
 </script>
 </body></html>
