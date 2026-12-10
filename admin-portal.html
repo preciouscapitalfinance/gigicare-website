@@ -637,12 +637,12 @@ const messages = [
 ];
 
 var referrals = [
-  { id:'RP001', org:'Alfred Health', contact:'Dr Sarah Mitchell', role:'Rehabilitation Physician', phone:'(03) 9076 2000', email:'dr.sarah.mitchell@alfredhealth.com.au', portalAccess:true, portalPass:'partner123', total:34, active:14, lastRef:'2024-11-01', rewardLevel:'25 Referrals', notes:'Key relationship. Monthly outcomes call scheduled.' },
-  { id:'RP002', org:'Royal Melbourne Hospital', contact:'Dr James Okafor', role:'Geriatrician', phone:'(03) 9342 7000', email:'j.okafor@rmh.org.au', portalAccess:true, portalPass:'partner123', total:18, active:8, lastRef:'2024-10-28', rewardLevel:'10 Referrals', notes:'Complex case specialist. Refer all HCP L4 clients.' },
-  { id:'RP003', org:'Fitzroy Medical Centre', contact:'Dr Priya Sharma', role:'General Practitioner', phone:'(03) 9419 8800', email:'p.sharma@fitzroymed.com.au', portalAccess:true, portalPass:'partner123', total:7, active:3, lastRef:'2024-11-05', rewardLevel:'5 Referrals', notes:'Growing relationship. Practice team meeting scheduled Dec.' },
-  { id:'RP004', org:'Monash Health', contact:'Dr Hannah Tran', role:'Social Worker', phone:'(03) 9594 6666', email:'h.tran@monashhealth.org', portalAccess:true, portalPass:'partner123', total:4, active:2, lastRef:'2024-10-20', rewardLevel:'First Referral', notes:'New partner. Focus on palliative and discharge cases.' },
-  { id:'RP005', org:'Cabrini Health', contact:'Michelle Tran', role:'Discharge Coordinator', phone:'(03) 9508 1222', email:'m.tran@cabrini.com.au', portalAccess:false, portalPass:'', total:8, active:3, lastRef:'2024-11-03', rewardLevel:'5 Referrals', notes:'Portal invite pending. Prefers phone contact.' },
-  { id:'RP006', org:"St Vincent's Hospital", contact:'James Boyle', role:'Social Worker', phone:'(03) 9411 7111', email:'j.boyle@svh.org.au', portalAccess:false, portalPass:'', total:6, active:2, lastRef:'2024-10-15', rewardLevel:'5 Referrals', notes:'Refer complex medical and palliative cases.' }
+  { id:'RP001', org:'Alfred Health', contact:'Dr Sarah Mitchell', role:'Rehabilitation Physician', phone:'(03) 9076 2000', email:'dr.sarah.mitchell@alfredhealth.com.au', portalAccess:true, total:34, active:14, lastRef:'2024-11-01', rewardLevel:'25 Referrals', notes:'Key relationship. Monthly outcomes call scheduled.' },
+  { id:'RP002', org:'Royal Melbourne Hospital', contact:'Dr James Okafor', role:'Geriatrician', phone:'(03) 9342 7000', email:'j.okafor@rmh.org.au', portalAccess:true, total:18, active:8, lastRef:'2024-10-28', rewardLevel:'10 Referrals', notes:'Complex case specialist. Refer all HCP L4 clients.' },
+  { id:'RP003', org:'Fitzroy Medical Centre', contact:'Dr Priya Sharma', role:'General Practitioner', phone:'(03) 9419 8800', email:'p.sharma@fitzroymed.com.au', portalAccess:true, total:7, active:3, lastRef:'2024-11-05', rewardLevel:'5 Referrals', notes:'Growing relationship. Practice team meeting scheduled Dec.' },
+  { id:'RP004', org:'Monash Health', contact:'Dr Hannah Tran', role:'Social Worker', phone:'(03) 9594 6666', email:'h.tran@monashhealth.org', portalAccess:true, total:4, active:2, lastRef:'2024-10-20', rewardLevel:'First Referral', notes:'New partner. Focus on palliative and discharge cases.' },
+  { id:'RP005', org:'Cabrini Health', contact:'Michelle Tran', role:'Discharge Coordinator', phone:'(03) 9508 1222', email:'m.tran@cabrini.com.au', portalAccess:false, total:8, active:3, lastRef:'2024-11-03', rewardLevel:'5 Referrals', notes:'Portal invite pending. Prefers phone contact.' },
+  { id:'RP006', org:"St Vincent's Hospital", contact:'James Boyle', role:'Social Worker', phone:'(03) 9411 7111', email:'j.boyle@svh.org.au', portalAccess:false, total:6, active:2, lastRef:'2024-10-15', rewardLevel:'5 Referrals', notes:'Refer complex medical and palliative cases.' }
 ];
 
 // ── AUTH ─────────────────────────────────────────────────────
@@ -1559,7 +1559,7 @@ function viewPartner(id){
     +'<div><div class="fl" style="font-size:10px">Phone</div><div style="font-size:13px">'+r.phone+'</div></div>'
     +'<div><div class="fl" style="font-size:10px">Email</div><div style="font-size:13px">'+r.email+'</div></div>'
     +'<div><div class="fl" style="font-size:10px">Portal Access</div><div>'+(r.portalAccess?'<span class="badge b-green">Active</span>':'<span class="badge b-grey">Inactive</span>')+'</div></div>'
-    +(r.portalAccess?'<div><div class="fl" style="font-size:10px">Portal Login</div><div style="font-size:12px;font-family:monospace;background:var(--surface2);padding:4px 8px;border-radius:6px">'+r.email+' / '+r.portalPass+'</div></div>':'')
+    +(r.portalAccess?'<div><div class="fl" style="font-size:10px">Portal Login</div><div style="font-size:12px;background:var(--surface2);padding:4px 8px;border-radius:6px">'+r.email+' &mdash; password via Supabase</div></div>':'')
     +'<div><div class="fl" style="font-size:10px">Total Referrals</div><div style="font-size:18px;font-family:Bodoni Moda,serif;color:var(--gold)">'+r.total+'</div></div>'
     +'<div><div class="fl" style="font-size:10px">Reward Level</div><div style="font-size:13px">'+r.rewardLevel+'</div></div>'
     +'<div><div class="fl" style="font-size:10px">Last Referral</div><div style="font-size:13px">'+r.lastRef+'</div></div>'
@@ -1584,7 +1584,7 @@ function editPartner(id){
     +'<div class="fg"><label class="fl">Role</label><input class="fc" id="ep_role" value="'+r.role+'"></div>'
     +'<div class="fg"><label class="fl">Phone</label><input class="fc" id="ep_phone" value="'+r.phone+'"></div>'
     +'<div class="fg"><label class="fl">Email</label><input type="email" class="fc" id="ep_email" value="'+r.email+'"></div>'
-    +'<div class="fg"><label class="fl">Portal Password</label><input class="fc" id="ep_pass" value="'+r.portalPass+'" placeholder="Leave blank to disable portal"></div>'
+    +'<div class="fg"><label class="fl">Portal Access Note</label><div class="fc" style="background:var(--surface2);font-size:12px;color:var(--fg-muted);padding:9px 12px;border-radius:8px">Partner password managed via Supabase — create or reset at supabase.com</div></div>'
     +'</div>'
     +'<div class="fg mt12" style="display:flex;align-items:center;gap:10px">'
     +'<input type="checkbox" id="ep_access" '+(r.portalAccess?'checked':'')+' style="width:16px;height:16px">'
@@ -1606,7 +1606,6 @@ function savePartner(id){
   allP[idx].role=document.getElementById('ep_role').value;
   allP[idx].phone=document.getElementById('ep_phone').value;
   allP[idx].email=document.getElementById('ep_email').value;
-  allP[idx].portalPass=document.getElementById('ep_pass').value;
   allP[idx].portalAccess=document.getElementById('ep_access').checked;
   allP[idx].rewardLevel=document.getElementById('ep_reward').value;
   allP[idx].notes=document.getElementById('ep_notes').value;
@@ -1622,11 +1621,10 @@ function createPartner(){
   var role=document.getElementById('np_role').value.trim();
   var phone=document.getElementById('np_phone').value.trim();
   var email=document.getElementById('np_email').value.trim().toLowerCase();
-  var pass=document.getElementById('np_pass').value.trim();
   var access=document.getElementById('np_access').checked;
   if(!org||!contact||!email){showToast('Organisation, contact and email are required.');return;}
   var allP=DB.get('gc_partners',referrals);
-  var newP={id:'RP'+(100+allP.length+1),org:org,contact:contact,role:role,phone:phone,email:email,portalAccess:access,portalPass:pass,total:0,active:0,lastRef:'—',rewardLevel:'First Referral',notes:''};
+  var newP={id:'RP'+(100+allP.length+1),org:org,contact:contact,role:role,phone:phone,email:email,portalAccess:access,total:0,active:0,lastRef:'—',rewardLevel:'First Referral',notes:''};
   allP.push(newP);
   DB.set('gc_partners',allP);
   pushAdminNotif({type:'partner',icon:'🤝',title:'New Partner Added',sub:contact+' from '+org,time:Date.now()});
@@ -1638,7 +1636,6 @@ function sendPartnerInvite(id){
   var allP=DB.get('gc_partners',referrals);
   var r=allP.find(function(x){return x.id===id;});
   if(!r) return;
-  if(!r.portalPass){showToast('Please set a portal password first by editing the partner.');return;}
   r.portalAccess=true;
   DB.set('gc_partners',allP);
   pushAdminNotif({type:'partner',icon:'📧',title:'Portal Invite Sent',sub:'Invite sent to '+r.email,time:Date.now()});
@@ -3166,7 +3163,7 @@ function showModal(type) {
       + '<div class="fg"><label class="fl">Role</label><input class="fc" id="np_role" placeholder="e.g. Geriatrician"></div>'
       + '<div class="fg"><label class="fl">Phone</label><input class="fc" id="np_phone" placeholder="(03) xxxx xxxx"></div>'
       + '<div class="fg"><label class="fl">Email *</label><input type="email" class="fc" id="np_email" placeholder="doctor@hospital.com.au"></div>'
-      + '<div class="fg"><label class="fl">Portal Password</label><input class="fc" id="np_pass" placeholder="Set to enable portal access"></div>'
+      + '<div class="fg"><label class="fl">Portal Access Note</label><div class="fc" style="background:var(--surface2);font-size:12px;color:var(--fg-muted);padding:9px 12px;border-radius:8px">Create partner account in Supabase Auth — password managed there</div></div>'
       + '</div>'
       + '<div class="fg mt12" style="display:flex;align-items:center;gap:10px">'
       + '<input type="checkbox" id="np_access" style="width:16px;height:16px">'
