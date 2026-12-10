@@ -584,11 +584,11 @@ const clients = [
 ];
 
 const carers = [
-  { id: 'ca1', name: 'Amara Osei', role: 'Personal Care Worker', quals: 'Cert III HAC, First Aid', lang: 'English, Twi', rating: 4.9, status: 'Active', phone: '0421 111 001', suburb: 'Prahran', hourly: 36.02 },
+  { id: 'ca1', name: 'Amara Osei', role: 'Personal Care Worker', quals: 'Cert III HAC, First Aid', lang: 'English, Twi', rating: 4.9, status: 'Active', phone: '0421 111 001', suburb: 'Prahran', hourly: 36.23 },
   { id: 'ca2', name: 'Linh Nguyen', role: 'Registered Nurse', quals: 'BN, AHPRA Registered', lang: 'English, Vietnamese', rating: 4.95, status: 'Active', phone: '0421 111 002', suburb: 'Doncaster', hourly: 50.00 },
-  { id: 'ca3', name: 'Yianna Kostopoulos', role: 'Personal Care Worker', quals: 'Cert III HAC, Dementia Care', lang: 'English, Greek', rating: 4.8, status: 'Active', phone: '0421 111 003', suburb: 'Oakleigh', hourly: 36.02 },
-  { id: 'ca4', name: 'Daniel Park', role: 'Personal Care Worker', quals: 'Cert III HAC, First Aid', lang: 'English, Korean', rating: 4.7, status: 'Active', phone: '0421 111 004', suburb: 'Box Hill', hourly: 36.02 },
-  { id: 'ca5', name: 'Hiromi Watanabe', role: 'Personal Care Worker', quals: 'Cert III HAC, Palliative Care', lang: 'English, Japanese', rating: 4.85, status: 'Active', phone: '0421 111 005', suburb: 'Glen Waverley', hourly: 36.02 },
+  { id: 'ca3', name: 'Yianna Kostopoulos', role: 'Personal Care Worker', quals: 'Cert III HAC, Dementia Care', lang: 'English, Greek', rating: 4.8, status: 'Active', phone: '0421 111 003', suburb: 'Oakleigh', hourly: 36.23 },
+  { id: 'ca4', name: 'Daniel Park', role: 'Personal Care Worker', quals: 'Cert III HAC, First Aid', lang: 'English, Korean', rating: 4.7, status: 'Active', phone: '0421 111 004', suburb: 'Box Hill', hourly: 36.23 },
+  { id: 'ca5', name: 'Hiromi Watanabe', role: 'Personal Care Worker', quals: 'Cert III HAC, Palliative Care', lang: 'English, Japanese', rating: 4.85, status: 'Active', phone: '0421 111 005', suburb: 'Glen Waverley', hourly: 36.23 },
   { id: 'ca6', name: 'Blessing Adeyemi', role: 'Enrolled Nurse', quals: 'Dip Nursing, AHPRA', lang: 'English, Yoruba', rating: 4.75, status: 'On Leave', phone: '0421 111 006', suburb: 'Footscray', hourly: 42.00 }
 ];
 
@@ -968,7 +968,7 @@ function vDash() {
   const outstanding = _invoices.filter(function(i){return i.status==='Sent'||i.status==='Overdue';}).reduce(function(s,i){return s+i.amount;},0);
   const activeClients = _clients.filter(function(c){return c.status==='Active';}).length;
   const activeCarers = _carers.filter(function(c){return c.status==='Active';}).length;
-  const todayShifts = _shifts.filter(function(s){return s.date==='2026-11-11';});
+  const todayShifts = _shifts.filter(function(s){return s.date==='2027-01-13';});
   const hotLeads = _leads.filter(function(l){return l.status==='Hot';}).length;
   const pipelineVal = _leads.reduce(function(s,l){return s+l.value;},0);
   const unreadMsgs = _messages.filter(function(m){return !m.read&&m.to==='Admin';}).length;
@@ -1008,7 +1008,7 @@ function vDash() {
   if(pendingLeave>0) alertHtml+='<div style="display:flex;align-items:center;gap:8px;padding:9px 12px;background:#f0fbf0;border-left:3px solid #3cb371;border-radius:6px;font-size:12.5px;margin-bottom:8px"><span style="font-size:16px">🌿</span><span><strong>'+pendingLeave+' leave request'+(pendingLeave>1?'s':'')+' pending</strong> approval. <button class="btn btn-ghost btn-sm" style="padding:0 4px;font-size:12px;color:#3cb371" onclick="go(\'leaveapproval\')">Review →</button></span></div>';
   if(flaggedReports>0) alertHtml+='<div style="display:flex;align-items:center;gap:8px;padding:9px 12px;background:#ffeef0;border-left:3px solid #c0392b;border-radius:6px;font-size:12.5px;margin-bottom:8px"><span style="font-size:16px">🚨</span><span><strong>'+flaggedReports+' flagged report'+(flaggedReports>1?'s':'')+' from carers</strong> need attention. <button class="btn btn-ghost btn-sm" style="padding:0 4px;font-size:12px;color:#c0392b" onclick="go(\'activitylog\')">View →</button></span></div>';
   if(pendingExpenses>0) alertHtml+='<div style="display:flex;align-items:center;gap:8px;padding:9px 12px;background:#fdf6ec;border-left:3px solid var(--gold);border-radius:6px;font-size:12.5px;margin-bottom:8px"><span style="font-size:16px">🧾</span><span><strong>'+pendingExpenses+' expense claim'+(pendingExpenses>1?'s':'')+' awaiting approval.</strong> <button class="btn btn-ghost btn-sm" style="padding:0 4px;font-size:12px;color:var(--gold)" onclick="go(\'expenses\')">Review →</button></span></div>';
-  var allCertsD=DB.get('gc_carerCerts',getCertSeedData()); var todayD=new Date('2026-11-11');
+  var allCertsD=DB.get('gc_carerCerts',getCertSeedData()); var todayD=new Date('2027-01-13');
   var urgentCerts=allCertsD.filter(function(cert){if(cert.status==='Missing')return false;var days=Math.round((new Date(cert.expiryDate)-todayD)/(1000*86400));return days<0||days<=90;});
   if(urgentCerts.length>0){alertHtml+='<div style="padding:9px 12px;background:#fceaea;border-left:3px solid #c0392b;border-radius:6px;font-size:12.5px;margin-bottom:8px"><div style="font-weight:800;color:#c0392b;margin-bottom:4px">🛡️ '+urgentCerts.length+' certificate'+(urgentCerts.length>1?'s need':' needs')+' attention</div>'+urgentCerts.slice(0,3).map(function(c){var days=Math.round((new Date(c.expiryDate)-todayD)/(1000*86400));return '<div style="font-size:12px;color:#8a1818;margin-top:2px">· '+c.carerName+' — '+c.type+(days<0?' <strong>EXPIRED</strong>':' expires in '+days+' days')+'</div>';}).join('')+'<button class="btn btn-ghost btn-sm" style="padding:2px 4px;font-size:12px;color:#c0392b;margin-top:4px" onclick="go(\'compliance_docs\')">View All →</button></div>';}
 
@@ -1019,7 +1019,7 @@ function vDash() {
     var clientCount=0;
     Object.keys(allAcc).forEach(function(k){var a=allAcc[k];if(a&&a.role==='family'){clientCount++;}});
     if(clientCount===0){var sc=DB.get('clients',clients);clientCount=sc.filter(function(c){return c.status==='Active';}).length;}
-    var now=new Date('2026-11-11');
+    var now=new Date('2027-01-13');
     var day=now.getDay();
     var diff=day===0?0:7-day;
     var sun=new Date(now);sun.setDate(now.getDate()+diff);
@@ -1190,7 +1190,7 @@ function vCarers() {
   var filterQ = window._carerFilter||'';
   var list = carers.filter(function(c){ return !filterQ||c.name.toLowerCase().indexOf(filterQ.toLowerCase())>-1||c.role.toLowerCase().indexOf(filterQ.toLowerCase())>-1||c.suburb.toLowerCase().indexOf(filterQ.toLowerCase())>-1; });
   var allCerts = DB.get('gc_carerCerts', getCertSeedData());
-  var today = new Date('2026-11-11');
+  var today = new Date('2027-01-13');
   function certStatus(carerName, certType) {
     var cert = allCerts.find(function(x){ return x.carerName===carerName && x.type===certType; });
     if(!cert||cert.status==='Missing') return {color:'#aaa',label:'Missing'};
@@ -1667,7 +1667,7 @@ function vShifter() {
     + '<option>Personal Care</option><option>Nursing</option><option>Companion</option>'
     + '<option>Overnight Support</option><option>Dementia Care</option><option>Palliative Care</option>'
     + '</select></div>'
-    + '<div class="fg"><label class="fl">Date</label><input class="fc" type="date" id="matchDate" value="2026-11-12"></div>'
+    + '<div class="fg"><label class="fl">Date</label><input class="fc" type="date" id="matchDate" value="2027-01-14"></div>'
     + '<div class="fg"><label class="fl">Time</label><select class="fc" id="matchTime"><option>Morning (7am–12pm)</option><option>Afternoon (12pm–5pm)</option><option>Evening (5pm–9pm)</option><option>Overnight</option></select></div>'
     + '</div>'
     + '<button class="btn btn-gold mt16" style="padding:11px 24px;font-size:14px" onclick="runMatcher()">✧ Run Care Match Analysis</button>'
@@ -2493,7 +2493,7 @@ function getCertSeedData(){
     {carerName:'Linh Nguyen',carerEmail:'linh.nguyen@gmail.com',type:'Dementia Care',issueDate:'2024-09-01',expiryDate:'2026-12-01',status:'Expiring Soon',docRef:'DEM-2024-220',notes:''},
     {carerName:'Fatima Al-Hassan',carerEmail:'fatima.alhassan@outlook.com',type:'Police Check',issueDate:'2026-01-10',expiryDate:'2029-01-10',status:'Valid',docRef:'PC-2026-4411',notes:''},
     {carerName:'Fatima Al-Hassan',carerEmail:'fatima.alhassan@outlook.com',type:'Working With Children Check (WWC)',issueDate:'2026-01-10',expiryDate:'2029-01-10',status:'Valid',docRef:'WWC-VIC-55032',notes:''},
-    {carerName:'Fatima Al-Hassan',carerEmail:'fatima.alhassan@outlook.com',type:'First Aid (HLTAID011)',issueDate:'2023-11-15',expiryDate:'2026-11-15',status:'Expiring Soon',docRef:'FA-2023-891',notes:'Expires in 4 days!'},
+    {carerName:'Fatima Al-Hassan',carerEmail:'fatima.alhassan@outlook.com',type:'First Aid (HLTAID011)',issueDate:'2023-11-15',expiryDate:'2027-04-15',status:'Expiring Soon',docRef:'FA-2023-891',notes:'Renew before April 2027'},
     {carerName:'Fatima Al-Hassan',carerEmail:'fatima.alhassan@outlook.com',type:'Palliative Care',issueDate:'2025-03-20',expiryDate:'2028-03-20',status:'Valid',docRef:'PAL-2025-104',notes:''},
     {carerName:'Fatima Al-Hassan',carerEmail:'fatima.alhassan@outlook.com',type:'Infection Control',issueDate:'2024-06-01',expiryDate:'2027-06-01',status:'Valid',docRef:'IC-2024-667',notes:''}
   ];
@@ -2502,7 +2502,7 @@ function getCertSeedData(){
 // ── COMPLIANCE & CERTS ───────────────────────────────────────
 function vComplianceDocs(){
   var allCerts=DB.get('gc_carerCerts',getCertSeedData());
-  var today=new Date('2026-11-11');
+  var today=new Date('2027-01-13');
   function daysLeft(d){return Math.round((new Date(d)-today)/(1000*86400));}
   function statusOf(cert){if(cert.status==='Missing')return{s:'Missing',c:'b-grey',col:'#aaa'};var dl=daysLeft(cert.expiryDate);if(dl<0)return{s:'Expired',c:'b-red',col:'#c0392b'};if(dl<=30)return{s:'Exp in '+dl+'d',c:'b-red',col:'#c0392b'};if(dl<=90)return{s:'Exp in '+dl+'d',c:'b-gold',col:'#c47a1a'};return{s:'Valid ('+dl+'d)',c:'b-green',col:'#2d7a4a'};}
   var expiring=allCerts.filter(function(c){if(c.status==='Missing')return false;var d=daysLeft(c.expiryDate);return d>=0&&d<=90;});
@@ -2815,7 +2815,7 @@ function vComplaints(){
   if(all.length===0){
     all=[
       {id:'GCC-2026-001',dateReceived:'2026-10-15',complainant:'Margaret Wilson',complainantType:'Client',subject:'Carer arrived 25 minutes late',category:'Punctuality/Attendance',severity:'Medium',carerInvolved:'Amara Osei',clientInvolved:'Margaret Wilson',description:'Client reported carer arrived at 9:25am instead of scheduled 9:00am. No prior notification given.',status:'Resolved',resolution:'Spoke with carer. GPS confirmed traffic delay. Client apology call made. Monitoring for recurrence.',resolutionDate:'2026-10-17',investigator:'Admin',notes:'',createdAt:Date.now()-2200000000,updatedAt:Date.now()-2000000000},
-      {id:'GCC-2026-002',dateReceived:'2026-11-05',complainant:'Robert Okafor',complainantType:'Family',subject:'Medication not given at correct time',category:'Care Quality',severity:'High',carerInvolved:'Linh Nguyen',clientInvolved:'Emmanuel Okafor',description:'Family reports medication was given at 11am instead of 8am as documented in care plan. Carer stated she was unsure of schedule.',status:'Under Investigation',resolution:'',resolutionDate:'',investigator:'Admin',notes:'Review care plan documentation.',createdAt:Date.now()-500000000,updatedAt:Date.now()-400000000}
+      {id:'GCC-2026-002',dateReceived:'2026-12-05',complainant:'Robert Okafor',complainantType:'Family',subject:'Medication not given at correct time',category:'Care Quality',severity:'High',carerInvolved:'Linh Nguyen',clientInvolved:'Emmanuel Okafor',description:'Family reports medication was given at 11am instead of 8am as documented in care plan. Carer stated she was unsure of schedule.',status:'Under Investigation',resolution:'',resolutionDate:'',investigator:'Admin',notes:'Review care plan documentation.',createdAt:Date.now()-500000000,updatedAt:Date.now()-400000000}
     ];
     DB.set('gc_complaints',all);
   }
@@ -2866,7 +2866,7 @@ function showComplaintForm(){
       +'<div class="fg"><label class="fl">Severity</label><select id="cpSev" class="fc"><option>Low</option><option>Medium</option><option selected>High</option><option>Critical</option></select></div>'
       +'<div class="fg"><label class="fl">Caregiver Involved</label><input id="cpCarer" class="fc" placeholder="Caregiver name (if any)"></div>'
       +'<div class="fg"><label class="fl">Client Involved</label><input id="cpClient" class="fc" placeholder="Client name (if any)"></div>'
-      +'<div class="fg"><label class="fl">Date Received</label><input id="cpDate" class="fc" type="date" value="2026-11-11"></div>'
+      +'<div class="fg"><label class="fl">Date Received</label><input id="cpDate" class="fc" type="date" value="2027-01-13"></div>'
       +'<div class="fg" style="grid-column:span 2"><label class="fl">Full Description</label><textarea id="cpDesc" class="fc" rows="4" style="resize:vertical" placeholder="Describe the complaint in full detail…"></textarea></div>'
       +'</div>'
       +'<div class="modal-actions mt10"><button class="btn btn-outline" onclick="document.getElementById(\'complaintForm\').style.display=\'none\'">Cancel</button>'
@@ -2882,7 +2882,7 @@ function saveComplaint(){
   var sev=(document.getElementById('cpSev')||{}).value||'Medium';
   var all=DB.get('gc_complaints',[]);
   var newId='GCC-2026-'+(String(all.length+1).padStart(3,'0'));
-  var c={id:newId,dateReceived:(document.getElementById('cpDate')||{}).value||'2026-11-11',complainant:name,complainantType:(document.getElementById('cpType')||{}).value||'Client',subject:subj,category:(document.getElementById('cpCat')||{}).value||'Other',severity:sev,carerInvolved:(document.getElementById('cpCarer')||{}).value.trim(),clientInvolved:(document.getElementById('cpClient')||{}).value.trim(),description:desc,status:'Open',resolution:'',resolutionDate:'',investigator:AU?AU.name:'Admin',notes:'',createdAt:Date.now(),updatedAt:Date.now()};
+  var c={id:newId,dateReceived:(document.getElementById('cpDate')||{}).value||'2027-01-13',complainant:name,complainantType:(document.getElementById('cpType')||{}).value||'Client',subject:subj,category:(document.getElementById('cpCat')||{}).value||'Other',severity:sev,carerInvolved:(document.getElementById('cpCarer')||{}).value.trim(),clientInvolved:(document.getElementById('cpClient')||{}).value.trim(),description:desc,status:'Open',resolution:'',resolutionDate:'',investigator:AU?AU.name:'Admin',notes:'',createdAt:Date.now(),updatedAt:Date.now()};
   all.push(c);DB.set('gc_complaints',all);
   if(sev==='Critical'){addNotification('🚨 Critical Complaint',name+' — '+subj,'urgent');}
   else{addNotification('📢 New Complaint',name+' — '+subj,'high');}
@@ -3144,7 +3144,7 @@ function showModal(type) {
     body = '<div class="modal-title">➕ New Shift</div><div class="form-grid">'
       + '<div class="fg"><label class="fl">Client</label><select class="fc">' + co + '</select></div>'
       + '<div class="fg"><label class="fl">Caregiver</label><select class="fc">' + ca + '</select></div>'
-      + '<div class="fg"><label class="fl">Date</label><input type="date" class="fc" value="2026-11-12"></div>'
+      + '<div class="fg"><label class="fl">Date</label><input type="date" class="fc" value="2027-01-14"></div>'
       + '<div class="fg"><label class="fl">Start Time</label><input type="time" class="fc" value="09:00"></div>'
       + '<div class="fg"><label class="fl">End Time</label><input type="time" class="fc" value="13:00"></div>'
       + '<div class="fg"><label class="fl">Service Type</label><select class="fc"><option>Personal Care</option><option>Nursing</option><option>Companion</option><option>Overnight</option><option>Respite</option></select></div>'
@@ -3176,8 +3176,8 @@ function showModal(type) {
     body='<div class="modal-title">◉ New Invoice</div>'
       +'<div class="form-grid">'
       +'<div class="fg"><label class="fl">Client</label><select class="fc" id="invClient">'+co+'</select></div>'
-      +'<div class="fg"><label class="fl">Invoice Date</label><input type="date" class="fc" id="invDate" value="2026-11-11"></div>'
-      +'<div class="fg"><label class="fl">Due Date</label><input type="date" class="fc" id="invDue" value="2026-11-18"></div>'
+      +'<div class="fg"><label class="fl">Invoice Date</label><input type="date" class="fc" id="invDate" value="2027-01-13"></div>'
+      +'<div class="fg"><label class="fl">Due Date</label><input type="date" class="fc" id="invDue" value="2027-01-18"></div>'
       +'<div class="fg"><label class="fl">Amount (excl. GST) $</label><input type="number" class="fc" id="invAmt" value="1200" onchange="calcInvGst()"></div>'
       +'<div class="fg"><label class="fl">GST Applicable?</label><select class="fc" id="invGst" onchange="calcInvGst()"><option value="yes">Yes — GST Included</option><option value="no">No — GST-Free (Medical)</option></select></div>'
       +'<div class="fg"><label class="fl">Status</label><select class="fc" id="invStatus"><option>Draft</option><option>Sent</option></select></div>'
@@ -3326,7 +3326,7 @@ function saveClient() {
 }
 
 // ── EXPANDED CARER FORM ──────────────────────────────────────
-var SCHADS_RATES = {'Level 1':32.44,'Level 2':34.46,'Level 3':36.02,'Level 4':40.11};
+var SCHADS_RATES = {'Level 1':32.44,'Level 2':34.46,'Level 3':36.23,'Level 4':40.11};
 function showAddCarerModal() {
   var body = '<div class="modal-title">👤 New Caregiver Registration</div>'
     + '<div style="max-height:72vh;overflow-y:auto;padding-right:6px">'
@@ -3344,9 +3344,9 @@ function showAddCarerModal() {
     + '<div class="form-grid">'
     + '<div class="fg"><label class="fl">Employment Type</label><select class="fc" id="ca_emptype"><option>Casual</option><option>Part-time</option><option>Full-time</option><option>Contractor</option></select></div>'
     + '<div class="fg"><label class="fl">Role</label><select class="fc" id="ca_role"><option>Personal Care Worker</option><option>Registered Nurse</option><option>Enrolled Nurse</option><option>Companion</option><option>Support Worker</option></select></div>'
-    + '<div class="fg"><label class="fl">Start Date</label><input type="date" class="fc" id="ca_start" value="2026-11-11"></div>'
+    + '<div class="fg"><label class="fl">Start Date</label><input type="date" class="fc" id="ca_start" value="2027-01-13"></div>'
     + '<div class="fg"><label class="fl">SCHADS Award Level</label><select class="fc" id="ca_schads" onchange="autoFillRate()"><option>Level 1</option><option>Level 2</option><option selected>Level 3</option><option>Level 4</option></select></div>'
-    + '<div class="fg"><label class="fl">Hourly Rate ($)</label><input type="number" class="fc" id="ca_rate" value="36.02" step="0.01"></div>'
+    + '<div class="fg"><label class="fl">Hourly Rate ($)</label><input type="number" class="fc" id="ca_rate" value="36.23" step="0.01"></div>'
     + '<div class="fg"><label class="fl">Superannuation Fund</label><input class="fc" id="ca_super_fund" placeholder="e.g. AustralianSuper"></div>'
     + '<div class="fg"><label class="fl">TFN (sensitive)</label><input type="password" class="fc" id="ca_tfn" placeholder="Tax file number" autocomplete="off"></div>'
     + '<div class="fg"><label class="fl">Bank BSB</label><input class="fc" id="ca_bsb" placeholder="063-000" autocomplete="off"></div>'
@@ -3376,7 +3376,7 @@ function showAddCarerModal() {
 
 function autoFillRate() {
   var lvl = (document.getElementById('ca_schads')||{}).value||'Level 3';
-  var rate = SCHADS_RATES[lvl]||36.02;
+  var rate = SCHADS_RATES[lvl]||36.23;
   var el = document.getElementById('ca_rate'); if(el) el.value = rate.toFixed(2);
 }
 
@@ -3395,7 +3395,7 @@ function saveCarer() {
     emptype: (document.getElementById('ca_emptype')||{}).value||'Casual',
     start: (document.getElementById('ca_start')||{}).value||'',
     schads: (document.getElementById('ca_schads')||{}).value||'Level 3',
-    hourly: parseFloat((document.getElementById('ca_rate')||{}).value||'36.02')||36.02,
+    hourly: parseFloat((document.getElementById('ca_rate')||{}).value||'36.23')||36.23,
     super_fund: (document.getElementById('ca_super_fund')||{}).value||'',
     ndis_num: (document.getElementById('ca_ndis_num')||{}).value||'',
     ndis_exp: (document.getElementById('ca_ndis_exp')||{}).value||'',
@@ -3515,7 +3515,7 @@ function showIncidentModal() {
     +'<div class="form-grid">'
     +'<div class="fg"><label class="fl">Client</label><select class="fc" id="incClient">'+co+'</select></div>'
     +'<div class="fg"><label class="fl">Caregiver</label><select class="fc" id="incCarer">'+ca+'</select></div>'
-    +'<div class="fg"><label class="fl">Date &amp; Time</label><input type="datetime-local" class="fc" id="incDate" value="2026-11-09T10:00"></div>'
+    +'<div class="fg"><label class="fl">Date &amp; Time</label><input type="datetime-local" class="fc" id="incDate" value="2027-01-08T10:00"></div>'
     +'<div class="fg"><label class="fl">Type</label><select class="fc" id="incType"><option>Fall</option><option>Medication</option><option>Behaviour</option><option>Injury</option><option>Near Miss</option><option>Other</option></select></div>'
     +'<div class="fg"><label class="fl">Severity</label><select class="fc" id="incSev"><option>Minor</option><option>Moderate</option><option>Severe</option></select></div>'
     +'<div class="fg"><label class="fl">Status</label><select class="fc" id="incStatus"><option>Monitored</option><option>Reviewed</option><option>Closed</option></select></div>'
@@ -3610,7 +3610,7 @@ function showAddDocModal() {
     +'<div class="fg"><label class="fl">Person</label><select class="fc" id="docPerson">'+ca+'</select></div>'
     +'<div class="fg"><label class="fl">Document Type</label><select class="fc" id="docType"><option>WWCC</option><option>Police Check</option><option>AHPRA</option><option>First Aid</option><option>Manual Handling</option><option>Medication Training</option></select></div>'
     +'<div class="fg"><label class="fl">Reference No.</label><input class="fc" id="docRef" placeholder="e.g. WWC0012345E"></div>'
-    +'<div class="fg"><label class="fl">Date Issued</label><input type="date" class="fc" id="docIssued" value="2026-11-01"></div>'
+    +'<div class="fg"><label class="fl">Date Issued</label><input type="date" class="fc" id="docIssued" value="2026-12-01"></div>'
     +'<div class="fg"><label class="fl">Expiry Date</label><input type="date" class="fc" id="docExpiry" value="2029-11-01"></div>'
     +'</div>'
     +'<div class="modal-actions"><button class="btn btn-outline" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveDoc()">Save Document</button></div>'
@@ -3979,7 +3979,7 @@ function intakeSubmit() {
 
 function vMedications() {
   var allMeds = DB.get('gc_medications', []);
-  var today = new Date('2026-11-11');
+  var today = new Date('2027-01-13');
   function medStatusLabel(m) {
     if (m.status === 'Discontinued') return {label:'Discontinued', cls:'b-grey'};
     if (m.reviewDate) {
@@ -4231,11 +4231,11 @@ function previewSA(i) {
 
 function vTimesheets() {
   var seedTS = [
-    { id:'ts_001', carer:'Amara Osei', client:'Margaret Wilson', date:'2026-11-10', start:'08:00', end:'12:00', hours:4, rate:36.02, total:144.92, status:'Pending', source:'admin' },
-    { id:'ts_002', carer:'Linh Nguyen', client:'Robert Chen', date:'2026-11-10', start:'10:00', end:'12:00', hours:2, rate:50.00, total:100.00, status:'Pending', source:'admin' },
-    { id:'ts_003', carer:'Yianna Kostopoulos', client:'Eleanor Papadopoulos', date:'2026-11-11', start:'09:00', end:'15:00', hours:6, rate:36.02, total:217.38, status:'Approved', source:'admin' },
-    { id:'ts_004', carer:'Hiromi Watanabe', client:'Yuki Tanaka', date:'2026-11-11', start:'14:00', end:'18:00', hours:4, rate:36.02, total:144.92, status:'Pending', source:'admin' },
-    { id:'ts_005', carer:'Daniel Park', client:'James OBrien', date:'2026-11-12', start:'10:00', end:'14:00', hours:4, rate:36.02, total:144.92, status:'Pending', source:'admin' }
+    { id:'ts_001', carer:'Amara Osei', client:'Margaret Wilson', date:'2027-01-10', start:'08:00', end:'12:00', hours:4, rate:36.23, total:144.92, status:'Pending', source:'admin' },
+    { id:'ts_002', carer:'Linh Nguyen', client:'Robert Chen', date:'2027-01-10', start:'10:00', end:'12:00', hours:2, rate:50.00, total:100.00, status:'Pending', source:'admin' },
+    { id:'ts_003', carer:'Yianna Kostopoulos', client:'Eleanor Papadopoulos', date:'2027-01-13', start:'09:00', end:'15:00', hours:6, rate:36.23, total:217.38, status:'Approved', source:'admin' },
+    { id:'ts_004', carer:'Hiromi Watanabe', client:'Yuki Tanaka', date:'2027-01-13', start:'14:00', end:'18:00', hours:4, rate:36.23, total:144.92, status:'Pending', source:'admin' },
+    { id:'ts_005', carer:'Daniel Park', client:'James OBrien', date:'2027-01-14', start:'10:00', end:'14:00', hours:4, rate:36.23, total:144.92, status:'Pending', source:'admin' }
   ];
   var ts = DB.get('gc_timesheets', seedTS);
   if (!ts.length) { ts = seedTS; DB.set('gc_timesheets', ts); }
@@ -4476,7 +4476,7 @@ function showPostShiftModal() {
     +'<div class="g2"><div class="fg"><label class="fl">Start Time</label><input class="fc" type="time" id="sb-start" value="09:00"></div>'
     +'<div class="fg"><label class="fl">End Time</label><input class="fc" type="time" id="sb-end" value="13:00"></div></div>'
     +'<div class="g2"><div class="fg"><label class="fl">Hours</label><input class="fc" type="number" id="sb-hours" value="4" step="0.5"></div>'
-    +'<div class="fg"><label class="fl">Rate ($/hr)</label><input class="fc" type="number" id="sb-rate" value="36.02" step="0.01"></div></div>'
+    +'<div class="fg"><label class="fl">Rate ($/hr)</label><input class="fc" type="number" id="sb-rate" value="36.23" step="0.01"></div></div>'
     +'<div class="fg"><label class="fl">Special Requirements</label><input class="fc" id="sb-req" placeholder="e.g. Greek-speaking, dementia care experience, female carer"></div>'
     +'</div>'
     +'<div class="modal-actions"><button class="btn btn-outline" onclick="closeModal()">Cancel</button>'
@@ -4492,7 +4492,7 @@ function postShift() {
     start:(document.getElementById('sb-start')||{}).value||'09:00',
     end:(document.getElementById('sb-end')||{}).value||'13:00',
     hours:parseFloat((document.getElementById('sb-hours')||{}).value)||4,
-    rate:parseFloat((document.getElementById('sb-rate')||{}).value)||36.02,
+    rate:parseFloat((document.getElementById('sb-rate')||{}).value)||36.23,
     urgency:(document.getElementById('sb-urgency')||{}).value||'Medium',
     requirements:(document.getElementById('sb-req')||{}).value||'',
     assigned:false, claims:[], postedAt:new Date().toISOString() });
@@ -4857,7 +4857,7 @@ function rejectShiftSwap(id) {
 // ── WEEKLY COMPLIANCE REPORT ─────────────────────────────────
 function vWeeklyReport() {
   // Week calculation
-  var today = new Date('2026-11-11');
+  var today = new Date('2027-01-13');
   var stored = DB.get('gc_weeklyReportOffset', 0);
   var weekOffset = stored;
   var mon = new Date(today); mon.setDate(today.getDate() - today.getDay() + 1 + weekOffset*7);
@@ -5007,9 +5007,9 @@ function showWeeklyPack(clientName, monStr, sunStr) {
   // Section 4 — Vitals
   var vitals = DB.get('gc_vitals_'+clientName.replace(/\s/g,'_'),[]);
   if(vitals.length===0) vitals = [
-    {date:'2026-11-11',time:'08:30',bp:'118/76',hr:'72',temp:'36.5',o2:'97',sugar:'5.4',weight:'62',pain:'1',carer:'Amara Osei',notes:'All within normal range'},
-    {date:'2026-11-10',time:'08:15',bp:'122/80',hr:'74',temp:'36.6',o2:'98',sugar:'5.8',weight:'62',pain:'0',carer:'Linh Nguyen',notes:'Normal'},
-    {date:'2026-11-09',time:'08:20',bp:'125/82',hr:'76',temp:'36.4',o2:'96',sugar:'6.1',weight:'61.5',pain:'2',carer:'Fatima Al-Hassan',notes:'Mild discomfort noted'}
+    {date:'2027-01-13',time:'08:30',bp:'118/76',hr:'72',temp:'36.5',o2:'97',sugar:'5.4',weight:'62',pain:'1',carer:'Amara Osei',notes:'All within normal range'},
+    {date:'2027-01-10',time:'08:15',bp:'122/80',hr:'74',temp:'36.6',o2:'98',sugar:'5.8',weight:'62',pain:'0',carer:'Linh Nguyen',notes:'Normal'},
+    {date:'2026-12-10',time:'08:20',bp:'125/82',hr:'76',temp:'36.4',o2:'96',sugar:'6.1',weight:'61.5',pain:'2',carer:'Fatima Al-Hassan',notes:'Mild discomfort noted'}
   ];
   var vitalRows = vitals.slice(0,5).map(function(v){
     return '<tr><td>'+v.date+'</td><td>'+v.time+'</td><td>'+v.bp+'</td><td>'+v.hr+'</td><td>'+v.temp+'</td><td>'+v.o2+'%</td><td>'+(v.sugar||'—')+'</td><td>'+(v.weight||'—')+'</td><td>'+(v.pain||'0')+'/10</td><td style="font-size:11px">'+(v.carer||'')+'</td><td style="font-size:11px">'+(v.notes||'')+'</td></tr>';
@@ -5165,9 +5165,9 @@ function vCareStories() {
   var stories = DB.get('gc_careStories', []);
   if (!stories.length) {
     var seed = [
-      {id:'cs1',date:'2026-11-10',client:'Margaret Chen',carer:'Amara Osei',mood:'happy',activities:['Personal Care','Medication','Companionship'],story:'Margaret had a wonderful morning today. She was full of energy and enjoyed our walk in the garden. We completed her medication routine without any fuss, and she spent 30 minutes looking at family photos, sharing memories with great joy.',shared:true,ts:Date.now()-86400000},
-      {id:'cs2',date:'2026-11-09',client:'Robert Walsh',carer:'Linh Nguyen',mood:'okay',activities:['Personal Care','Meal Prep','Exercise'],story:'Robert was a little tired today but cooperated well with his morning routine. We prepared a nutritious breakfast together and did 10 minutes of gentle chair exercises. His spirits lifted by mid-morning.',shared:true,ts:Date.now()-172800000},
-      {id:'cs3',date:'2026-11-08',client:'Dorothy James',carer:'Amara Osei',mood:'happy',activities:['Medication','Companionship','Outing'],story:'A beautiful day for Dorothy — we went for a short drive to the botanical gardens. She was delighted by the flowers and chatted about her childhood garden. All medications taken on time.',shared:false,ts:Date.now()-259200000}
+      {id:'cs1',date:'2027-01-10',client:'Margaret Chen',carer:'Amara Osei',mood:'happy',activities:['Personal Care','Medication','Companionship'],story:'Margaret had a wonderful morning today. She was full of energy and enjoyed our walk in the garden. We completed her medication routine without any fuss, and she spent 30 minutes looking at family photos, sharing memories with great joy.',shared:true,ts:Date.now()-86400000},
+      {id:'cs2',date:'2026-12-10',client:'Robert Walsh',carer:'Linh Nguyen',mood:'okay',activities:['Personal Care','Meal Prep','Exercise'],story:'Robert was a little tired today but cooperated well with his morning routine. We prepared a nutritious breakfast together and did 10 minutes of gentle chair exercises. His spirits lifted by mid-morning.',shared:true,ts:Date.now()-172800000},
+      {id:'cs3',date:'2026-12-09',client:'Dorothy James',carer:'Amara Osei',mood:'happy',activities:['Medication','Companionship','Outing'],story:'A beautiful day for Dorothy — we went for a short drive to the botanical gardens. She was delighted by the flowers and chatted about her childhood garden. All medications taken on time.',shared:false,ts:Date.now()-259200000}
     ];
     DB.set('gc_careStories', seed);
     stories = seed;
@@ -5261,11 +5261,11 @@ function vGoals() {
   var goals = DB.get('gc_clientGoals', null);
   if (!goals) {
     var seed = [
-      {id:'g1',client:'Margaret Chen',desc:'Walk to the letterbox and back independently',cat:'Mobility',target:'2027-02-01',progress:65,status:'Active',reviewed:'2026-11-01',notes:'Improving steadily. Using walking frame outdoors.'},
-      {id:'g2',client:'Margaret Chen',desc:'Engage in one social activity per week (card group or phone call)',cat:'Social',target:'2026-12-31',progress:80,status:'Active',reviewed:'2026-11-05',notes:'Attending Thursday card group consistently.'},
-      {id:'g3',client:'Margaret Chen',desc:'Self-administer morning medication with minimal prompting',cat:'Independence',target:'2027-01-15',progress:40,status:'Active',reviewed:'2026-11-08',notes:'Still requires verbal prompts for 2 of 4 medications.'},
-      {id:'g4',client:'Robert Walsh',desc:'Maintain blood pressure within target range (130/80)',cat:'Health',target:'2027-03-01',progress:55,status:'Active',reviewed:'2026-11-02',notes:'Diet improvements showing early results.'},
-      {id:'g5',client:'Robert Walsh',desc:'Complete 15 minutes of physiotherapy exercises daily',cat:'Mobility',target:'2026-12-15',progress:90,status:'Active',reviewed:'2026-11-10',notes:'Excellent compliance — target nearly achieved.'},
+      {id:'g1',client:'Margaret Chen',desc:'Walk to the letterbox and back independently',cat:'Mobility',target:'2027-02-01',progress:65,status:'Active',reviewed:'2026-12-01',notes:'Improving steadily. Using walking frame outdoors.'},
+      {id:'g2',client:'Margaret Chen',desc:'Engage in one social activity per week (card group or phone call)',cat:'Social',target:'2026-12-31',progress:80,status:'Active',reviewed:'2026-12-05',notes:'Attending Thursday card group consistently.'},
+      {id:'g3',client:'Margaret Chen',desc:'Self-administer morning medication with minimal prompting',cat:'Independence',target:'2027-01-15',progress:40,status:'Active',reviewed:'2026-12-09',notes:'Still requires verbal prompts for 2 of 4 medications.'},
+      {id:'g4',client:'Robert Walsh',desc:'Maintain blood pressure within target range (130/80)',cat:'Health',target:'2027-03-01',progress:55,status:'Active',reviewed:'2026-12-02',notes:'Diet improvements showing early results.'},
+      {id:'g5',client:'Robert Walsh',desc:'Complete 15 minutes of physiotherapy exercises daily',cat:'Mobility',target:'2026-12-15',progress:90,status:'Active',reviewed:'2027-01-10',notes:'Excellent compliance — target nearly achieved.'},
       {id:'g6',client:'Dorothy James',desc:'Participate in reminiscence therapy sessions monthly',cat:'Wellbeing',target:'2026-12-31',progress:100,status:'Achieved',reviewed:'2026-10-30',notes:'Completed all 4 sessions for the quarter. Wonderful outcome.'}
     ];
     DB.set('gc_clientGoals', seed);
@@ -5403,9 +5403,9 @@ function vFamilyTrust() {
   var clients = DB.get('gc_allClients', []);
   if (!clients.length) clients = [{name:'Margaret Chen',family:'Robert Chen',phone:'0411000001'},{name:'Robert Walsh',family:'Susan Walsh',phone:'0411000002'},{name:'Dorothy James',family:'Helen James',phone:'0411000003'}];
   var trustSeed = {
-    'Margaret Chen':{score:88,trend:'up',lastContact:'2026-11-11',storyFreq:3,punct:96,incidents:0,surveys:4.8,commResp:92},
-    'Robert Walsh':{score:71,trend:'stable',lastContact:'2026-11-09',storyFreq:2,punct:88,incidents:1,surveys:4.4,commResp:78},
-    'Dorothy James':{score:54,trend:'down',lastContact:'2026-11-01',storyFreq:0,punct:85,incidents:0,surveys:4.1,commResp:60}
+    'Margaret Chen':{score:88,trend:'up',lastContact:'2027-01-13',storyFreq:3,punct:96,incidents:0,surveys:4.8,commResp:92},
+    'Robert Walsh':{score:71,trend:'stable',lastContact:'2026-12-10',storyFreq:2,punct:88,incidents:1,surveys:4.4,commResp:78},
+    'Dorothy James':{score:54,trend:'down',lastContact:'2026-12-01',storyFreq:0,punct:85,incidents:0,surveys:4.1,commResp:60}
   };
   var now = Date.now();
   var totalScore = 0; var count = 0;
@@ -5444,7 +5444,7 @@ function vFamilyTrust() {
   var alerts = [];
   var cardsHtml = '';
   clients.forEach(function(c) {
-    var t = trustSeed[c.name]||{score:70,trend:'stable',lastContact:'2026-11-01',storyFreq:1,punct:85,incidents:0,surveys:4.3,commResp:75};
+    var t = trustSeed[c.name]||{score:70,trend:'stable',lastContact:'2026-12-01',storyFreq:1,punct:85,incidents:0,surveys:4.3,commResp:75};
     totalScore += t.score; count++;
     var sCol = t.score>=80?'var(--success)':t.score>=60?'var(--warn)':'var(--danger)';
     var sLabel = t.score>=80?'Excellent':t.score>=60?'Good':'Needs Attention';

@@ -509,13 +509,13 @@ var SDB={
 };
 var SEEDS=[
   {email:'amara.osei@gmail.com',password:'carer123',name:'Amara Osei',role:'Personal Care Worker',
-   suburb:'Prahran',hourly:36.02,rating:4.9,quals:'Cert III HAC, First Aid, Manual Handling',phone:'0412 345 678'},
+   suburb:'Prahran',hourly:36.23,rating:4.9,quals:'Cert III HAC, First Aid, Manual Handling',phone:'0412 345 678'},
   {email:'linh.nguyen@gmail.com',password:'carer123',name:'Linh Nguyen',role:'Registered Nurse',
    suburb:'Doncaster',hourly:50.00,rating:4.95,quals:'BN, AHPRA Registered, IV Cert',phone:'0423 456 789'},
   {email:'yianna.kostopoulos@outlook.com',password:'carer123',name:'Yianna Kostopoulos',role:'Community Care Worker',
-   suburb:'Oakleigh',hourly:36.02,rating:4.85,quals:'Cert III HAC, Dementia Care, First Aid',phone:'0434 567 890'},
+   suburb:'Oakleigh',hourly:36.23,rating:4.85,quals:'Cert III HAC, Dementia Care, First Aid',phone:'0434 567 890'},
   {email:'daniel.park@hotmail.com',password:'carer123',name:'Daniel Park',role:'Personal Care Worker',
-   suburb:'Box Hill',hourly:36.02,rating:4.8,quals:'Cert III HAC, First Aid',phone:'0445 678 901'},
+   suburb:'Box Hill',hourly:36.23,rating:4.8,quals:'Cert III HAC, First Aid',phone:'0445 678 901'},
   {email:'hiromi.watanabe@gmail.com',password:'carer123',name:'Hiromi Watanabe',role:'Allied Health Assistant',
    suburb:'Glen Waverley',hourly:38.50,rating:4.9,quals:'Cert IV AHA, Physiotherapy Assist',phone:'0456 789 012'}
 ];
@@ -582,7 +582,7 @@ function sbUserToCarer(user){
     role:m.role||'Personal Care Worker',
     phone:m.phone||'',
     suburb:m.suburb||'',
-    hourly:36.02,
+    hourly:36.23,
     rating:m.rating||0,
     quals:m.quals||''
   };
@@ -812,7 +812,7 @@ function vHome(){
     +'<div class="st"><div class="stn">'+myC().length+'</div><div class="stl">My clients</div></div>'
     +'<div class="st"><div class="stn">'+wkNotes.length+'</div><div class="stl">Notes this week</div></div>'
     +'</div>';
-  var rate=(CU.hourly||36.02)*1.25;
+  var rate=(CU.hourly||36.23)*1.25;
   var cmpltS=myS().filter(function(s){return s.status==='completed'});
   var estHrs=cmpltS.reduce(function(a,s){try{var t=s.time.split('-');var sa=t[0].split(':'),ea=t[1].split(':');return a+(parseInt(ea[0])*60+parseInt(ea[1]||0)-parseInt(sa[0])*60-parseInt(sa[1]||0))/60;}catch(e2){return a;}},0);
   var estEarn=estHrs*rate;
@@ -1101,7 +1101,7 @@ function vInc(){
 }
 function vPay(){
   var shifts=myS();var completed=shifts.filter(function(s){return s.status==='completed'});
-  var rate=CU.hourly||36.02;var casual=1.25;
+  var rate=CU.hourly||36.23;var casual=1.25;
   function parseHrs(t){var p=t.split('-');if(p.length!==2) return 2;
     function tm(s){var x=s.split(':');return parseInt(x[0])*60+parseInt(x[1]);}
     return (tm(p[1])-tm(p[0]))/60;}
@@ -1195,7 +1195,7 @@ function submitLeave(){
 }
 
 function vPayslips(){
-  var rate=CU.hourly||36.02;var casual=1.25;
+  var rate=CU.hourly||36.23;var casual=1.25;
   function parseHrs(t){var p=t.split('-');if(p.length!==2) return 2;
     function tm(s){var x=s.split(':');return parseInt(x[0])*60+parseInt(x[1]);}
     return (tm(p[1])-tm(p[0]))/60;}
@@ -1333,7 +1333,7 @@ function vProf(){
     +'<div class="ir"><span class="il">Email</span><span class="iv" style="font-size:13px">'+u.email+'</span></div>'
     +'<div class="ir"><span class="il">Phone</span><span class="iv">'+(u.phone||'—')+'</span></div>'
     +'<div class="ir"><span class="il">Suburb</span><span class="iv">'+(u.suburb||'—')+'</span></div>'
-    +'<div class="ir"><span class="il">Rate</span><span class="iv">$'+(u.hourly||36.02).toFixed(2)+'/hr</span></div>'
+    +'<div class="ir"><span class="il">Rate</span><span class="iv">$'+(u.hourly||36.23).toFixed(2)+'/hr</span></div>'
     +'<div class="ir"><span class="il">Quals</span><span class="iv" style="text-align:right;max-width:60%;font-size:13px">'+(u.quals||'—')+'</span></div>'
     +'</div>'
     +'<div class="card"><div class="chd">📱 Gigi Care Contact</div>'
