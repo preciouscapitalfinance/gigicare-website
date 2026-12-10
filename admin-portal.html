@@ -584,11 +584,11 @@ const clients = [
 ];
 
 const carers = [
-  { id: 'ca1', name: 'Amara Osei', role: 'Personal Care Worker', quals: 'Cert III HAC, First Aid', lang: 'English, Twi', rating: 4.9, status: 'Active', phone: '0421 111 001', suburb: 'Prahran', hourly: 36.23 },
+  { id: 'ca1', name: 'Amara Osei', role: 'Personal Care Worker', quals: 'Cert III HAC, First Aid', lang: 'English, Twi', rating: 4.9, status: 'Active', phone: '0421 111 001', suburb: 'Prahran', hourly: 36.02 },
   { id: 'ca2', name: 'Linh Nguyen', role: 'Registered Nurse', quals: 'BN, AHPRA Registered', lang: 'English, Vietnamese', rating: 4.95, status: 'Active', phone: '0421 111 002', suburb: 'Doncaster', hourly: 50.00 },
-  { id: 'ca3', name: 'Yianna Kostopoulos', role: 'Personal Care Worker', quals: 'Cert III HAC, Dementia Care', lang: 'English, Greek', rating: 4.8, status: 'Active', phone: '0421 111 003', suburb: 'Oakleigh', hourly: 36.23 },
-  { id: 'ca4', name: 'Daniel Park', role: 'Personal Care Worker', quals: 'Cert III HAC, First Aid', lang: 'English, Korean', rating: 4.7, status: 'Active', phone: '0421 111 004', suburb: 'Box Hill', hourly: 36.23 },
-  { id: 'ca5', name: 'Hiromi Watanabe', role: 'Personal Care Worker', quals: 'Cert III HAC, Palliative Care', lang: 'English, Japanese', rating: 4.85, status: 'Active', phone: '0421 111 005', suburb: 'Glen Waverley', hourly: 36.23 },
+  { id: 'ca3', name: 'Yianna Kostopoulos', role: 'Personal Care Worker', quals: 'Cert III HAC, Dementia Care', lang: 'English, Greek', rating: 4.8, status: 'Active', phone: '0421 111 003', suburb: 'Oakleigh', hourly: 36.02 },
+  { id: 'ca4', name: 'Daniel Park', role: 'Personal Care Worker', quals: 'Cert III HAC, First Aid', lang: 'English, Korean', rating: 4.7, status: 'Active', phone: '0421 111 004', suburb: 'Box Hill', hourly: 36.02 },
+  { id: 'ca5', name: 'Hiromi Watanabe', role: 'Personal Care Worker', quals: 'Cert III HAC, Palliative Care', lang: 'English, Japanese', rating: 4.85, status: 'Active', phone: '0421 111 005', suburb: 'Glen Waverley', hourly: 36.02 },
   { id: 'ca6', name: 'Blessing Adeyemi', role: 'Enrolled Nurse', quals: 'Dip Nursing, AHPRA', lang: 'English, Yoruba', rating: 4.75, status: 'On Leave', phone: '0421 111 006', suburb: 'Footscray', hourly: 42.00 }
 ];
 
@@ -3217,7 +3217,7 @@ function saveInvoice() {
   var amt=parseFloat(document.getElementById('invAmt').value)||1200;
   var hasGst=document.getElementById('invGst').value==='yes';
   var gst=hasGst?Math.round(amt*0.1*100)/100:0;
-  var id='INV-2026-'+(100+allInv.length+1);
+  var id='INV-2027-'+(100+allInv.length+1);
   var clientName=document.getElementById('invClient').value;
   var status=document.getElementById('invStatus').value;
   var inv={id:id,client:clientName,date:document.getElementById('invDate').value,due:document.getElementById('invDue').value,amount:amt,gst:gst,status:status,desc:document.getElementById('invDesc').value};
@@ -3267,7 +3267,7 @@ function showAddClientModal() {
     + '<label for="cl_meds_req" style="font-size:13px;font-weight:700;cursor:pointer;color:var(--plum)">💊 Requires Medication Management (enables eMAR in carer &amp; family portals)</label></div>'
     + '<div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--plum);padding:6px 0 4px;border-bottom:1px solid var(--border-light);margin:14px 0 10px">Care &amp; Funding</div>'
     + '<div class="form-grid">'
-    + '<div class="fg"><label class="fl">Funding Type</label><select class="fc" id="cl_fund"><option>Private Pay</option><option>NDIS</option><option>HCP Level 1</option><option>HCP Level 2</option><option>HCP Level 3</option><option>HCP Level 4</option><option>CHSP</option><option>DVA</option></select></div>'
+    + '<div class="fg"><label class="fl">Funding Type</label><select class="fc" id="cl_fund"><option>Private Pay</option><option>HCP Level 1</option><option>HCP Level 2</option><option>HCP Level 3</option><option>HCP Level 4</option><option>CHSP</option><option>DVA</option></select></div>'
     + '<div class="fg"><label class="fl">Care Package</label><select class="fc" id="cl_plan"><option>Premium Care Plus</option><option>Nursing &amp; Personal Care</option><option>24-Hour Care</option><option>Companion Plus</option><option>Post-surgical Care</option><option>Respite Care</option></select></div>'
     + '<div class="fg"><label class="fl">Assigned Carer</label><select class="fc" id="cl_carer">' + carerOpts + '</select></div>'
     + '<div class="fg"><label class="fl">Agreed Hourly Rate ($)</label><input type="number" class="fc" id="cl_rate" value="95.00" step="0.01"></div>'
@@ -3326,7 +3326,7 @@ function saveClient() {
 }
 
 // ── EXPANDED CARER FORM ──────────────────────────────────────
-var SCHADS_RATES = {'Level 1':32.44,'Level 2':34.46,'Level 3':36.23,'Level 4':40.11};
+var SCHADS_RATES = {'Level 1':32.44,'Level 2':34.46,'Level 3':36.02,'Level 4':40.11};
 function showAddCarerModal() {
   var body = '<div class="modal-title">👤 New Caregiver Registration</div>'
     + '<div style="max-height:72vh;overflow-y:auto;padding-right:6px">'
@@ -3346,7 +3346,7 @@ function showAddCarerModal() {
     + '<div class="fg"><label class="fl">Role</label><select class="fc" id="ca_role"><option>Personal Care Worker</option><option>Registered Nurse</option><option>Enrolled Nurse</option><option>Companion</option><option>Support Worker</option></select></div>'
     + '<div class="fg"><label class="fl">Start Date</label><input type="date" class="fc" id="ca_start" value="2026-11-11"></div>'
     + '<div class="fg"><label class="fl">SCHADS Award Level</label><select class="fc" id="ca_schads" onchange="autoFillRate()"><option>Level 1</option><option>Level 2</option><option selected>Level 3</option><option>Level 4</option></select></div>'
-    + '<div class="fg"><label class="fl">Hourly Rate ($)</label><input type="number" class="fc" id="ca_rate" value="36.23" step="0.01"></div>'
+    + '<div class="fg"><label class="fl">Hourly Rate ($)</label><input type="number" class="fc" id="ca_rate" value="36.02" step="0.01"></div>'
     + '<div class="fg"><label class="fl">Superannuation Fund</label><input class="fc" id="ca_super_fund" placeholder="e.g. AustralianSuper"></div>'
     + '<div class="fg"><label class="fl">TFN (sensitive)</label><input type="password" class="fc" id="ca_tfn" placeholder="Tax file number" autocomplete="off"></div>'
     + '<div class="fg"><label class="fl">Bank BSB</label><input class="fc" id="ca_bsb" placeholder="063-000" autocomplete="off"></div>'
@@ -3359,8 +3359,8 @@ function showAddCarerModal() {
     + '<div class="fg"><label class="fl">First Aid Expiry</label><input type="date" class="fc" id="ca_fa_exp"></div>'
     + '<div class="fg"><label class="fl">Police Check Date</label><input type="date" class="fc" id="ca_pc_date"></div>'
     + '<div class="fg"><label class="fl">Police Check Expiry</label><input type="date" class="fc" id="ca_pc_exp"></div>'
-    + '<div class="fg"><label class="fl">NDIS Worker Screening Number</label><input class="fc" id="ca_ndis_num" placeholder="NDIS Worker number"></div>'
-    + '<div class="fg"><label class="fl">NDIS Screening Expiry</label><input type="date" class="fc" id="ca_ndis_exp"></div>'
+    + '<div class="fg"><label class="fl">Police Check Reference</label><input class="fc" id="ca_ndis_num" placeholder="PC-YYYY-XXXXXX"></div>'
+    + '<div class="fg"><label class="fl">Police Check Expiry</label><input type="date" class="fc" id="ca_ndis_exp"></div>'
     + '<div class="fg"><label class="fl">WWC Number</label><input class="fc" id="ca_wwc_num" placeholder="WWCxxxxxxxxE"></div>'
     + '<div class="fg"><label class="fl">WWC Expiry</label><input type="date" class="fc" id="ca_wwc_exp"></div>'
     + '<div class="fg"><label class="fl">Own Vehicle</label><select class="fc" id="ca_vehicle"><option>Yes</option><option>No</option></select></div>'
@@ -3376,7 +3376,7 @@ function showAddCarerModal() {
 
 function autoFillRate() {
   var lvl = (document.getElementById('ca_schads')||{}).value||'Level 3';
-  var rate = SCHADS_RATES[lvl]||36.23;
+  var rate = SCHADS_RATES[lvl]||36.02;
   var el = document.getElementById('ca_rate'); if(el) el.value = rate.toFixed(2);
 }
 
@@ -3395,7 +3395,7 @@ function saveCarer() {
     emptype: (document.getElementById('ca_emptype')||{}).value||'Casual',
     start: (document.getElementById('ca_start')||{}).value||'',
     schads: (document.getElementById('ca_schads')||{}).value||'Level 3',
-    hourly: parseFloat((document.getElementById('ca_rate')||{}).value||'36.23')||36.23,
+    hourly: parseFloat((document.getElementById('ca_rate')||{}).value||'36.02')||36.02,
     super_fund: (document.getElementById('ca_super_fund')||{}).value||'',
     ndis_num: (document.getElementById('ca_ndis_num')||{}).value||'',
     ndis_exp: (document.getElementById('ca_ndis_exp')||{}).value||'',
@@ -3494,7 +3494,7 @@ function vIncidents() {
       +'<td><button class="btn btn-ghost btn-sm" onclick="showIncidentModal()">View</button></td></tr>';
   });
   return '<div class="ph"><div><div class="ph-title">Incidents &amp; Risk</div>'
-    +'<div class="ph-sub">All reportable incidents · NDIS/Quality Standards compliant</div></div>'
+    +'<div class="ph-sub">All reportable incidents · Aged Care Quality Standards compliant</div></div>'
     +'<button class="btn btn-danger" onclick="showIncidentModal()">+ Log Incident</button></div>'
     +'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px">'
     +'<div class="stat-card"><div class="stat-label">Total This Month</div><div class="stat-value">'+allInc.length+'</div></div>'
@@ -3756,7 +3756,7 @@ function vSettings() {
   var settings=DB.get('bizSettings',{
     name:'Precious Solace Pty Ltd', trading:'Gigi Care Australia', abn:'28 691 586 099',
     phone:'(03) 5910 9999', email:'hello@gigicare.com.au', address:'Melbourne VIC 3000',
-    gstRegistered:true, paymentTerms:'7 days', invoicePrefix:'INV-2026',
+    gstRegistered:true, paymentTerms:'7 days', invoicePrefix:'INV-2027',
     weekdayRate:200, satRate:300, sunRate:400, phRate:500,
     superRate:12, workcoverRate:2.5, casualLoading:25
   });
@@ -3802,7 +3802,7 @@ function saveSettings() {
     phRate:parseFloat(document.getElementById('sPh').value)||500,
     superRate:parseFloat(document.getElementById('sSuper').value)||12,
     casualLoading:parseFloat(document.getElementById('sCasual').value)||25,
-    gstRegistered:true, paymentTerms:document.getElementById('sTerms').value, invoicePrefix:'INV-2026'
+    gstRegistered:true, paymentTerms:document.getElementById('sTerms').value, invoicePrefix:'INV-2027'
   });
   document.getElementById('modal-wrap').innerHTML='<div class="modal-bg"><div class="modal" style="text-align:center;padding:40px 28px">'
     +'<div style="font-size:40px;margin-bottom:12px">✓</div>'
@@ -3836,7 +3836,7 @@ function vIntake() {
       +'<div class="fg"><label class="fl">Date of Birth</label><input class="fc" type="date" id="int-dob" value="'+(data.dob||'')+'"></div></div>'
       +'<div class="fg"><label class="fl">Referral Source *</label><select class="fc" id="int-source">'
       +'<option value="">Select source...</option>'
-      +['GP Referral','Hospital Discharge','Self-Referral','Family Member','NDIS Coordinator','Aged Care Assessment Team (ACAT)','Previous Client','Word of Mouth','Website'].map(function(s){return '<option value="'+s+'"'+(data.source===s?' selected':'')+'>'+s+'</option>';}).join('')
+      +['GP Referral','Hospital Discharge','Self-Referral','Family Member','Aged Care Assessment Team (ACAT)','My Aged Care','Previous Client','Word of Mouth','Website'].map(function(s){return '<option value="'+s+'"'+(data.source===s?' selected':'')+'>'+s+'</option>';}).join('')
       +'</select></div>'
       +'<div class="fg"><label class="fl">Referring Professional / Organisation</label><input class="fc" id="int-referrer" placeholder="Dr. Jane Smith / Alfred Health" value="'+(data.referrer||'')+'"></div>'
       +'<div class="g2"><div class="fg"><label class="fl">Contact Phone</label><input class="fc" type="tel" id="int-phone" placeholder="04XX XXX XXX" value="'+(data.phone||'')+'"></div>'
@@ -3886,7 +3886,7 @@ function vIntake() {
       +'<div class="fg"><label class="fl">Rate ($/hr)</label><input class="fc" type="number" id="int-rate" placeholder="85.00" value="'+(data.rate||85)+'"></div></div>'
       +'<div class="g2"><div class="fg"><label class="fl">Preferred Start Date</label><input class="fc" type="date" id="int-startdate" value="'+(data.startdate||'')+'"></div>'
       +'<div class="fg"><label class="fl">Funding Type</label><select class="fc" id="int-funding">'
-      +['Private Pay (Self-funded)','NDIS — National Disability Insurance Scheme','Home Care Package (HCP)','Commonwealth Home Support Programme (CHSP)','DVA — Department of Veterans Affairs'].map(function(s){return '<option value="'+s+'"'+(data.funding===s?' selected':'')+'>'+s+'</option>';}).join('')+'</select></div></div>'
+      +['Private Pay (Self-funded)','Home Care Package (HCP)','Commonwealth Home Support Programme (CHSP)','DVA — Department of Veterans Affairs'].map(function(s){return '<option value="'+s+'"'+(data.funding===s?' selected':'')+'>'+s+'</option>';}).join('')+'</select></div></div>'
       +'<div class="fg"><label class="fl">Additional Notes</label><textarea class="fc" id="int-notes" rows="3" placeholder="Any other requirements or special considerations...">'+(data.addnotes||'')+'</textarea></div>'
       +'</div></div>';
   } else {
@@ -4231,11 +4231,11 @@ function previewSA(i) {
 
 function vTimesheets() {
   var seedTS = [
-    { id:'ts_001', carer:'Amara Osei', client:'Margaret Wilson', date:'2026-11-10', start:'08:00', end:'12:00', hours:4, rate:36.23, total:144.92, status:'Pending', source:'admin' },
+    { id:'ts_001', carer:'Amara Osei', client:'Margaret Wilson', date:'2026-11-10', start:'08:00', end:'12:00', hours:4, rate:36.02, total:144.92, status:'Pending', source:'admin' },
     { id:'ts_002', carer:'Linh Nguyen', client:'Robert Chen', date:'2026-11-10', start:'10:00', end:'12:00', hours:2, rate:50.00, total:100.00, status:'Pending', source:'admin' },
-    { id:'ts_003', carer:'Yianna Kostopoulos', client:'Eleanor Papadopoulos', date:'2026-11-11', start:'09:00', end:'15:00', hours:6, rate:36.23, total:217.38, status:'Approved', source:'admin' },
-    { id:'ts_004', carer:'Hiromi Watanabe', client:'Yuki Tanaka', date:'2026-11-11', start:'14:00', end:'18:00', hours:4, rate:36.23, total:144.92, status:'Pending', source:'admin' },
-    { id:'ts_005', carer:'Daniel Park', client:'James OBrien', date:'2026-11-12', start:'10:00', end:'14:00', hours:4, rate:36.23, total:144.92, status:'Pending', source:'admin' }
+    { id:'ts_003', carer:'Yianna Kostopoulos', client:'Eleanor Papadopoulos', date:'2026-11-11', start:'09:00', end:'15:00', hours:6, rate:36.02, total:217.38, status:'Approved', source:'admin' },
+    { id:'ts_004', carer:'Hiromi Watanabe', client:'Yuki Tanaka', date:'2026-11-11', start:'14:00', end:'18:00', hours:4, rate:36.02, total:144.92, status:'Pending', source:'admin' },
+    { id:'ts_005', carer:'Daniel Park', client:'James OBrien', date:'2026-11-12', start:'10:00', end:'14:00', hours:4, rate:36.02, total:144.92, status:'Pending', source:'admin' }
   ];
   var ts = DB.get('gc_timesheets', seedTS);
   if (!ts.length) { ts = seedTS; DB.set('gc_timesheets', ts); }
@@ -4476,7 +4476,7 @@ function showPostShiftModal() {
     +'<div class="g2"><div class="fg"><label class="fl">Start Time</label><input class="fc" type="time" id="sb-start" value="09:00"></div>'
     +'<div class="fg"><label class="fl">End Time</label><input class="fc" type="time" id="sb-end" value="13:00"></div></div>'
     +'<div class="g2"><div class="fg"><label class="fl">Hours</label><input class="fc" type="number" id="sb-hours" value="4" step="0.5"></div>'
-    +'<div class="fg"><label class="fl">Rate ($/hr)</label><input class="fc" type="number" id="sb-rate" value="36.23" step="0.01"></div></div>'
+    +'<div class="fg"><label class="fl">Rate ($/hr)</label><input class="fc" type="number" id="sb-rate" value="36.02" step="0.01"></div></div>'
     +'<div class="fg"><label class="fl">Special Requirements</label><input class="fc" id="sb-req" placeholder="e.g. Greek-speaking, dementia care experience, female carer"></div>'
     +'</div>'
     +'<div class="modal-actions"><button class="btn btn-outline" onclick="closeModal()">Cancel</button>'
@@ -4492,7 +4492,7 @@ function postShift() {
     start:(document.getElementById('sb-start')||{}).value||'09:00',
     end:(document.getElementById('sb-end')||{}).value||'13:00',
     hours:parseFloat((document.getElementById('sb-hours')||{}).value)||4,
-    rate:parseFloat((document.getElementById('sb-rate')||{}).value)||36.23,
+    rate:parseFloat((document.getElementById('sb-rate')||{}).value)||36.02,
     urgency:(document.getElementById('sb-urgency')||{}).value||'Medium',
     requirements:(document.getElementById('sb-req')||{}).value||'',
     assigned:false, claims:[], postedAt:new Date().toISOString() });
