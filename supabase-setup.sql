@@ -7,10 +7,28 @@
 create extension if not exists "uuid-ossp";
 
 -- ============================================================
--- TABLES (all created first, in dependency order)
+-- DROP EXISTING TABLES (clean slate — cascade handles FKs)
+-- ============================================================
+drop table if exists audit_log cascade;
+drop table if exists app_data cascade;
+drop table if exists messages cascade;
+drop table if exists notifications cascade;
+drop table if exists invoices cascade;
+drop table if exists referrals cascade;
+drop table if exists service_requests cascade;
+drop table if exists compliance cascade;
+drop table if exists incidents cascade;
+drop table if exists shift_notes cascade;
+drop table if exists timesheets cascade;
+drop table if exists shifts cascade;
+drop table if exists clients cascade;
+drop table if exists carers cascade;
+
+-- ============================================================
+-- TABLES (all created fresh, in dependency order)
 -- ============================================================
 
-create table if not exists carers (
+create table carers (
   id uuid primary key default uuid_generate_v4(),
   first_name text not null,
   last_name text not null,
@@ -27,7 +45,7 @@ create table if not exists carers (
   updated_at timestamptz default now()
 );
 
-create table if not exists clients (
+create table clients (
   id uuid primary key default uuid_generate_v4(),
   first_name text not null,
   last_name text not null,
@@ -53,7 +71,7 @@ create table if not exists clients (
   updated_at timestamptz default now()
 );
 
-create table if not exists shifts (
+create table shifts (
   id uuid primary key default uuid_generate_v4(),
   carer_id uuid references carers(id) on delete set null,
   client_id uuid references clients(id) on delete cascade,
@@ -74,7 +92,7 @@ create table if not exists shifts (
   updated_at timestamptz default now()
 );
 
-create table if not exists timesheets (
+create table timesheets (
   id uuid primary key default uuid_generate_v4(),
   carer_id uuid references carers(id) on delete cascade,
   period_start date not null,
@@ -89,7 +107,7 @@ create table if not exists timesheets (
   created_at timestamptz default now()
 );
 
-create table if not exists shift_notes (
+create table shift_notes (
   id uuid primary key default uuid_generate_v4(),
   shift_id uuid references shifts(id) on delete cascade,
   carer_id uuid references carers(id),
@@ -103,7 +121,7 @@ create table if not exists shift_notes (
   created_at timestamptz default now()
 );
 
-create table if not exists incidents (
+create table incidents (
   id uuid primary key default uuid_generate_v4(),
   shift_id uuid references shifts(id),
   carer_id uuid references carers(id),
@@ -118,7 +136,7 @@ create table if not exists incidents (
   created_at timestamptz default now()
 );
 
-create table if not exists compliance (
+create table compliance (
   id uuid primary key default uuid_generate_v4(),
   carer_id uuid references carers(id) on delete cascade,
   document_type text not null,
@@ -135,7 +153,7 @@ create table if not exists compliance (
   updated_at timestamptz default now()
 );
 
-create table if not exists service_requests (
+create table service_requests (
   id uuid primary key default uuid_generate_v4(),
   client_id uuid references clients(id),
   request_type text not null,
@@ -149,7 +167,7 @@ create table if not exists service_requests (
   updated_at timestamptz default now()
 );
 
-create table if not exists referrals (
+create table referrals (
   id uuid primary key default uuid_generate_v4(),
   reference_number text unique default 'GC-' || to_char(now(),'YYYYMMDD') || '-' || floor(random()*9000+1000)::text,
   client_name text not null,
@@ -171,7 +189,7 @@ create table if not exists referrals (
   updated_at timestamptz default now()
 );
 
-create table if not exists invoices (
+create table invoices (
   id uuid primary key default uuid_generate_v4(),
   client_id uuid references clients(id),
   period_start date not null,
@@ -191,7 +209,7 @@ create table if not exists invoices (
   created_at timestamptz default now()
 );
 
-create table if not exists notifications (
+create table notifications (
   id uuid primary key default uuid_generate_v4(),
   recipient_email text,
   recipient_role text not null check (recipient_role in ('admin','carer','family','referral','all')),
@@ -202,7 +220,7 @@ create table if not exists notifications (
   created_at timestamptz default now()
 );
 
-create table if not exists messages (
+create table messages (
   id uuid primary key default uuid_generate_v4(),
   sender_role text not null check (sender_role in ('admin','carer','family','referral')),
   sender_id uuid,
@@ -214,7 +232,7 @@ create table if not exists messages (
   created_at timestamptz default now()
 );
 
-create table if not exists app_data (
+create table app_data (
   id uuid default gen_random_uuid() primary key,
   key text not null unique,
   value jsonb not null default '{}',
@@ -223,7 +241,7 @@ create table if not exists app_data (
   updated_at timestamptz default now()
 );
 
-create table if not exists audit_log (
+create table audit_log (
   id uuid default gen_random_uuid() primary key,
   user_email text,
   user_role text,
