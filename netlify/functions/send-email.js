@@ -1,6 +1,6 @@
 // Netlify Function: send-email
-// Called from portals to send transactional emails via SendGrid
-// SENDGRID_API_KEY set in Netlify → Site settings → Environment variables
+// Sends transactional emails via Resend (resend.com)
+// RESEND_API_KEY set in Netlify → Site settings → Environment variables
 
 const TEMPLATES = {
   carer_invite: (d) => ({
@@ -61,26 +61,33 @@ const TEMPLATES = {
   })
 };
 
+const SENDERS = {
+  carer_invite:            'Gigi Care <hello@gigicare.com.au>',
+  family_invite:           'Gigi Care <hello@gigicare.com.au>',
+  timesheet_approved:      'Gigi Care Roster <hello@gigicare.com.au>',
+  timesheet_rejected:      'Gigi Care Roster <hello@gigicare.com.au>',
+  service_request_actioned:'Gigi Care Family Portal <hello@gigicare.com.au>',
+  referral_submitted:      'Gigi Care Referrals <hello@gigicare.com.au>',
+  invoice:                 'Gigi Care Billing <hello@gigicare.com.au>'
+};
+
+const CORS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type'
+};
+
 exports.handler = async (event) => {
-  // Handle CORS preflight
   if (event.httpMethod === 'OPTIONS') {
-    return {
-      statusCode: 204,
-      headers: {
-        'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Methods': 'POST, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type'
-      },
-      body: ''
-    };
+    return { statusCode: 204, headers: CORS, body: '' };
   }
 
   if (event.httpMethod !== 'POST') {
     return { statusCode: 405, body: JSON.stringify({ error: 'Method not allowed' }) };
   }
 
-  const SENDGRID_API_KEY = process.env.SENDGRID_API_KEY;
-  if (!SENDGRID_API_KEY) {
+  const RESEND_API_KEY = process.env.RESEND_API_KEY;
+  if (!RESEND_API_KEY) {
     return { statusCode: 500, body: JSON.stringify({ error: 'Email service not configured' }) };
   }
 
@@ -103,7 +110,6 @@ exports.handler = async (event) => {
     return { statusCode: 400, body: JSON.stringify({ error: 'Invalid email address' }) };
   }
 
-  // If type + data were sent (portal pattern), generate subject & html from template
   if (type && !subject && TEMPLATES[type]) {
     const tpl = TEMPLATES[type](data || {});
     subject = tpl.subject;
@@ -115,49 +121,38 @@ exports.handler = async (event) => {
   }
 
   if (!html && !emailBody && data) {
-    html = Object.entries(data).map(([k, v]) => `<b>${k}</b>: ${v}`).join('<br>');
+    html = Object.entries(data).map(([k, v]) => '<b>' + k + '</b>: ' + v).join('<br>');
   }
 
-  const senders = {
-    carer_invite: { name: 'Gigi Care', email: 'hello@gigicare.com.au' },
-    family_invite: { name: 'Gigi Care', email: 'hello@gigicare.com.au' },
-    timesheet_approved: { name: 'Gigi Care Roster', email: 'hello@gigicare.com.au' },
-    timesheet_rejected: { name: 'Gigi Care Roster', email: 'hello@gigicare.com.au' },
-    service_request_actioned: { name: 'Gigi Care Family Portal', email: 'hello@gigicare.com.au' },
-    referral_submitted: { name: 'Gigi Care Referrals', email: 'hello@gigicare.com.au' },
-    invoice: { name: 'Gigi Care Billing', email: 'hello@gigicare.com.au' }
-  };
-
-  const sender = senders[type] || { name: 'Gigi Care', email: 'hello@gigicare.com.au' };
+  const from = SENDERS[type] || 'Gigi Care <hello@gigicare.com.au>';
 
   const payload = {
-    personalizations: [{ to: [{ email: to }] }],
-    from: { email: sender.email, name: sender.name },
+    from: from,
+    to: [to],
     subject: subject,
-    content: html
-      ? [{ type: 'text/html', value: html }]
-      : [{ type: 'text/plain', value: emailBody || '' }]
+    html: html || emailBody || ''
   };
 
   try {
-    const res = await fetch('https://api.sendgrid.com/v3/mail/send', {
+    const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
-        'Authorization': 'Bearer ' + SENDGRID_API_KEY,
+        'Authorization': 'Bearer ' + RESEND_API_KEY,
         'Content-Type': 'application/json'
       },
       body: JSON.stringify(payload)
     });
 
-    if (res.status === 202) {
+    if (res.ok) {
       return {
         statusCode: 200,
-        headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
+        headers: Object.assign({ 'Content-Type': 'application/json' }, CORS),
         body: JSON.stringify({ success: true })
       };
     }
+
     const errText = await res.text();
-    console.error('SendGrid error:', res.status, errText);
+    console.error('Resend error:', res.status, errText);
     return { statusCode: 502, body: JSON.stringify({ error: 'Email delivery failed' }) };
 
   } catch (err) {

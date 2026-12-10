@@ -1,6 +1,6 @@
 // Netlify Function: referral-notify
 // Emails admin team when a new referral is submitted from the referral portal
-// SENDGRID_API_KEY and ADMIN_NOTIFICATION_EMAIL set in Netlify env vars
+// RESEND_API_KEY and ADMIN_NOTIFICATION_EMAIL set in Netlify env vars
 
 function esc(str) {
   return String(str)
@@ -28,10 +28,10 @@ exports.handler = async (event) => {
     return { statusCode: 405, body: JSON.stringify({ error: 'Method not allowed' }) };
   }
 
-  const SENDGRID_API_KEY = process.env.SENDGRID_API_KEY;
+  const RESEND_API_KEY = process.env.RESEND_API_KEY;
   const ADMIN_EMAIL = process.env.ADMIN_NOTIFICATION_EMAIL || 'hello@gigicare.com.au';
 
-  if (!SENDGRID_API_KEY) {
+  if (!RESEND_API_KEY) {
     return { statusCode: 500, body: JSON.stringify({ error: 'Email service not configured' }) };
   }
 
@@ -89,24 +89,24 @@ exports.handler = async (event) => {
   ].join('');
 
   const payload = {
-    personalizations: [{ to: [{ email: ADMIN_EMAIL }] }],
-    from: { email: 'referrals@gigicare.com.au', name: 'Gigi Care Referral Portal' },
-    reply_to: { email: referrerEmail || 'referrals@gigicare.com.au' },
+    from: 'Gigi Care Referral Portal <referrals@gigicare.com.au>',
+    to: [ADMIN_EMAIL],
+    reply_to: referrerEmail || 'referrals@gigicare.com.au',
     subject: '[' + urgency.toUpperCase() + '] New Referral: ' + clientName,
-    content: [{ type: 'text/html', value: html }]
+    html: html
   };
 
   try {
-    const res = await fetch('https://api.sendgrid.com/v3/mail/send', {
+    const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
-        'Authorization': 'Bearer ' + SENDGRID_API_KEY,
+        'Authorization': 'Bearer ' + RESEND_API_KEY,
         'Content-Type': 'application/json'
       },
       body: JSON.stringify(payload)
     });
 
-    if (res.status === 202) {
+    if (res.ok) {
       return {
         statusCode: 200,
         headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
@@ -114,7 +114,7 @@ exports.handler = async (event) => {
       };
     }
     const errText = await res.text();
-    console.error('SendGrid error:', res.status, errText);
+    console.error('Resend error:', res.status, errText);
     return { statusCode: 502, body: JSON.stringify({ error: 'Email failed' }) };
 
   } catch (err) {
