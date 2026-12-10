@@ -1082,13 +1082,26 @@ submitReferral=function(){
     try{localStorage.setItem('gc_gc_admin_notifs',JSON.stringify(adminNotifs));}catch(e){}
   }
   pendingFiles=[];
-  sendEmail('referral_received', currentUser.email, {
+  sendEmail('referral_submitted', currentUser.email, {
     partnerName: currentUser.name,
     clientName: name,
-    careNeeds: service,
-    urgency: 'Standard',
-    refId: refId
+    service: service,
+    priority: 'Routine'
   });
+  fetch('/functions/referral-notify', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({
+      clientName: name,
+      presentingNeed: document.getElementById('rf-notes').value || service,
+      servicesRequested: [service],
+      urgency: 'Routine',
+      referrerName: currentUser.name,
+      referrerOrg: currentUser.org || '',
+      referrerPhone: currentUser.phone || '',
+      referrerEmail: currentUser.email
+    })
+  }).catch(function(){});
   showToast('Referral submitted! Confirmation email sent to '+currentUser.email+'.','success');
   setTimeout(function(){showView('pipeline');},1500);
 };
