@@ -1,0 +1,63 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+# Redirect /functions/* calls (used by portals) to Netlify Functions
+[[redirects]]
+  from = "/functions/send-email"
+  to = "/.netlify/functions/send-email"
+  status = 200
+
+[[redirects]]
+  from = "/functions/create-payment-intent"
+  to = "/.netlify/functions/create-payment-intent"
+  status = 200
+
+[[redirects]]
+  from = "/functions/referral-notify"
+  to = "/.netlify/functions/referral-notify"
+  status = 200
+
+[[redirects]]
+  from = "/functions/stripe-webhook"
+  to = "/.netlify/functions/stripe-webhook"
+  status = 200
+
+# Friendly portal URLs
+[[redirects]]
+  from = "/admin"
+  to = "/admin-portal.html"
+  status = 301
+
+[[redirects]]
+  from = "/carer"
+  to = "/carer-portal.html"
+  status = 301
+
+[[redirects]]
+  from = "/family"
+  to = "/family-portal.html"
+  status = 301
+
+[[redirects]]
+  from = "/referral"
+  to = "/referral-portal.html"
+  status = 301
+
+# Security headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(self)"
+    Cache-Control = "public, max-age=300"
+
+[[headers]]
+  for = "/.netlify/functions/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Access-Control-Allow-Methods = "GET, POST, OPTIONS"
+    Access-Control-Allow-Headers = "Content-Type, Authorization"

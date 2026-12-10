@@ -1,8 +1,7 @@
-// Cloudflare Pages Function: /functions/send-email
+// Netlify Function: send-email
 // Called from portals to send transactional emails via SendGrid
-// SENDGRID_API_KEY is set in Cloudflare Pages → Settings → Environment variables
+// SENDGRID_API_KEY set in Netlify → Site settings → Environment variables
 
-// Email templates keyed by type — portals send {type, to, data}
 const TEMPLATES = {
   carer_invite: (d) => ({
     subject: 'Welcome to Gigi Care — your carer portal login',
@@ -62,19 +61,34 @@ const TEMPLATES = {
   })
 };
 
-export async function onRequestPost(context) {
-  const { request, env } = context;
+exports.handler = async (event) => {
+  // Handle CORS preflight
+  if (event.httpMethod === 'OPTIONS') {
+    return {
+      statusCode: 204,
+      headers: {
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'POST, OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type'
+      },
+      body: ''
+    };
+  }
 
-  const SENDGRID_API_KEY = env.SENDGRID_API_KEY;
+  if (event.httpMethod !== 'POST') {
+    return { statusCode: 405, body: JSON.stringify({ error: 'Method not allowed' }) };
+  }
+
+  const SENDGRID_API_KEY = process.env.SENDGRID_API_KEY;
   if (!SENDGRID_API_KEY) {
-    return new Response(JSON.stringify({ error: 'Email service not configured' }), { status: 500 });
+    return { statusCode: 500, body: JSON.stringify({ error: 'Email service not configured' }) };
   }
 
   let body;
   try {
-    body = await request.json();
+    body = JSON.parse(event.body);
   } catch {
-    return new Response(JSON.stringify({ error: 'Invalid JSON' }), { status: 400 });
+    return { statusCode: 400, body: JSON.stringify({ error: 'Invalid JSON' }) };
   }
 
   const { type, to, data } = body;
@@ -82,12 +96,11 @@ export async function onRequestPost(context) {
   const emailBody = body.body;
 
   if (!to) {
-    return new Response(JSON.stringify({ error: 'Missing required field: to' }), { status: 400 });
+    return { statusCode: 400, body: JSON.stringify({ error: 'Missing required field: to' }) };
   }
 
-  // Basic email validation
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) {
-    return new Response(JSON.stringify({ error: 'Invalid email address' }), { status: 400 });
+    return { statusCode: 400, body: JSON.stringify({ error: 'Invalid email address' }) };
   }
 
   // If type + data were sent (portal pattern), generate subject & html from template
@@ -97,19 +110,14 @@ export async function onRequestPost(context) {
     html = tpl.html;
   }
 
-  // Fallback: if still no subject, build one from type
   if (!subject) {
-    subject = type
-      ? 'Gigi Care — ' + type.replace(/_/g, ' ')
-      : 'Message from Gigi Care';
+    subject = type ? 'Gigi Care — ' + type.replace(/_/g, ' ') : 'Message from Gigi Care';
   }
 
-  // If still no html and no body, build from data
   if (!html && !emailBody && data) {
     html = Object.entries(data).map(([k, v]) => `<b>${k}</b>: ${v}`).join('<br>');
   }
 
-  // Sender details by email type
   const senders = {
     carer_invite: { name: 'Gigi Care', email: 'hello@gigicare.com.au' },
     family_invite: { name: 'Gigi Care', email: 'hello@gigicare.com.au' },
@@ -142,26 +150,18 @@ export async function onRequestPost(context) {
     });
 
     if (res.status === 202) {
-      return new Response(JSON.stringify({ success: true }), { status: 200 });
+      return {
+        statusCode: 200,
+        headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
+        body: JSON.stringify({ success: true })
+      };
     }
     const errText = await res.text();
     console.error('SendGrid error:', res.status, errText);
-    return new Response(JSON.stringify({ error: 'Email delivery failed' }), { status: 502 });
+    return { statusCode: 502, body: JSON.stringify({ error: 'Email delivery failed' }) };
 
   } catch (err) {
     console.error('send-email error:', err.message);
-    return new Response(JSON.stringify({ error: 'Internal error' }), { status: 500 });
+    return { statusCode: 500, body: JSON.stringify({ error: 'Internal error' }) };
   }
-}
-
-// Handle CORS preflight
-export async function onRequestOptions() {
-  return new Response(null, {
-    status: 204,
-    headers: {
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type'
-    }
-  });
-}
+};

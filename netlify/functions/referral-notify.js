@@ -1,22 +1,45 @@
-// Cloudflare Pages Function: /functions/referral-notify
+// Netlify Function: referral-notify
 // Emails admin team when a new referral is submitted from the referral portal
-// SENDGRID_API_KEY and ADMIN_NOTIFICATION_EMAIL set in Cloudflare Pages env vars
+// SENDGRID_API_KEY and ADMIN_NOTIFICATION_EMAIL set in Netlify env vars
 
-export async function onRequestPost(context) {
-  const { request, env } = context;
+function esc(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
 
-  const SENDGRID_API_KEY = env.SENDGRID_API_KEY;
-  const ADMIN_EMAIL = env.ADMIN_NOTIFICATION_EMAIL || 'hello@gigicare.com.au';
+exports.handler = async (event) => {
+  // Handle CORS preflight
+  if (event.httpMethod === 'OPTIONS') {
+    return {
+      statusCode: 204,
+      headers: {
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'POST, OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type'
+      },
+      body: ''
+    };
+  }
+
+  if (event.httpMethod !== 'POST') {
+    return { statusCode: 405, body: JSON.stringify({ error: 'Method not allowed' }) };
+  }
+
+  const SENDGRID_API_KEY = process.env.SENDGRID_API_KEY;
+  const ADMIN_EMAIL = process.env.ADMIN_NOTIFICATION_EMAIL || 'hello@gigicare.com.au';
 
   if (!SENDGRID_API_KEY) {
-    return new Response(JSON.stringify({ error: 'Email service not configured' }), { status: 500 });
+    return { statusCode: 500, body: JSON.stringify({ error: 'Email service not configured' }) };
   }
 
   let body;
   try {
-    body = await request.json();
+    body = JSON.parse(event.body);
   } catch {
-    return new Response(JSON.stringify({ error: 'Invalid JSON' }), { status: 400 });
+    return { statusCode: 400, body: JSON.stringify({ error: 'Invalid JSON' }) };
   }
 
   const {
@@ -26,7 +49,7 @@ export async function onRequestPost(context) {
   } = body;
 
   if (!clientName || !referrerName || !urgency) {
-    return new Response(JSON.stringify({ error: 'Missing required referral fields' }), { status: 400 });
+    return { statusCode: 400, body: JSON.stringify({ error: 'Missing required referral fields' }) };
   }
 
   const urgencyColors = { Urgent: '#dc3545', Priority: '#fd7e14', Routine: '#28a745' };
@@ -84,33 +107,18 @@ export async function onRequestPost(context) {
     });
 
     if (res.status === 202) {
-      return new Response(JSON.stringify({ success: true }), { status: 200 });
+      return {
+        statusCode: 200,
+        headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
+        body: JSON.stringify({ success: true })
+      };
     }
     const errText = await res.text();
     console.error('SendGrid error:', res.status, errText);
-    return new Response(JSON.stringify({ error: 'Email failed' }), { status: 502 });
+    return { statusCode: 502, body: JSON.stringify({ error: 'Email failed' }) };
 
   } catch (err) {
     console.error('referral-notify error:', err.message);
-    return new Response(JSON.stringify({ error: 'Internal error' }), { status: 500 });
+    return { statusCode: 500, body: JSON.stringify({ error: 'Internal error' }) };
   }
-}
-
-export async function onRequestOptions() {
-  return new Response(null, {
-    status: 204,
-    headers: {
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type'
-    }
-  });
-}
-
-function esc(str) {
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
+};

@@ -1,28 +1,32 @@
-// Cloudflare Pages Function: /functions/stripe-webhook
+// Netlify Function: stripe-webhook
 // Receives Stripe payment events and updates Supabase records
 // Configure webhook in Stripe Dashboard → Developers → Webhooks
-// Endpoint URL: https://gigicare.com.au/functions/stripe-webhook
+// Endpoint URL: https://gigicare.com.au/.netlify/functions/stripe-webhook
 // Events: payment_intent.succeeded, payment_intent.payment_failed
 
-export async function onRequestPost(context) {
-  const { request, env } = context;
+const crypto = require('crypto');
 
-  const STRIPE_WEBHOOK_SECRET = env.STRIPE_WEBHOOK_SECRET;
-  const SUPABASE_URL = env.SUPABASE_URL;
-  const SUPABASE_SERVICE_KEY = env.SUPABASE_SERVICE_KEY;
+exports.handler = async (event) => {
+  if (event.httpMethod !== 'POST') {
+    return { statusCode: 405, body: 'Method not allowed' };
+  }
+
+  const STRIPE_WEBHOOK_SECRET = process.env.STRIPE_WEBHOOK_SECRET;
+  const SUPABASE_URL = process.env.SUPABASE_URL;
+  const SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_KEY;
 
   if (!SUPABASE_URL || !SUPABASE_SERVICE_KEY) {
     console.error('Missing Supabase env vars');
-    return new Response('Server configuration error', { status: 500 });
+    return { statusCode: 500, body: 'Server configuration error' };
   }
 
-  const rawBody = await request.text();
+  const rawBody = event.body;
 
-  // Verify Stripe signature using Web Crypto API (Cloudflare Workers runtime)
+  // Verify Stripe signature
   if (STRIPE_WEBHOOK_SECRET) {
-    const sig = request.headers.get('stripe-signature');
+    const sig = event.headers['stripe-signature'];
     if (!sig) {
-      return new Response('Missing stripe-signature header', { status: 400 });
+      return { statusCode: 400, body: 'Missing stripe-signature header' };
     }
 
     const parts = {};
@@ -36,26 +40,18 @@ export async function onRequestPost(context) {
 
     // 5-minute timestamp tolerance
     if (Math.abs(Date.now() / 1000 - parseInt(timestamp)) > 300) {
-      return new Response('Webhook timestamp too old', { status: 400 });
+      return { statusCode: 400, body: 'Webhook timestamp too old' };
     }
 
-    // HMAC-SHA256 verification using Web Crypto
-    const encoder = new TextEncoder();
-    const keyMaterial = await crypto.subtle.importKey(
-      'raw',
-      encoder.encode(STRIPE_WEBHOOK_SECRET),
-      { name: 'HMAC', hash: 'SHA-256' },
-      false,
-      ['sign']
-    );
+    // HMAC-SHA256 verification using Node.js crypto
     const signedPayload = timestamp + '.' + rawBody;
-    const sigBuffer = await crypto.subtle.sign('HMAC', keyMaterial, encoder.encode(signedPayload));
-    const expectedSig = Array.from(new Uint8Array(sigBuffer))
-      .map(b => b.toString(16).padStart(2, '0'))
-      .join('');
+    const expectedSig = crypto
+      .createHmac('sha256', STRIPE_WEBHOOK_SECRET)
+      .update(signedPayload)
+      .digest('hex');
 
     if (receivedSig !== expectedSig) {
-      return new Response('Invalid stripe signature', { status: 400 });
+      return { statusCode: 400, body: 'Invalid stripe signature' };
     }
   }
 
@@ -63,7 +59,7 @@ export async function onRequestPost(context) {
   try {
     stripeEvent = JSON.parse(rawBody);
   } catch {
-    return new Response('Invalid JSON', { status: 400 });
+    return { statusCode: 400, body: 'Invalid JSON' };
   }
 
   const intent = stripeEvent.data?.object;
@@ -130,5 +126,5 @@ export async function onRequestPost(context) {
   }
 
   // Always return 200 — Stripe retries until it gets 2xx
-  return new Response(JSON.stringify({ received: true }), { status: 200 });
-}
+  return { statusCode: 200, body: JSON.stringify({ received: true }) };
+};
