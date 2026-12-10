@@ -1,7 +1,7 @@
 // Netlify Function: stripe-webhook
 // Receives Stripe payment events and updates Supabase records
 // Configure webhook in Stripe Dashboard → Developers → Webhooks
-// Endpoint URL: https://gigicare.com.au/.netlify/functions/stripe-webhook
+// Endpoint URL: https://your-netlify-site.netlify.app/.netlify/functions/stripe-webhook (update to custom domain once connected)
 // Events: payment_intent.succeeded, payment_intent.payment_failed
 
 const crypto = require('crypto');
