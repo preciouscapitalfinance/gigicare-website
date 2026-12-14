@@ -20,20 +20,10 @@ drop view if exists v_carer_compliance_status cascade;
 drop view if exists v_weekly_revenue cascade;
 drop view if exists v_invoice_aging cascade;
 
--- Drop trigger + functions
+-- Drop trigger on auth.users (can't be dropped via CASCADE on our tables)
 drop trigger if exists on_auth_user_created on auth.users;
-drop trigger if exists trg_clients_updated on clients;
-drop trigger if exists trg_carers_updated on carers;
-drop trigger if exists trg_shifts_updated on shifts;
-drop trigger if exists trg_invoices_updated on invoices;
-drop trigger if exists trg_incidents_updated on incidents;
-drop trigger if exists trg_complaints_updated on complaints;
-drop trigger if exists trg_service_requests_updated on service_requests;
-drop trigger if exists trg_enquiries_updated on enquiries;
-drop trigger if exists trg_legal_documents_updated on legal_documents;
-drop trigger if exists trg_compliance_updated on compliance;
-drop trigger if exists trg_carer_cert_check on carers;
 
+-- Drop functions (CASCADE removes any dependent triggers on tables we're about to drop)
 drop function if exists handle_new_user() cascade;
 drop function if exists update_updated_at() cascade;
 drop function if exists check_carer_cert_expiry() cascade;
