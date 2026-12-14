@@ -1,6 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /admin-portal.html
+Disallow: /owner-portal.html
+Disallow: /client-portal.html
 Disallow: /carer-portal.html
 Disallow: /family-portal.html
 Disallow: /referral-portal.html

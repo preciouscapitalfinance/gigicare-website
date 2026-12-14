@@ -1237,7 +1237,7 @@ html.txt-xl { font-size: 125%; }
       <span class="eyebrow">Funding</span>
       <h2 style="margin-top:12px">How you can pay</h2>
       <p class="lede" style="margin-top:14px">Gigi Care currently provides private, self-funded care. Regular care is invoiced fortnightly in advance for your scheduled visits, and live-in care weekly in advance. Pay by direct debit or bank transfer at no cost, or by card with a small surcharge that covers our card fees.</p>
-      <p class="muted" style="margin-top:14px">Already receiving government-funded support through another provider? We can add private hours alongside it, for example weekends or extra companionship. Ask us how this works for your situation.</p>
+      <p class="muted" style="margin-top:14px">No referrals needed. No waitlists. No paperwork. Simply call or enquire online and we can begin within 24 hours. Private care on your terms.</p>
     </div>
     <div class="card" style="background:var(--lilac);border-color:transparent">
       <h3>Before your home visit</h3>
@@ -1290,7 +1290,7 @@ html.txt-xl { font-size: 125%; }
     </div>
     <ol class="road">
       <li class="now"><small>Now</small><b>Private in-home care</b><span>Self-funded personal care, domestic help, transport, companionship and respite.</span></li>
-      <li><small>Next</small><b>Becoming a registered aged care provider</b><span>Our goal is to apply for registration with the Aged Care Quality and Safety Commission so clients can use government-funded Support at Home budgets with us.</span></li>
+      <li><small>Next</small><b>Expanding our private care services</b><span>Growing our team of skilled carers, expanding to more suburbs and regions, and deepening our specialist care offerings.</span></li>
       <li><small>Future</small><b>Our own aged care home</b><span>A small, homely residence built on the same values as our home care.</span></li>
     </ol>
   </div></section>
@@ -1732,7 +1732,7 @@ html.txt-xl { font-size: 125%; }
       </div>
       <div><h4>Explore</h4><ul><li><a href="#home">Home</a></li><li><a href="#services">Services</a></li><li><a href="#packages">Packages</a></li><li><a href="#getting-started">Getting started</a></li><li><a href="#plan">Care plan builder</a></li><li><a href="#areas">Areas</a></li><li><a href="#about">About us</a></li></ul></div>
       <div><h4>Help</h4><ul><li><a href="#faq">FAQ</a></li><li><a href="#careers">Careers</a></li><li><a href="#privacy">Privacy policy</a></li><li><a href="#policies">Feedback and complaints</a></li><li><a href="#terms">Terms of service</a></li><li><a href="#contact">Contact</a></li></ul></div>
-      <div><h4>Log in</h4><ul><li><a href="#client-portal">Client portal</a></li><li><a href="#carer-portal">Carer portal</a></li><li><a href="#referral-portal">Referral portal</a></li><li><a href="#admin-portal">Admin portal</a></li></ul></div>
+      <div><h4>Log in</h4><ul><li><a href="/family-portal.html">Family portal</a></li><li><a href="/carer-portal.html">Carer portal</a></li><li><a href="/referral-portal.html">Referral portal</a></li><li><a href="/client-portal.html">Client portal</a></li><li><a href="/admin-portal.html" style="font-size:.8em;opacity:.6">Staff admin</a></li><li><a href="/owner-portal.html" style="font-size:.8em;opacity:.6">Owner portal</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="tel:+61359109999" class="ph" style="color:inherit;text-decoration:none">(03) 5910 9999</a></li><li><a href="mailto:hello@gigicare.com.au">hello@gigicare.com.au</a></li><li>Office Mon to Fri, 8am to 6pm</li><li>Urgent support for clients 7 days</li><li>Melbourne, Victoria</li></ul></div>
     </div>
     <div class="fbottom">
@@ -1743,6 +1743,31 @@ html.txt-xl { font-size: 125%; }
   </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
+<script>
+var _sb = null;
+try {
+  _sb = supabase.createClient(
+    'https://mcasfdvxuzcecfahjrym.supabase.co',
+    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1jYXNmZHZ4dXpjZWNmYWhqcnltIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ0MDAwNTYsImV4cCI6MjEwOTk3NjA1Nn0.IbeaKEB_R4z_7IbsaX2puyyhwjaFKpdZ5qVVwxAcM-c'
+  );
+} catch(e) {}
+
+function saveEnquiry(data) {
+  if (!_sb) return;
+  try {
+    _sb.from('enquiries').insert([{
+      name: data['e-name'] || data['name'] || '',
+      phone: data['e-phone'] || data['phone'] || '',
+      email: data['e-email'] || data['email'] || '',
+      suburb: data['e-suburb'] || data['suburb'] || '',
+      message: data['e-message'] || data['message'] || '',
+      source: 'website',
+      status: 'new'
+    }]).then(function(){});
+  } catch(e) {}
+}
+</script>
 <script>
 (function () {
   var pages = Array.prototype.slice.call(document.querySelectorAll('[data-page]'));
@@ -1802,6 +1827,7 @@ html.txt-xl { font-size: 125%; }
       if (/^https?:$/.test(location.protocol)) {
         var fd = new FormData(f);
         var data = {}; fd.forEach(function(v,k){ data[k]=v; });
+        if (f.name !== 'careers') { saveEnquiry(data); }
         fetch('/functions/send-email', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ to: 'hello@gigicare.com.au', subject: f.name === 'careers' ? 'New carer expression of interest' : 'New care enquiry from website', html: Object.keys(data).map(function(k){ return '<b>'+k+'</b>: '+data[k]; }).join('<br>') }) })
           .then(function (r) { if (!r.ok) throw new Error(r.status); done(); })
           .catch(function () { err.textContent = 'Sorry, that didn\'t send. Please email us at hello@gigicare.com.au or call the office.'; err.hidden = false; });

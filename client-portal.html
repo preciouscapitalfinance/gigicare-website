@@ -1,0 +1,1213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gigi Care">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#3f1d3d">
+<title>Gigi Care — My Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/supabase-js/2.39.0/supabase.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --plum:#3f1d3d;--plum-dark:#2a1228;--plum-light:#5a2d58;
+  --gold:#b8955a;--gold-light:#d4b07a;--gold-pale:#fdf6ec;
+  --ivory:#fbf8f2;--white:#ffffff;--surface:#f4f0eb;
+  --fg:#1e0e1d;--fg-mid:#5a4a58;--fg-muted:#9a8898;
+  --border:#e8dfe6;
+  --success:#2d7a4a;--danger:#c0392b;--warn:#c47a1a;
+  --morning:#f5a623;--midday:#1a6ea8;--evening:#7a4878;
+  --rs:20px;--serif:'Bodoni Moda',serif;
+  color-scheme:light;
+}
+html{height:100%}
+body{
+  font-family:'Nunito Sans',sans-serif;
+  font-size:18px;
+  background:var(--ivory);
+  color:var(--fg);
+  line-height:1.6;
+  height:100%;
+  overflow:hidden;
+}
+h1,h2,h3,.serif{font-family:'Bodoni Moda',serif}
+button{cursor:pointer;font-family:'Nunito Sans',sans-serif;font-size:18px;border:none;min-height:56px}
+input{font-family:'Nunito Sans',sans-serif;font-size:18px}
+img{max-width:100%}
+
+/* LOGIN */
+#login{
+  position:fixed;inset:0;
+  background:linear-gradient(160deg,var(--plum) 0%,var(--plum-light) 100%);
+  display:flex;align-items:center;justify-content:center;
+  z-index:999;padding:max(24px,env(safe-area-inset-left,0px));
+}
+.login-card{
+  background:var(--white);border-radius:28px;
+  padding:40px 32px;width:100%;max-width:440px;
+  box-shadow:0 32px 80px rgba(0,0,0,.28);
+  text-align:center;
+}
+.login-logo{
+  width:80px;height:80px;border-radius:50%;
+  background:var(--plum);display:flex;align-items:center;justify-content:center;
+  margin:0 auto 20px;
+  font-family:var(--serif);font-size:36px;color:var(--gold);font-weight:600;
+}
+.login-title{font-family:var(--serif);font-size:28px;color:var(--plum);margin-bottom:6px}
+.login-sub{font-size:16px;color:var(--fg-muted);margin-bottom:28px}
+.login-err{background:#fce8e8;color:#8a1818;border-radius:12px;padding:12px 16px;font-size:16px;margin-bottom:16px;display:none;text-align:left}
+.login-label{display:block;text-align:left;font-weight:700;color:var(--fg-mid);margin-bottom:6px;font-size:16px}
+.login-input{
+  width:100%;height:60px;border:2px solid var(--border);border-radius:14px;
+  padding:0 18px;font-size:18px;color:var(--fg);background:var(--white);
+  transition:border-color .2s;margin-bottom:16px;
+  -webkit-appearance:none;appearance:none;
+}
+.login-input:focus{outline:none;border-color:var(--plum)}
+.login-btn{
+  width:100%;height:64px;border-radius:16px;
+  background:var(--plum);color:var(--white);
+  font-size:20px;font-weight:800;letter-spacing:.5px;
+  transition:background .2s;margin-top:4px;
+}
+.login-btn:hover{background:var(--plum-light)}
+.login-btn:disabled{opacity:.6;cursor:not-allowed}
+.login-help{margin-top:20px;font-size:16px;color:var(--fg-muted)}
+.login-help a{color:var(--plum);font-weight:700;text-decoration:none}
+
+/* APP SHELL */
+#app{display:none;height:100dvh;flex-direction:column;overflow:hidden}
+#app.visible{display:flex}
+
+/* TOP BAR */
+.topbar{
+  background:var(--white);border-bottom:2px solid var(--border);
+  padding:16px 20px;padding-top:max(16px,calc(env(safe-area-inset-top,0px) + 10px));
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;
+}
+.topbar-logo{font-family:var(--serif);font-size:20px;color:var(--plum)}
+.topbar-logo em{font-style:italic;color:var(--gold)}
+.topbar-user{font-size:16px;color:var(--fg-mid);font-weight:700}
+.logout-btn{
+  background:none;border:none;color:var(--fg-muted);
+  font-size:14px;cursor:pointer;padding:8px 12px;min-height:40px;
+  border-radius:8px;
+}
+.logout-btn:hover{background:var(--border);color:var(--fg)}
+
+/* CONTENT */
+.content{
+  flex:1;overflow-y:auto;overflow-x:hidden;
+  padding:24px 20px;
+  padding-bottom:calc(90px + env(safe-area-inset-bottom,0px));
+  padding-left:max(20px,env(safe-area-inset-left,0px));
+  padding-right:max(20px,env(safe-area-inset-right,0px));
+}
+
+/* BOTTOM NAV */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;
+  background:var(--white);border-top:2px solid var(--border);
+  display:flex;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  z-index:100;flex-shrink:0;
+}
+.bnav-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:10px 4px;min-height:70px;background:none;border:none;
+  color:var(--fg-muted);font-size:12px;font-weight:700;
+  letter-spacing:.3px;text-transform:uppercase;cursor:pointer;
+  transition:color .15s;gap:4px;
+}
+.bnav-item.active{color:var(--plum)}
+.bnav-icon{font-size:24px;line-height:1}
+.bnav-item.active .bnav-icon{filter:none}
+
+/* SECTION */
+.section{display:none}
+.section.active{display:block}
+
+/* PAGE HEADER */
+.page-title{font-family:var(--serif);font-size:28px;color:var(--plum);margin-bottom:4px}
+.page-sub{font-size:16px;color:var(--fg-muted);margin-bottom:24px}
+
+/* DATE DISPLAY */
+.today-date{
+  font-family:var(--serif);font-size:22px;color:var(--gold);
+  font-weight:600;margin-bottom:20px;
+  background:var(--gold-pale);border-radius:16px;
+  padding:14px 20px;text-align:center;
+}
+
+/* VISIT CARD */
+.visit-card{
+  background:var(--white);border-radius:var(--rs);
+  border:2px solid var(--border);padding:24px;
+  margin-bottom:16px;
+  box-shadow:0 2px 12px rgba(63,29,61,.06);
+}
+.visit-time{font-size:28px;font-weight:800;color:var(--plum);margin-bottom:4px}
+.visit-duration{font-size:16px;color:var(--fg-muted);margin-bottom:12px}
+.visit-carer-row{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.carer-avatar{
+  width:56px;height:56px;border-radius:50%;
+  background:var(--plum);color:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:22px;font-weight:700;
+  flex-shrink:0;
+}
+.visit-carer-name{font-size:20px;font-weight:800;color:var(--fg)}
+.visit-type{
+  display:inline-block;background:var(--gold-pale);color:var(--gold);
+  border:1px solid var(--gold-light);border-radius:20px;
+  padding:6px 16px;font-size:16px;font-weight:700;
+}
+.status-pill{
+  display:inline-block;border-radius:20px;padding:6px 16px;
+  font-size:15px;font-weight:700;margin-left:8px;
+}
+.status-scheduled{background:#e8f4fd;color:#1a6ea8}
+.status-inprogress{background:#fff8e8;color:#c47a1a}
+.status-completed{background:#e8f5ec;color:#2d7a4a}
+
+/* FREE DAY */
+.free-day{
+  text-align:center;padding:48px 24px;
+  background:var(--white);border-radius:var(--rs);border:2px solid var(--border);
+}
+.free-day-emoji{font-size:64px;margin-bottom:16px}
+.free-day-msg{font-family:var(--serif);font-size:24px;color:var(--plum);margin-bottom:8px}
+.free-day-sub{font-size:17px;color:var(--fg-muted)}
+
+/* CARER PROFILE */
+.carer-profile-card{
+  background:var(--white);border-radius:var(--rs);
+  border:2px solid var(--border);padding:32px;
+  text-align:center;margin-bottom:20px;
+}
+.carer-avatar-lg{
+  width:100px;height:100px;border-radius:50%;
+  background:var(--plum);color:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:40px;font-weight:700;
+  margin:0 auto 16px;
+}
+.carer-name-lg{font-family:var(--serif);font-size:26px;color:var(--plum);margin-bottom:4px}
+.carer-quals{font-size:16px;color:var(--fg-muted);margin-bottom:12px}
+.carer-bio{font-size:17px;color:var(--fg);line-height:1.7;margin-bottom:20px;font-style:italic}
+.carer-langs{font-size:16px;color:var(--gold);font-weight:700}
+
+/* HELP BUTTONS */
+.help-btn{
+  display:block;width:100%;min-height:80px;border-radius:18px;
+  font-size:20px;font-weight:800;text-align:center;
+  margin-bottom:16px;padding:0 24px;
+  transition:opacity .15s;text-decoration:none;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+}
+.help-btn-plum{background:var(--plum);color:var(--white);border:none}
+.help-btn-gold{background:var(--gold);color:var(--white);border:none}
+.help-btn-red{background:var(--danger);color:var(--white);border:none}
+.help-btn:hover{opacity:.88}
+.sos-instructions{
+  background:#fff0f0;border:2px solid #f8b4b4;border-radius:16px;
+  padding:20px;margin-top:12px;font-size:17px;line-height:1.7;
+  color:var(--fg);display:none;
+}
+.sos-instructions.show{display:block}
+
+/* MEDICATION CARDS */
+.med-card{
+  background:var(--white);border-radius:var(--rs);
+  border-left:6px solid var(--plum);border:2px solid var(--border);
+  border-left-width:6px;padding:20px 24px;margin-bottom:14px;
+  display:flex;align-items:center;gap:16px;
+}
+.med-card.morning{border-left-color:var(--morning)}
+.med-card.midday{border-left-color:var(--midday)}
+.med-card.evening{border-left-color:var(--evening)}
+.med-check{
+  width:44px;height:44px;border-radius:12px;border:3px solid var(--border);
+  background:var(--white);cursor:pointer;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;transition:all .2s;
+}
+.med-check.checked{background:var(--success);border-color:var(--success);color:var(--white)}
+.med-info{flex:1}
+.med-name{font-size:20px;font-weight:800;color:var(--fg)}
+.med-detail{font-size:16px;color:var(--fg-muted)}
+.med-time-badge{
+  font-size:14px;font-weight:700;padding:4px 12px;border-radius:20px;
+}
+.morning .med-time-badge{background:#fff3d6;color:#996f00}
+.midday .med-time-badge{background:#dbeeff;color:#0d4f82}
+.evening .med-time-badge{background:#f0e8f5;color:#5a2d7a}
+
+/* MEAL CARDS */
+.meal-card{
+  background:var(--white);border-radius:var(--rs);
+  border:2px solid var(--border);padding:20px 24px;margin-bottom:14px;
+}
+.meal-time-label{
+  font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;
+  color:var(--gold);margin-bottom:6px;
+}
+.meal-name{font-size:20px;font-weight:800;color:var(--fg);margin-bottom:4px}
+.meal-desc{font-size:16px;color:var(--fg-muted)}
+
+/* PHOTOS */
+.photos-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.photo-card{background:var(--white);border-radius:16px;overflow:hidden;border:2px solid var(--border)}
+.photo-card img{width:100%;height:160px;object-fit:cover;display:block}
+.photo-caption{padding:12px 14px}
+.photo-caption-text{font-size:15px;color:var(--fg);font-weight:600}
+.photo-caption-date{font-size:13px;color:var(--fg-muted)}
+.empty-photos{text-align:center;padding:48px 24px;color:var(--fg-muted)}
+
+/* MUSIC */
+.music-card{
+  background:var(--white);border-radius:var(--rs);
+  border:2px solid var(--border);padding:20px 24px;margin-bottom:14px;
+  display:flex;align-items:center;gap:16px;text-decoration:none;
+  transition:border-color .15s;
+}
+.music-card:hover{border-color:var(--gold)}
+.music-icon{
+  width:56px;height:56px;border-radius:50%;
+  background:var(--gold-pale);color:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;flex-shrink:0;
+}
+.music-title{font-size:20px;font-weight:800;color:var(--fg);margin-bottom:2px}
+.music-desc{font-size:15px;color:var(--fg-muted)}
+.music-note{
+  background:var(--gold-pale);border:1px solid #e8d4a0;border-radius:14px;
+  padding:14px 18px;font-size:16px;color:var(--fg-mid);margin-top:4px;
+}
+
+/* GAMES */
+.game-card{
+  background:var(--white);border-radius:var(--rs);
+  border:2px solid var(--border);padding:24px;margin-bottom:16px;
+}
+.game-title{font-family:var(--serif);font-size:22px;color:var(--plum);margin-bottom:6px}
+.game-desc{font-size:16px;color:var(--fg-muted);margin-bottom:16px}
+.play-btn{
+  width:100%;height:60px;border-radius:14px;
+  background:var(--plum);color:var(--white);
+  font-size:18px;font-weight:800;cursor:pointer;
+  transition:background .2s;
+}
+.play-btn:hover{background:var(--plum-light)}
+
+/* MEMORY GAME */
+.memory-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+  margin:16px 0;
+}
+.mem-card{
+  aspect-ratio:1;border-radius:12px;background:var(--plum);
+  border:none;cursor:pointer;font-size:22px;
+  color:transparent;transition:all .3s;
+  display:flex;align-items:center;justify-content:center;
+}
+.mem-card.flipped,.mem-card.matched{color:var(--white);background:var(--plum-light)}
+.mem-card.matched{background:var(--success);cursor:default}
+.game-score{font-size:20px;font-weight:800;color:var(--plum);text-align:center;margin:12px 0}
+.game-msg{font-size:18px;color:var(--success);text-align:center;font-weight:700;padding:8px}
+
+/* WORD PUZZLE */
+.word-scramble{
+  font-family:var(--serif);font-size:36px;color:var(--plum);
+  text-align:center;letter-spacing:8px;margin:16px 0;
+  background:var(--gold-pale);border-radius:16px;padding:16px;
+}
+.word-input{
+  width:100%;height:60px;border:2px solid var(--border);border-radius:14px;
+  padding:0 20px;font-size:22px;text-align:center;text-transform:uppercase;
+  letter-spacing:4px;color:var(--fg);margin-bottom:12px;
+  -webkit-appearance:none;appearance:none;
+}
+.word-input:focus{outline:none;border-color:var(--plum)}
+.check-word-btn{
+  width:100%;height:56px;border-radius:14px;
+  background:var(--gold);color:var(--white);
+  font-size:18px;font-weight:800;cursor:pointer;
+  transition:background .2s;
+}
+.check-word-btn:hover{background:var(--gold-light)}
+
+/* TRIVIA */
+.trivia-q{font-size:19px;font-weight:700;color:var(--fg);margin-bottom:16px}
+.trivia-opt{
+  display:block;width:100%;min-height:60px;border-radius:14px;
+  border:2px solid var(--border);background:var(--white);
+  font-size:17px;font-weight:600;text-align:left;padding:0 20px;
+  margin-bottom:10px;cursor:pointer;transition:all .15s;color:var(--fg);
+}
+.trivia-opt:hover{border-color:var(--gold);background:var(--gold-pale)}
+.trivia-opt.correct{border-color:var(--success);background:#e8f5ec;color:var(--success)}
+.trivia-opt.wrong{border-color:var(--danger);background:#fce8e8;color:var(--danger)}
+.trivia-progress{font-size:16px;color:var(--fg-muted);margin-bottom:12px;text-align:right}
+
+/* MORE MENU */
+.more-menu{background:var(--white);border-radius:var(--rs);border:2px solid var(--border);overflow:hidden}
+.more-item{
+  display:flex;align-items:center;gap:14px;padding:20px 24px;
+  border-bottom:1px solid var(--border);cursor:pointer;
+  transition:background .15s;font-size:18px;font-weight:700;color:var(--fg);
+  background:none;border-left:none;border-right:none;border-top:none;
+  text-align:left;width:100%;min-height:68px;
+}
+.more-item:last-child{border-bottom:none}
+.more-item:hover{background:var(--ivory)}
+.more-item-icon{
+  width:44px;height:44px;border-radius:12px;background:var(--gold-pale);
+  color:var(--gold);display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;
+}
+
+/* TOAST */
+#toast{
+  position:fixed;bottom:calc(80px + env(safe-area-inset-bottom,0px));
+  left:50%;transform:translateX(-50%);
+  background:rgba(30,14,29,.92);color:#fff;
+  padding:14px 24px;border-radius:50px;font-size:17px;font-weight:700;
+  pointer-events:none;opacity:0;transition:opacity .3s;z-index:9999;
+  white-space:nowrap;
+}
+#toast.show{opacity:1}
+
+/* LOADING */
+.loading{text-align:center;padding:48px;color:var(--fg-muted);font-size:18px}
+
+/* BACK BTN */
+.back-btn{
+  display:flex;align-items:center;gap:8px;
+  background:none;border:none;color:var(--plum);
+  font-size:17px;font-weight:700;cursor:pointer;
+  margin-bottom:20px;padding:8px 0;min-height:44px;
+}
+
+/* RESPONSIVE */
+@media(min-width:600px){
+  .login-card{padding:52px 48px}
+  .photos-grid{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="login-card">
+    <div class="login-logo">G</div>
+    <h1 class="login-title">Welcome to Gigi Care</h1>
+    <p class="login-sub">Your personal care portal</p>
+    <div class="login-err" id="login-err"></div>
+    <label class="login-label" for="li-email">Email Address</label>
+    <input class="login-input" type="email" id="li-email" placeholder="your@email.com" autocomplete="email">
+    <label class="login-label" for="li-pass">Password</label>
+    <input class="login-input" type="password" id="li-pass" placeholder="Your password" autocomplete="current-password">
+    <button class="login-btn" id="li-btn" onclick="doLogin()">Sign In</button>
+    <p class="login-help">Need help signing in?<br><a href="tel:0359109999">Call us: (03) 5910 9999</a></p>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="topbar">
+    <div class="topbar-logo">Gigi <em>Care</em></div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span class="topbar-user" id="user-name"></span>
+      <button class="logout-btn" onclick="doLogout()">Sign Out</button>
+    </div>
+  </div>
+
+  <div class="content" id="content">
+    <!-- TODAY -->
+    <div class="section active" id="sec-myday">
+      <div id="today-content"><div class="loading">Loading your day...</div></div>
+    </div>
+
+    <!-- MY CARER -->
+    <div class="section" id="sec-mycarer">
+      <p class="page-title">My Carer</p>
+      <p class="page-sub">The person coming to care for you</p>
+      <div id="carer-content"><div class="loading">Loading...</div></div>
+    </div>
+
+    <!-- HELP -->
+    <div class="section" id="sec-help">
+      <p class="page-title">Get Help</p>
+      <p class="page-sub">We are always here for you</p>
+      <a href="tel:0359109999" class="help-btn help-btn-plum">
+        <span style="font-size:28px">&#9742;</span> Call the Office
+      </a>
+      <button class="help-btn help-btn-gold" onclick="messageFamily()">
+        <span style="font-size:28px">&#9993;</span> Message My Family
+      </button>
+      <button class="help-btn help-btn-red" onclick="showSOS()">
+        <span style="font-size:28px">&#9888;</span> SOS &#8212; I Need Help Now
+      </button>
+      <div class="sos-instructions" id="sos-instructions">
+        <strong style="font-size:20px;color:var(--danger)">Emergency Instructions:</strong>
+        <ol style="margin:12px 0 0 20px;line-height:2">
+          <li>Stay calm. Help is coming.</li>
+          <li>Call <strong>000</strong> for ambulance, fire or police.</li>
+          <li>Stay on the line with the operator.</li>
+          <li>Your address: <span id="sos-address" style="font-weight:700">loading...</span></li>
+        </ol>
+        <div style="margin-top:16px;text-align:center">
+          <a href="tel:000" class="help-btn help-btn-red" style="font-size:24px;text-decoration:none;display:flex;align-items:center;justify-content:center">
+            Call 000 Now
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEDICATIONS -->
+    <div class="section" id="sec-mymeds">
+      <p class="page-title">My Medications</p>
+      <p class="page-sub">Today's medication schedule</p>
+      <div id="meds-content"><div class="loading">Loading...</div></div>
+    </div>
+
+    <!-- MEALS -->
+    <div class="section" id="sec-mymeals">
+      <p class="page-title">My Meals</p>
+      <p class="page-sub">Today's meal plan</p>
+      <div id="meals-content"><div class="loading">Loading...</div></div>
+    </div>
+
+    <!-- PHOTOS -->
+    <div class="section" id="sec-myphotos">
+      <p class="page-title">My Photos</p>
+      <p class="page-sub">Happy moments shared by your carers and family</p>
+      <div id="photos-content"><div class="loading">Loading...</div></div>
+    </div>
+
+    <!-- MUSIC -->
+    <div class="section" id="sec-mymusic">
+      <p class="page-title">My Music</p>
+      <p class="page-sub">Music from the era you grew up in</p>
+      <div class="music-note" style="margin-bottom:20px">
+        &#9834; Ask your carer to help you play music on a speaker.
+      </div>
+      <a href="https://www.youtube.com/results?search_query=1950s+classic+songs+Australia" target="_blank" class="music-card">
+        <div class="music-icon">&#9835;</div>
+        <div>
+          <div class="music-title">1950s Classics</div>
+          <div class="music-desc">Rock around the clock, Hound Dog &amp; more</div>
+        </div>
+      </a>
+      <a href="https://www.youtube.com/results?search_query=1960s+pop+hits+Australia" target="_blank" class="music-card">
+        <div class="music-icon">&#9835;</div>
+        <div>
+          <div class="music-title">1960s Pop Hits</div>
+          <div class="music-desc">The Beatles, The Rolling Stones &amp; Australian favourites</div>
+        </div>
+      </a>
+      <a href="https://www.youtube.com/results?search_query=classical+piano+relaxing" target="_blank" class="music-card">
+        <div class="music-icon">&#9835;</div>
+        <div>
+          <div class="music-title">Classical Piano</div>
+          <div class="music-desc">Chopin, Bach, Mozart &#8212; peaceful &amp; beautiful</div>
+        </div>
+      </a>
+      <a href="https://www.youtube.com/results?search_query=Australian+folk+music+classics" target="_blank" class="music-card">
+        <div class="music-icon">&#9835;</div>
+        <div>
+          <div class="music-title">Australian Folk</div>
+          <div class="music-desc">Slim Dusty, John Williamson &amp; true blue tunes</div>
+        </div>
+      </a>
+      <a href="https://www.youtube.com/results?search_query=jazz+standards+Frank+Sinatra" target="_blank" class="music-card">
+        <div class="music-icon">&#9835;</div>
+        <div>
+          <div class="music-title">Jazz Standards</div>
+          <div class="music-desc">Frank Sinatra, Ella Fitzgerald &amp; Nat King Cole</div>
+        </div>
+      </a>
+    </div>
+
+    <!-- GAMES -->
+    <div class="section" id="sec-mygames">
+      <p class="page-title">Games &amp; Activities</p>
+      <p class="page-sub">Keep your mind sharp and have fun!</p>
+
+      <!-- Memory Match -->
+      <div class="game-card" id="game-memory-card">
+        <div class="game-title">Memory Match</div>
+        <div class="game-desc">Flip cards to find matching pairs!</div>
+        <div id="memory-area" style="display:none">
+          <div class="game-score" id="memory-score">Pairs found: 0 / 8</div>
+          <div class="memory-grid" id="memory-grid"></div>
+          <div class="game-msg" id="memory-msg"></div>
+          <button class="play-btn" onclick="initMemory()">Play Again</button>
+        </div>
+        <button class="play-btn" id="memory-start-btn" onclick="startMemory()">Play!</button>
+      </div>
+
+      <!-- Word Puzzle -->
+      <div class="game-card" id="game-word-card">
+        <div class="game-title">Word Puzzle</div>
+        <div class="game-desc">Unscramble the letters to find the word!</div>
+        <div id="word-area" style="display:none">
+          <div id="word-hint" style="font-size:16px;color:var(--fg-muted);margin-bottom:8px;text-align:center"></div>
+          <div class="word-scramble" id="word-scramble"></div>
+          <input class="word-input" type="text" id="word-input" placeholder="Your answer" maxlength="10"
+            onkeydown="if(event.key==='Enter')checkWord()">
+          <button class="check-word-btn" onclick="checkWord()">Check Answer</button>
+          <div class="game-msg" id="word-msg" style="margin-top:8px"></div>
+          <button class="play-btn" onclick="nextWord()" id="word-next-btn" style="display:none;margin-top:12px;background:var(--gold)">
+            Next Word
+          </button>
+        </div>
+        <button class="play-btn" id="word-start-btn" onclick="startWord()">Play!</button>
+      </div>
+
+      <!-- Trivia -->
+      <div class="game-card" id="game-trivia-card">
+        <div class="game-title">Trivia Time</div>
+        <div class="game-desc">5 fun questions about Australia!</div>
+        <div id="trivia-area" style="display:none">
+          <div class="trivia-progress" id="trivia-progress">Question 1 of 5</div>
+          <div class="trivia-q" id="trivia-q"></div>
+          <div id="trivia-opts"></div>
+          <div class="game-msg" id="trivia-msg"></div>
+          <div class="game-score" id="trivia-score"></div>
+        </div>
+        <button class="play-btn" id="trivia-start-btn" onclick="startTrivia()">Play!</button>
+      </div>
+    </div>
+
+    <!-- MORE MENU -->
+    <div class="section" id="sec-more">
+      <p class="page-title">More</p>
+      <div class="more-menu">
+        <button class="more-item" onclick="showSection('myphotos')">
+          <div class="more-item-icon">&#128247;</div>
+          My Photos
+        </button>
+        <button class="more-item" onclick="showSection('mymusic')">
+          <div class="more-item-icon">&#127925;</div>
+          My Music
+        </button>
+        <button class="more-item" onclick="showSection('mygames')">
+          <div class="more-item-icon">&#127918;</div>
+          Games &amp; Activities
+        </button>
+        <button class="more-item" onclick="showSection('mymeds')">
+          <div class="more-item-icon">&#128138;</div>
+          My Medications
+        </button>
+      </div>
+      <div style="margin-top:28px;text-align:center">
+        <p style="font-size:16px;color:var(--fg-muted);margin-bottom:8px">Need help?</p>
+        <a href="tel:0359109999" style="font-size:19px;font-weight:800;color:var(--plum);text-decoration:none">
+          Call us: (03) 5910 9999
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <button class="bnav-item active" id="bnav-myday" onclick="showSection('myday')">
+      <span class="bnav-icon">&#127968;</span>
+      Today
+    </button>
+    <button class="bnav-item" id="bnav-mycarer" onclick="showSection('mycarer')">
+      <span class="bnav-icon">&#128100;</span>
+      My Carer
+    </button>
+    <button class="bnav-item" id="bnav-help" onclick="showSection('help')">
+      <span class="bnav-icon">&#128222;</span>
+      Help
+    </button>
+    <button class="bnav-item" id="bnav-mymeals" onclick="showSection('mymeals')">
+      <span class="bnav-icon">&#127859;</span>
+      Meals
+    </button>
+    <button class="bnav-item" id="bnav-more" onclick="showSection('more')">
+      <span class="bnav-icon">&#8942;</span>
+      More
+    </button>
+  </nav>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+var SB_URL = 'https://mcasfdvxuzcecfahjrym.supabase.co';
+var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1jYXNmZHZ4dXpjZWNmYWhqcnltIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ0MDAwNTYsImV4cCI6MjEwOTk3NjA1Nn0.IbeaKEB_R4z_7IbsaX2puyyhwjaFKpdZ5qVVwxAcM-c';
+
+var sb = null;
+try { sb = supabase.createClient(SB_URL, SB_KEY); } catch(e) { console.warn('Supabase unavailable'); }
+
+var currentClient = null;
+var currentSection = 'myday';
+
+// ── AUTH ──────────────────────────────────────────────────────
+function showLoginError(msg) {
+  var el = document.getElementById('login-err');
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+
+async function doLogin() {
+  var email = document.getElementById('li-email').value.trim();
+  var pass = document.getElementById('li-pass').value;
+  var btn = document.getElementById('li-btn');
+  if (!email || !pass) { showLoginError('Please enter your email and password.'); return; }
+  btn.disabled = true;
+  btn.textContent = 'Signing in...';
+  document.getElementById('login-err').style.display = 'none';
+  if (!sb) { showLoginError('Unable to connect. Please check your internet and try again.'); btn.disabled=false; btn.textContent='Sign In'; return; }
+  try {
+    var r = await sb.auth.signInWithPassword({ email: email, password: pass });
+    if (r.error) {
+      showLoginError('Incorrect email or password. Please try again.');
+      btn.disabled = false; btn.textContent = 'Sign In';
+    } else {
+      await initApp(r.data.session);
+    }
+  } catch(e) {
+    showLoginError('Something went wrong. Please try again.');
+    btn.disabled = false; btn.textContent = 'Sign In';
+  }
+}
+
+var _idleTimer=null;
+function resetIdleTimer(){clearTimeout(_idleTimer);_idleTimer=setTimeout(function(){if(currentClient){showToast('Session expired due to inactivity.');doLogout();}},3600000);}
+['click','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,resetIdleTimer,true);});
+
+async function doLogout() {
+  clearTimeout(_idleTimer);
+  if (sb) { try { await sb.auth.signOut(); } catch(e){} }
+  document.getElementById('app').classList.remove('visible');
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('login').style.display = 'flex';
+  document.getElementById('li-pass').value = '';
+  document.getElementById('li-btn').disabled = false;
+  document.getElementById('li-btn').textContent = 'Sign In';
+  currentClient = null;
+}
+
+async function initApp(session) {
+  resetIdleTimer();
+  document.getElementById('login').style.display = 'none';
+  document.getElementById('app').classList.add('visible');
+  var user = session.user;
+  var meta = user.user_metadata || {};
+  var name = meta.name || meta.full_name || user.email.split('@')[0];
+  document.getElementById('user-name').textContent = name;
+  await loadClientRecord(user.id);
+  showSection('myday');
+}
+
+async function loadClientRecord(userId) {
+  if (!sb) return;
+  try {
+    var r = await sb.from('clients').select('*').eq('user_id', userId).single();
+    if (r.data) { currentClient = r.data; }
+    else {
+      var r2 = await sb.from('clients').select('*').limit(1).single();
+      if (r2.data) { currentClient = r2.data; }
+    }
+  } catch(e) {}
+}
+
+// ── NAVIGATION ────────────────────────────────────────────────
+function showSection(name) {
+  document.querySelectorAll('.section').forEach(function(el){ el.classList.remove('active'); });
+  var sec = document.getElementById('sec-' + name);
+  if (sec) sec.classList.add('active');
+
+  document.querySelectorAll('.bnav-item').forEach(function(el){ el.classList.remove('active'); });
+  var bnav = document.getElementById('bnav-' + name);
+  if (bnav) bnav.classList.add('active');
+
+  currentSection = name;
+
+  if (name === 'myday') renderToday();
+  else if (name === 'mycarer') renderMyCarer();
+  else if (name === 'mymeds') renderMeds();
+  else if (name === 'mymeals') renderMeals();
+  else if (name === 'myphotos') renderPhotos();
+}
+
+// ── TODAY ─────────────────────────────────────────────────────
+async function renderToday() {
+  var container = document.getElementById('today-content');
+  var today = new Date();
+  var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var dateStr = days[today.getDay()] + ', ' + today.getDate() + ' ' + months[today.getMonth()] + ' ' + today.getFullYear();
+
+  var parts = [];
+  parts.push('<div class="today-date">' + dateStr + '</div>');
+
+  var todayISO = today.toISOString().split('T')[0];
+  var shifts = [];
+  if (sb && currentClient) {
+    try {
+      var r = await sb.from('shifts').select('*, carers(name,qualifications,languages)').eq('date', todayISO).eq('client_id', currentClient.id).order('start_time');
+      shifts = r.data || [];
+    } catch(e){}
+  }
+
+  if (shifts.length === 0) {
+    parts.push('<div class="free-day">');
+    parts.push('<div class="free-day-emoji">&#9728;</div>');
+    parts.push('<div class="free-day-msg">You have a free day today!</div>');
+    parts.push('<div class="free-day-sub">Enjoy your rest. We\'ll see you at your next visit.</div>');
+    parts.push('</div>');
+  } else {
+    parts.push('<p style="font-size:16px;color:var(--fg-muted);margin-bottom:16px;font-weight:700;">TODAY\'S ' + shifts.length + (shifts.length===1?' VISIT':' VISITS') + '</p>');
+    for (var i = 0; i < shifts.length; i++) {
+      var s = shifts[i];
+      var carerData = s.carers || {};
+      var carerName = carerData.name || 'Your Carer';
+      var initials = carerName.split(' ').map(function(w){ return w[0]; }).join('').slice(0,2).toUpperCase();
+      var statusCls = s.status === 'Completed' ? 'status-completed' : (s.status === 'In Progress' ? 'status-inprogress' : 'status-scheduled');
+      var dur = '';
+      if (s.start_time && s.end_time) {
+        var st = s.start_time.slice(0,5);
+        var et = s.end_time.slice(0,5);
+        var startMins = parseInt(st.split(':')[0])*60 + parseInt(st.split(':')[1]);
+        var endMins = parseInt(et.split(':')[0])*60 + parseInt(et.split(':')[1]);
+        var diff = endMins - startMins;
+        dur = (diff >= 60 ? Math.floor(diff/60) + 'h ' : '') + (diff%60 ? (diff%60) + 'min' : '');
+      }
+      parts.push('<div class="visit-card">');
+      parts.push('<div class="visit-time">' + (s.start_time ? s.start_time.slice(0,5) : '') + (s.end_time ? ' &ndash; ' + s.end_time.slice(0,5) : '') + '</div>');
+      if (dur) parts.push('<div class="visit-duration">' + dur + '</div>');
+      parts.push('<div class="visit-carer-row">');
+      parts.push('<div class="carer-avatar">' + initials + '</div>');
+      parts.push('<div class="visit-carer-name">' + esc(carerName) + '</div>');
+      parts.push('</div>');
+      if (s.shift_type) parts.push('<span class="visit-type">' + esc(s.shift_type) + '</span>');
+      parts.push('<span class="status-pill ' + statusCls + '">' + esc(s.status || '') + '</span>');
+      if (s.notes) parts.push('<p style="margin-top:12px;font-size:16px;color:var(--fg-muted)">' + esc(s.notes) + '</p>');
+      parts.push('</div>');
+    }
+  }
+
+  container.innerHTML = parts.join('');
+}
+
+// ── MY CARER ──────────────────────────────────────────────────
+async function renderMyCarer() {
+  var container = document.getElementById('carer-content');
+  var parts = [];
+  var carer = null;
+  var today = new Date().toISOString().split('T')[0];
+  if (sb && currentClient) {
+    try {
+      var r = await sb.from('shifts').select('*, carers(*)').eq('client_id', currentClient.id).gte('date', today).order('date').order('start_time').limit(1).single();
+      if (r.data && r.data.carers) carer = r.data.carers;
+    } catch(e){}
+  }
+  if (!carer) {
+    parts.push('<div class="free-day">');
+    parts.push('<div class="free-day-emoji">&#128100;</div>');
+    parts.push('<div class="free-day-msg">No upcoming visits scheduled.</div>');
+    parts.push('<div class="free-day-sub">Your care team will be in touch soon.</div>');
+    parts.push('</div>');
+  } else {
+    var initials = carer.name.split(' ').map(function(w){ return w[0]; }).join('').slice(0,2).toUpperCase();
+    parts.push('<div class="carer-profile-card">');
+    parts.push('<div class="carer-avatar-lg">' + initials + '</div>');
+    parts.push('<div class="carer-name-lg">' + esc(carer.name) + '</div>');
+    if (carer.qualifications) parts.push('<div class="carer-quals">' + esc(carer.qualifications) + '</div>');
+    if (carer.languages) {
+      var langs = Array.isArray(carer.languages) ? carer.languages.join(', ') : carer.languages;
+      parts.push('<div class="carer-langs">Speaks: ' + esc(langs) + '</div>');
+    }
+    parts.push('</div>');
+    parts.push('<a href="tel:0359109999" class="help-btn help-btn-plum" style="text-decoration:none;display:flex">');
+    parts.push('<span style="font-size:24px">&#9742;</span> Call the Office');
+    parts.push('</a>');
+  }
+  container.innerHTML = parts.join('');
+}
+
+// ── HELP ──────────────────────────────────────────────────────
+function showSOS() {
+  var el = document.getElementById('sos-instructions');
+  el.classList.toggle('show');
+  if (currentClient && currentClient.address) {
+    document.getElementById('sos-address').textContent = currentClient.address;
+  } else {
+    document.getElementById('sos-address').textContent = 'Your home address';
+  }
+}
+
+function messageFamily() {
+  if (!sb || !currentClient) { showToast('Unable to send message. Please call the office.'); return; }
+  sb.from('notifications').insert({
+    recipient_role: 'family',
+    title: currentClient.name + ' needs assistance',
+    body: currentClient.name + ' has pressed the "Message My Family" button via their portal. Please check in with them.',
+    type: 'alert'
+  }).then(function() {
+    showToast('Message sent to your family!');
+  }).catch(function() {
+    showToast('Could not send. Please call: (03) 5910 9999');
+  });
+}
+
+// ── MEDICATIONS ───────────────────────────────────────────────
+async function renderMeds() {
+  var container = document.getElementById('meds-content');
+  var parts = [];
+  var meds = [];
+  if (sb && currentClient) {
+    try {
+      var r = await sb.from('medications').select('*').eq('client_id', currentClient.id).eq('active', true).order('frequency');
+      meds = r.data || [];
+    } catch(e){}
+  }
+  if (meds.length === 0) {
+    parts.push('<div class="free-day">');
+    parts.push('<div class="free-day-emoji">&#128138;</div>');
+    parts.push('<div class="free-day-msg">Your carer manages your medications.</div>');
+    parts.push('<div class="free-day-sub">They will assist you at the right time each day.</div>');
+    parts.push('</div>');
+  } else {
+    var timeGroups = { morning: [], midday: [], evening: [] };
+    for (var i = 0; i < meds.length; i++) {
+      var m = meds[i];
+      var freq = (m.frequency || '').toLowerCase();
+      if (freq.indexOf('morning') >= 0 || freq.indexOf('am') >= 0 || freq.indexOf('breakfast') >= 0) timeGroups.morning.push(m);
+      else if (freq.indexOf('evening') >= 0 || freq.indexOf('pm') >= 0 || freq.indexOf('dinner') >= 0 || freq.indexOf('night') >= 0) timeGroups.evening.push(m);
+      else timeGroups.midday.push(m);
+    }
+    var groups = [{key:'morning',label:'Morning',cls:'morning'},{key:'midday',label:'Midday',cls:'midday'},{key:'evening',label:'Evening',cls:'evening'}];
+    for (var g = 0; g < groups.length; g++) {
+      var grp = groups[g];
+      var list = timeGroups[grp.key];
+      if (list.length === 0) continue;
+      parts.push('<p style="font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:var(--fg-muted);margin-bottom:8px">' + grp.label + '</p>');
+      for (var j = 0; j < list.length; j++) {
+        var med = list[j];
+        parts.push('<div class="med-card ' + grp.cls + '" id="med-' + esc(med.id) + '">');
+        parts.push('<div class="med-check" onclick="toggleMed(\'' + esc(med.id) + '\',this)" title="Mark as taken">&#10003;</div>');
+        parts.push('<div class="med-info">');
+        parts.push('<div class="med-name">' + esc(med.medication_name) + '</div>');
+        var detail = [];
+        if (med.dose) detail.push(med.dose);
+        if (med.frequency) detail.push(med.frequency);
+        if (detail.length) parts.push('<div class="med-detail">' + esc(detail.join(' &bull; ')) + '</div>');
+        parts.push('</div>');
+        parts.push('<span class="med-time-badge">' + grp.label + '</span>');
+        parts.push('</div>');
+      }
+    }
+  }
+  container.innerHTML = parts.join('');
+}
+
+function toggleMed(medId, el) {
+  el.classList.toggle('checked');
+  if (el.classList.contains('checked')) {
+    showToast('Medication marked as taken!');
+    if (sb && currentClient) {
+      sb.from('medication_admin_log').insert({
+        client_id: currentClient.id,
+        medication_id: medId,
+        administered_at: new Date().toISOString(),
+        administered: true
+      }).catch(function(){});
+    }
+  } else {
+    showToast('Medication unmarked.');
+  }
+}
+
+// ── MEALS ─────────────────────────────────────────────────────
+function renderMeals() {
+  var container = document.getElementById('meals-content');
+  var parts = [];
+  var dietary = currentClient && currentClient.care_notes ? currentClient.care_notes : '';
+  if (dietary) {
+    parts.push('<div style="background:var(--gold-pale);border:1px solid #e8d4a0;border-radius:14px;padding:14px 18px;margin-bottom:16px;font-size:16px;color:var(--fg-mid)">');
+    parts.push('&#9745; Dietary preferences: ' + esc(dietary));
+    parts.push('</div>');
+  }
+  var meals = [
+    { time: 'Breakfast', name: 'Warm porridge with fruit', desc: 'Oats with seasonal fruit and a glass of orange juice' },
+    { time: 'Morning Tea', name: 'Tea and biscuits', desc: 'Your favourite tea with 2 biscuits' },
+    { time: 'Lunch', name: "Today's lunch", desc: 'Ask your carer what\'s for lunch today' },
+    { time: 'Afternoon Tea', name: 'Fruit and yoghurt', desc: 'Fresh fruit with a small pot of yoghurt' },
+    { time: 'Dinner', name: "Tonight's dinner", desc: 'Ask your carer what\'s for dinner tonight' }
+  ];
+  for (var i = 0; i < meals.length; i++) {
+    var ml = meals[i];
+    parts.push('<div class="meal-card">');
+    parts.push('<div class="meal-time-label">' + esc(ml.time) + '</div>');
+    parts.push('<div class="meal-name">' + esc(ml.name) + '</div>');
+    parts.push('<div class="meal-desc">' + esc(ml.desc) + '</div>');
+    parts.push('</div>');
+  }
+  container.innerHTML = parts.join('');
+}
+
+// ── PHOTOS ────────────────────────────────────────────────────
+async function renderPhotos() {
+  var container = document.getElementById('photos-content');
+  var parts = [];
+  var photos = [];
+  if (sb && currentClient) {
+    try {
+      var r = await sb.from('care_stories').select('*').eq('client_id', currentClient.id).not('photo_url','is',null).order('created_at',{ascending:false}).limit(20);
+      photos = r.data || [];
+    } catch(e){}
+  }
+  if (photos.length === 0) {
+    parts.push('<div class="empty-photos">');
+    parts.push('<div style="font-size:48px;margin-bottom:12px">&#128247;</div>');
+    parts.push('<div style="font-size:18px;color:var(--fg-mid);font-weight:700">No photos yet</div>');
+    parts.push('<div style="font-size:16px;color:var(--fg-muted);margin-top:6px">Your carers will share happy moments here soon!</div>');
+    parts.push('</div>');
+  } else {
+    parts.push('<div class="photos-grid">');
+    for (var i = 0; i < photos.length; i++) {
+      var p = photos[i];
+      var d = new Date(p.created_at);
+      var dateLabel = d.getDate() + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()] + ' ' + d.getFullYear();
+      parts.push('<div class="photo-card">');
+      parts.push('<img src="' + esc(p.photo_url) + '" alt="Care photo" loading="lazy">');
+      parts.push('<div class="photo-caption">');
+      if (p.story_text) parts.push('<div class="photo-caption-text">' + esc(p.story_text) + '</div>');
+      parts.push('<div class="photo-caption-date">' + dateLabel + '</div>');
+      parts.push('</div>');
+      parts.push('</div>');
+    }
+    parts.push('</div>');
+  }
+  container.innerHTML = parts.join('');
+}
+
+// ── MEMORY MATCH ──────────────────────────────────────────────
+var memCards = [];
+var memFlipped = [];
+var memMatched = 0;
+var memLocked = false;
+var memEmojis = ['&#9733;','&#9829;','&#9830;','&#9827;','&#9728;','&#9825;','&#9835;','&#9668;'];
+
+function startMemory() {
+  document.getElementById('memory-start-btn').style.display = 'none';
+  document.getElementById('memory-area').style.display = 'block';
+  initMemory();
+}
+
+function initMemory() {
+  memMatched = 0; memFlipped = []; memLocked = false;
+  document.getElementById('memory-score').textContent = 'Pairs found: 0 / 8';
+  document.getElementById('memory-msg').textContent = '';
+  var arr = memEmojis.concat(memEmojis);
+  for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(Math.random()*(i+1)); var t=arr[i]; arr[i]=arr[j]; arr[j]=t; }
+  memCards = arr;
+  var grid = document.getElementById('memory-grid');
+  var html = '';
+  for (var k = 0; k < arr.length; k++) {
+    html += '<button class="mem-card" data-idx="' + k + '" onclick="flipCard(this,' + k + ')" aria-label="Card ' + (k+1) + '"></button>';
+  }
+  grid.innerHTML = html;
+}
+
+function flipCard(el, idx) {
+  if (memLocked || el.classList.contains('flipped') || el.classList.contains('matched')) return;
+  el.classList.add('flipped');
+  el.innerHTML = memCards[idx];
+  memFlipped.push({el:el, idx:idx});
+  if (memFlipped.length === 2) {
+    memLocked = true;
+    setTimeout(function() {
+      var a = memFlipped[0]; var b = memFlipped[1];
+      if (memCards[a.idx] === memCards[b.idx]) {
+        a.el.classList.add('matched'); b.el.classList.add('matched');
+        memMatched++;
+        document.getElementById('memory-score').textContent = 'Pairs found: ' + memMatched + ' / 8';
+        if (memMatched === 8) {
+          document.getElementById('memory-msg').textContent = 'Wonderful! You matched all the pairs! Well done!';
+        }
+      } else {
+        a.el.classList.remove('flipped'); a.el.innerHTML = '';
+        b.el.classList.remove('flipped'); b.el.innerHTML = '';
+      }
+      memFlipped = []; memLocked = false;
+    }, 900);
+  }
+}
+
+// ── WORD PUZZLE ───────────────────────────────────────────────
+var words = [
+  {word:'BLOOM',hint:'What flowers do'},
+  {word:'CREEK',hint:'A small stream of water'},
+  {word:'LIGHT',hint:'What the sun gives us'},
+  {word:'BRAVE',hint:'Not afraid'},
+  {word:'PEACE',hint:'Calm and quiet'},
+  {word:'GREAT',hint:'Very good or large'},
+  {word:'DANCE',hint:'Move to music'},
+  {word:'SWEET',hint:'Tastes like sugar'},
+  {word:'EAGLE',hint:'A large bird of prey'},
+  {word:'PIANO',hint:'A musical instrument'}
+];
+var wordIdx = 0;
+
+function scramble(w) {
+  var arr = w.split('');
+  for (var i = arr.length-1; i>0; i--) { var j=Math.floor(Math.random()*(i+1)); var t=arr[i]; arr[i]=arr[j]; arr[j]=t; }
+  var s = arr.join('');
+  return s === w ? scramble(w) : s;
+}
+
+function startWord() {
+  document.getElementById('word-start-btn').style.display = 'none';
+  document.getElementById('word-area').style.display = 'block';
+  wordIdx = 0;
+  loadWord();
+}
+
+function loadWord() {
+  var w = words[wordIdx % words.length];
+  document.getElementById('word-hint').textContent = 'Hint: ' + w.hint;
+  document.getElementById('word-scramble').textContent = scramble(w.word);
+  document.getElementById('word-input').value = '';
+  document.getElementById('word-msg').textContent = '';
+  document.getElementById('word-next-btn').style.display = 'none';
+}
+
+function checkWord() {
+  var w = words[wordIdx % words.length];
+  var ans = document.getElementById('word-input').value.trim().toUpperCase();
+  var msg = document.getElementById('word-msg');
+  if (ans === w.word) {
+    msg.style.color = 'var(--success)';
+    msg.textContent = 'Correct! Well done! The word was ' + w.word + '.';
+    document.getElementById('word-next-btn').style.display = 'block';
+  } else {
+    msg.style.color = 'var(--danger)';
+    msg.textContent = 'Not quite — try again!';
+  }
+}
+
+function nextWord() {
+  wordIdx++;
+  loadWord();
+}
+
+// ── TRIVIA ────────────────────────────────────────────────────
+var trivia = [
+  {q:'What is the capital city of Australia?',opts:['Sydney','Melbourne','Canberra','Brisbane'],ans:2},
+  {q:'Which animal is on the Australian coat of arms?',opts:['Koala and Echidna','Kangaroo and Emu','Wombat and Platypus','Kookaburra and Dingo'],ans:1},
+  {q:'In what year did Australia host the Olympic Games in Melbourne?',opts:['1952','1956','1960','1964'],ans:1},
+  {q:'What is the name of Australia\'s most famous rock?',opts:['Devils Marbles','The Grampians','Uluru','Blue Mountains'],ans:2},
+  {q:'Which Australian singer was known as "The Voice" in the 1960s?',opts:['Helen Reddy','Slim Dusty','Shirley Bassey','Johnny O\'Keefe'],ans:3}
+];
+var triviaIdx = 0;
+var triviaScore = 0;
+var triviaAnswered = false;
+
+function startTrivia() {
+  document.getElementById('trivia-start-btn').style.display = 'none';
+  document.getElementById('trivia-area').style.display = 'block';
+  triviaIdx = 0; triviaScore = 0;
+  loadTrivia();
+}
+
+function loadTrivia() {
+  if (triviaIdx >= trivia.length) {
+    document.getElementById('trivia-progress').textContent = '';
+    document.getElementById('trivia-q').textContent = '';
+    document.getElementById('trivia-opts').innerHTML = '';
+    document.getElementById('trivia-msg').textContent = '';
+    var scoreEl = document.getElementById('trivia-score');
+    scoreEl.textContent = 'You got ' + triviaScore + ' out of ' + trivia.length + '! ' + (triviaScore >= 4 ? 'Excellent! ' : triviaScore >= 3 ? 'Well done! ' : 'Good effort! ') + 'Thanks for playing!';
+    var restart = document.createElement('button');
+    restart.className = 'play-btn';
+    restart.style.marginTop = '16px';
+    restart.textContent = 'Play Again';
+    restart.onclick = function() { triviaIdx=0; triviaScore=0; loadTrivia(); scoreEl.textContent=''; scoreEl.innerHTML=''; };
+    scoreEl.appendChild(restart);
+    return;
+  }
+  triviaAnswered = false;
+  var t = trivia[triviaIdx];
+  document.getElementById('trivia-progress').textContent = 'Question ' + (triviaIdx+1) + ' of ' + trivia.length;
+  document.getElementById('trivia-q').textContent = t.q;
+  document.getElementById('trivia-score').textContent = '';
+  document.getElementById('trivia-msg').textContent = '';
+  var optsHtml = '';
+  for (var i = 0; i < t.opts.length; i++) {
+    optsHtml += '<button class="trivia-opt" onclick="answerTrivia(' + i + ',this)">' + esc(t.opts[i]) + '</button>';
+  }
+  document.getElementById('trivia-opts').innerHTML = optsHtml;
+}
+
+function answerTrivia(idx, el) {
+  if (triviaAnswered) return;
+  triviaAnswered = true;
+  var t = trivia[triviaIdx];
+  var opts = document.querySelectorAll('.trivia-opt');
+  opts[t.ans].classList.add('correct');
+  if (idx === t.ans) {
+    triviaScore++;
+    document.getElementById('trivia-msg').textContent = 'Correct! Well done!';
+    document.getElementById('trivia-msg').style.color = 'var(--success)';
+  } else {
+    el.classList.add('wrong');
+    document.getElementById('trivia-msg').textContent = 'The correct answer was: ' + t.opts[t.ans];
+    document.getElementById('trivia-msg').style.color = 'var(--danger)';
+  }
+  setTimeout(function(){ triviaIdx++; loadTrivia(); }, 1800);
+}
+
+// ── HELPERS ───────────────────────────────────────────────────
+function esc(s) {
+  if (!s) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 3000);
+}
+
+// ── INIT ──────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', function() {
+  document.getElementById('li-pass').addEventListener('keydown', function(e){ if(e.key==='Enter') doLogin(); });
+
+  if (!sb) {
+    console.warn('Supabase not available');
+    return;
+  }
+
+  sb.auth.getSession().then(function(result) {
+    if (result.data && result.data.session) {
+      initApp(result.data.session);
+    }
+  });
+
+  sb.auth.onAuthStateChange(function(event, session) {
+    if (event === 'SIGNED_IN' && session) { initApp(session); }
+    if (event === 'SIGNED_OUT') { doLogout(); }
+  });
+});
+</script>
+</body>
+</html>

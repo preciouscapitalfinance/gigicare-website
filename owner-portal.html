@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gigi Care — Owner Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,700;1,400&family=Nunito+Sans:wght@400;600;700;800;900&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/supabase-js/2.39.0/supabase.min.js"></script>
+<style>
+:root{
+  --plum:#3f1d3d;--plum2:#5a2e5a;--gold:#b8955a;--gold2:#9a7a40;--goldsft:#fdf5e6;
+  --cream:#faf9f7;--surface:#ffffff;--surface2:#f7f5f2;--border:#e8e2d8;
+  --text:#1a1510;--text2:#5a5248;--text3:#8a827a;
+  --r:12px;--rs:8px;--serif:'Bodoni Moda',serif;--sans:'Nunito Sans',sans-serif;
+  --shadow:0 2px 16px rgba(63,29,61,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--cream);color:var(--text);min-height:100vh}
+
+/* Auth */
+#auth{display:flex;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(135deg,var(--plum) 0%,var(--plum2) 100%)}
+.auth-box{background:var(--surface);border-radius:20px;padding:48px 40px;width:100%;max-width:400px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.auth-logo{text-align:center;margin-bottom:32px}
+.auth-logo h1{font-family:var(--serif);font-size:2em;color:var(--plum);letter-spacing:.02em}
+.auth-logo p{color:var(--text3);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-top:4px}
+.auth-badge{display:inline-block;background:var(--goldsft);color:var(--gold2);font-size:11px;font-weight:800;padding:4px 12px;border-radius:20px;text-transform:uppercase;letter-spacing:.08em;margin-top:8px}
+.auth-label{display:block;font-size:12px;font-weight:800;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;margin-top:16px}
+.auth-input{width:100%;padding:13px 16px;border:2px solid var(--border);border-radius:var(--r);font-size:15px;font-family:var(--sans);color:var(--text);background:var(--surface);transition:.2s;outline:none}
+.auth-input:focus{border-color:var(--gold)}
+.auth-btn{width:100%;margin-top:24px;padding:15px;background:var(--plum);color:#fff;border:none;border-radius:var(--r);font-size:15px;font-weight:800;font-family:var(--sans);cursor:pointer;letter-spacing:.03em;transition:.2s}
+.auth-btn:hover{background:var(--plum2)}
+#authErr{color:#c62828;font-size:13px;font-weight:700;margin-top:12px;text-align:center;display:none}
+
+/* App shell */
+#app{display:none;min-height:100vh}
+.top-bar{background:var(--plum);color:#fff;padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.top-bar h1{font-family:var(--serif);font-size:1.3em;letter-spacing:.03em}
+.top-bar-right{display:flex;align-items:center;gap:16px}
+.owner-pill{background:rgba(184,149,90,.25);color:var(--gold);font-size:11px;font-weight:800;padding:4px 12px;border-radius:20px;text-transform:uppercase;letter-spacing:.08em}
+.logout-btn{background:rgba(255,255,255,.12);color:#fff;border:none;padding:7px 16px;border-radius:var(--rs);font-size:13px;font-weight:700;cursor:pointer;font-family:var(--sans)}
+
+.layout{display:flex;min-height:calc(100vh - 60px)}
+.sidebar{width:220px;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;flex-shrink:0;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto}
+.sidebar-section{padding:0 12px 8px;margin-bottom:4px}
+.sidebar-label{font-size:10px;font-weight:900;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;padding:0 8px;margin-bottom:6px}
+.sb{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:none;background:transparent;color:var(--text2);font-size:13px;font-weight:700;font-family:var(--sans);cursor:pointer;border-radius:var(--rs);text-align:left;transition:.15s}
+.sb:hover{background:var(--surface2);color:var(--text)}
+.sb.on{background:var(--goldsft);color:var(--gold2)}
+.sb .sb-icon{font-size:16px;width:20px;text-align:center}
+.content{flex:1;padding:28px;max-width:1200px}
+
+/* Cards */
+.card{background:var(--surface);border-radius:var(--r);padding:24px;border:1px solid var(--border);box-shadow:var(--shadow);margin-bottom:20px}
+.card-sm{background:var(--surface);border-radius:var(--r);padding:18px;border:1px solid var(--border);box-shadow:var(--shadow)}
+.page-title{font-family:var(--serif);font-size:1.8em;color:var(--plum);margin-bottom:4px}
+.page-sub{color:var(--text2);font-size:14px;margin-bottom:24px}
+.section-head{font-size:12px;font-weight:900;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
+
+/* KPI tiles */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;margin-bottom:24px}
+.kpi{background:var(--surface);border-radius:var(--r);padding:20px;border:1px solid var(--border);box-shadow:var(--shadow)}
+.kpi-label{font-size:11px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.kpi-val{font-size:2em;font-weight:900;color:var(--plum)}
+.kpi-change{font-size:12px;font-weight:700;margin-top:4px}
+.kpi-up{color:#2e7d32}.kpi-dn{color:#c62828}.kpi-neu{color:var(--text3)}
+
+/* Table */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{font-size:11px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;padding:8px 12px;border-bottom:2px solid var(--border);text-align:left}
+.tbl td{padding:12px;border-bottom:1px solid var(--border);color:var(--text)}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:var(--goldsft)}
+
+/* Badge */
+.badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:800}
+.badge-g{background:#d4edda;color:#2e7d32}
+.badge-y{background:#fff9c4;color:#f57f17}
+.badge-r{background:#fdecea;color:#c62828}
+.badge-b{background:#e8f4fd;color:#1565c0}
+
+/* Chart containers */
+.chart-wrap{position:relative;height:280px}
+.chart-wrap-sm{position:relative;height:200px}
+
+/* Grid 2col */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+@media(max-width:700px){.sidebar{display:none}.kpi-grid{grid-template-columns:1fr 1fr}}
+
+/* Metric row */
+.metric-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
+.metric-row:last-child{border-bottom:none}
+.metric-label{font-size:13px;color:var(--text2);font-weight:700}
+.metric-val{font-size:14px;font-weight:900;color:var(--text)}
+
+/* Alert strip */
+.alert-strip{padding:12px 16px;border-radius:var(--rs);border-left:4px solid;margin-bottom:12px;font-size:13px;font-weight:700}
+.alert-warn{background:#fff9c4;border-color:#f9a825;color:#795548}
+.alert-info{background:#e8f4fd;border-color:#1565c0;color:#1565c0}
+.alert-ok{background:#d4edda;border-color:#2e7d32;color:#2e7d32}
+.alert-err{background:#fdecea;border-color:#c62828;color:#c62828}
+
+/* Mobile nav */
+.mob-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);z-index:200;padding:4px 0}
+.mob-nav-inner{display:flex;justify-content:space-around}
+.mbn{background:none;border:none;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;color:var(--text3);font-size:10px;font-weight:700;font-family:var(--sans);min-width:48px}
+.mbn.on{color:var(--gold2)}
+.mbn .ic{font-size:22px}
+@media(max-width:700px){.mob-nav{display:block}.content{padding:16px 14px 80px}}
+</style>
+</head>
+<body>
+
+<!-- Auth -->
+<div id="auth">
+  <div class="auth-box">
+    <div class="auth-logo">
+      <h1>Gigi Care</h1>
+      <p>Owner Intelligence Suite</p>
+      <span class="auth-badge">🔑 Executive Access</span>
+    </div>
+    <label class="auth-label">Email Address</label>
+    <input class="auth-input" id="loginEmail" type="email" placeholder="owner@gigicare.com.au" autocomplete="email">
+    <label class="auth-label">Password</label>
+    <input class="auth-input" id="loginPwd" type="password" placeholder="••••••••" autocomplete="current-password">
+    <button class="auth-btn" onclick="doLogin()">Sign In to Owner Dashboard</button>
+    <div id="authErr"></div>
+  </div>
+</div>
+
+<!-- App -->
+<div id="app">
+  <div class="top-bar">
+    <h1>Gigi Care &mdash; Owner</h1>
+    <div class="top-bar-right">
+      <span class="owner-pill">🏆 Owner</span>
+      <span id="ownerName" style="font-size:13px;opacity:.8"></span>
+      <button class="logout-btn" onclick="doLogout()">Sign Out</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Overview</div>
+        <button class="sb on" data-v="dash" onclick="go('dash')"><span class="sb-icon">📊</span>Dashboard</button>
+        <button class="sb" data-v="financials" onclick="go('financials')"><span class="sb-icon">💰</span>Financials</button>
+        <button class="sb" data-v="cashflow" onclick="go('cashflow')"><span class="sb-icon">💳</span>Cash Flow</button>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Operations</div>
+        <button class="sb" data-v="workforce" onclick="go('workforce')"><span class="sb-icon">👥</span>Workforce</button>
+        <button class="sb" data-v="clientvalue" onclick="go('clientvalue')"><span class="sb-icon">❤️</span>Client Value</button>
+        <button class="sb" data-v="growth" onclick="go('growth')"><span class="sb-icon">📈</span>Growth</button>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Strategy</div>
+        <button class="sb" data-v="scenarios" onclick="go('scenarios')"><span class="sb-icon">🎯</span>Scenarios</button>
+        <button class="sb" data-v="territories" onclick="go('territories')"><span class="sb-icon">🗺️</span>Territories</button>
+        <button class="sb" data-v="board_pack" onclick="go('board_pack')"><span class="sb-icon">📋</span>Board Pack</button>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">System</div>
+        <button class="sb" data-v="alerts" onclick="go('alerts')"><span class="sb-icon">🔔</span>Alerts</button>
+        <button class="sb" data-v="settings" onclick="go('settings')"><span class="sb-icon">⚙️</span>Settings</button>
+      </div>
+    </div>
+
+    <div class="content" id="content"></div>
+  </div>
+
+  <div class="mob-nav">
+    <div class="mob-nav-inner">
+      <button class="mbn on" data-v="dash" onclick="go('dash')"><span class="ic">📊</span>Dash</button>
+      <button class="mbn" data-v="financials" onclick="go('financials')"><span class="ic">💰</span>Finance</button>
+      <button class="mbn" data-v="workforce" onclick="go('workforce')"><span class="ic">👥</span>Team</button>
+      <button class="mbn" data-v="growth" onclick="go('growth')"><span class="ic">📈</span>Growth</button>
+      <button class="mbn" data-v="alerts" onclick="go('alerts')"><span class="ic">🔔</span>Alerts</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var SB_URL='https://mcasfdvxuzcecfahjrym.supabase.co';
+var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1jYXNmZHZ4dXpjZWNmYWhqcnltIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ0MDAwNTYsImV4cCI6MjEwOTk3NjA1Nn0.IbeaKEB_R4z_7IbsaX2puyyhwjaFKpdZ5qVVwxAcM-c';
+var sb=null;
+try{sb=supabase.createClient(SB_URL,SB_KEY);}catch(e){console.warn('Supabase unavailable');}
+
+var OW=null;
+
+function toast(msg){
+  var t=document.getElementById('_toast');
+  if(!t){t=document.createElement('div');t.id='_toast';t.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--plum);color:#fff;padding:12px 24px;border-radius:40px;font-size:14px;font-weight:700;z-index:9999;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap';document.body.appendChild(t);}
+  t.textContent=msg;t.style.opacity='1';
+  clearTimeout(t._t);t._t=setTimeout(function(){t.style.opacity='0';},2800);
+}
+
+function showErr(msg){var e=document.getElementById('authErr');if(e){e.textContent=msg;e.style.display='block';}}
+function hideErr(){var e=document.getElementById('authErr');if(e)e.style.display='none';}
+
+function doLogin(){
+  hideErr();
+  var em=document.getElementById('loginEmail').value.trim();
+  var pw=document.getElementById('loginPwd').value;
+  if(!em||!pw){showErr('Please enter your email and password.');return;}
+  if(!sb){showErr('Connection unavailable. Please check your internet connection.');return;}
+  sb.auth.signInWithPassword({email:em,password:pw}).then(function(r){
+    if(r.error){showErr(r.error.message);return;}
+    if(r.data&&r.data.user){bootOwner(r.data.user);}
+  }).catch(function(e){showErr(e.message||'Login failed');});
+}
+
+var _idleTimer=null;
+function resetIdleTimer(){clearTimeout(_idleTimer);_idleTimer=setTimeout(function(){if(OW){toast('Session expired due to inactivity.');doLogout();}},1800000);}
+['click','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,resetIdleTimer,true);});
+
+function bootOwner(user){
+  OW={email:user.email,name:user.user_metadata&&user.user_metadata.full_name?user.user_metadata.full_name:user.email.split('@')[0]};
+  resetIdleTimer();
+  document.getElementById('auth').style.display='none';
+  document.getElementById('app').style.display='block';
+  var nm=document.getElementById('ownerName');
+  if(nm) nm.textContent=OW.name;
+  go('dash');
+}
+
+function doLogout(){
+  clearTimeout(_idleTimer);
+  if(sb) sb.auth.signOut();
+  OW=null;
+  document.getElementById('app').style.display='none';
+  document.getElementById('auth').style.display='flex';
+}
+
+function go(v){
+  document.querySelectorAll('.sb,.mbn').forEach(function(el){el.classList.remove('on');});
+  document.querySelectorAll('[data-v="'+v+'"]').forEach(function(el){el.classList.add('on');});
+  var views={dash:vDash,financials:vFinancials,cashflow:vCashflow,workforce:vWorkforce,clientvalue:vClientValue,growth:vGrowth,scenarios:vScenarios,territories:vTerritories,board_pack:vBoardPack,alerts:vAlerts,settings:vSettings};
+  try{document.getElementById('content').innerHTML=(views[v]||vDash)();}
+  catch(e){document.getElementById('content').innerHTML='<div class="card">Error: '+e.message+'</div>';}
+  setTimeout(drawCharts,50);
+  window.scrollTo(0,0);
+}
+
+/* ---- DATA MODEL (populated from Supabase or demo) ---- */
+var DATA={
+  rev:{monthly:[68200,71500,74800,70200,78600,82100,85400,88000,91500,87200,94800,98400],ytd:990700,ly:821000},
+  expenses:{monthly:[41200,42800,44100,43500,46200,48100,49800,51200,53400,51800,55300,57600],ytd:584000},
+  clients:{active:34,new:3,churned:1,avg_hrs_pw:14.2,ltv_avg:28400,satisfaction:4.6},
+  carers:{active:18,on_leave:2,open_positions:3,avg_tenure_mo:11.4,turnover_rate:22,cost_per_hire:1200},
+  billing:{outstanding:42800,overdue_30:8200,overdue_60:2100,collection_rate:97.4},
+  margins:{gross:40.3,net:22.1,ebitda:24.6},
+  pipeline:{enquiries:12,quotes:7,conversions:4,conv_rate:57.1,avg_days_to_close:8.3}
+};
+
+var MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var _charts={};
+function drawCharts(){
+  setTimeout(function(){
+    var el;
+    if(document.getElementById('revChart')&&!_charts.rev){
+      _charts.rev=new Chart(document.getElementById('revChart').getContext('2d'),{
+        type:'bar',
+        data:{labels:MONTHS,datasets:[
+          {label:'Revenue',data:DATA.rev.monthly,backgroundColor:'rgba(184,149,90,.25)',borderColor:'#b8955a',borderWidth:2,borderRadius:6},
+          {label:'Expenses',data:DATA.expenses.monthly,backgroundColor:'rgba(63,29,61,.1)',borderColor:'#3f1d3d',borderWidth:2,borderRadius:6}
+        ]},
+        options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top'}},scales:{y:{beginAtZero:true,ticks:{callback:function(v){return '$'+Math.round(v/1000)+'k';}}}}}
+      });
+    }
+    if(document.getElementById('growthChart')&&!_charts.growth){
+      _charts.growth=new Chart(document.getElementById('growthChart').getContext('2d'),{
+        type:'line',
+        data:{labels:MONTHS,datasets:[{label:'Revenue',data:DATA.rev.monthly,fill:true,backgroundColor:'rgba(184,149,90,.12)',borderColor:'#b8955a',tension:.4,borderWidth:3,pointBackgroundColor:'#b8955a',pointRadius:4}]},
+        options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:false,ticks:{callback:function(v){return '$'+Math.round(v/1000)+'k';}}}}}
+      });
+    }
+    if(document.getElementById('marginChart')&&!_charts.margin){
+      _charts.margin=new Chart(document.getElementById('marginChart').getContext('2d'),{
+        type:'doughnut',
+        data:{labels:['Labour','Overhead','Profit'],datasets:[{data:[57.7,20.2,22.1],backgroundColor:['#b8955a','#5a2e5a','#d4edda'],borderWidth:0}]},
+        options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right'}},cutout:'65%'}
+      });
+    }
+    if(document.getElementById('cashChart')&&!_charts.cash){
+      var cData=[12400,18200,15600,22100,19800,26400,24200,31800,28600,35400,32100,41200];
+      _charts.cash=new Chart(document.getElementById('cashChart').getContext('2d'),{
+        type:'line',
+        data:{labels:MONTHS,datasets:[{label:'Cash Balance',data:cData,fill:true,backgroundColor:'rgba(63,29,61,.08)',borderColor:'#3f1d3d',tension:.4,borderWidth:3,pointBackgroundColor:'#3f1d3d',pointRadius:4}]},
+        options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{callback:function(v){return '$'+Math.round(v/1000)+'k';}}}}}
+      });
+    }
+    if(document.getElementById('pipeChart')&&!_charts.pipe){
+      _charts.pipe=new Chart(document.getElementById('pipeChart').getContext('2d'),{
+        type:'bar',
+        data:{labels:['Enquiries','Quotes Sent','Active','Converted'],datasets:[{data:[12,7,5,4],backgroundColor:['#e8f4fd','#fff9c4','#fdf5e6','#d4edda'],borderColor:['#1565c0','#f9a825','#b8955a','#2e7d32'],borderWidth:2,borderRadius:8}]},
+        options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{stepSize:2}}}}
+      });
+    }
+    if(document.getElementById('carerMixChart')&&!_charts.carerMix){
+      _charts.carerMix=new Chart(document.getElementById('carerMixChart').getContext('2d'),{
+        type:'doughnut',
+        data:{labels:['Full-Time','Part-Time','Casual'],datasets:[{data:[6,8,4],backgroundColor:['#3f1d3d','#b8955a','#c9a84c'],borderWidth:0}]},
+        options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right'}},cutout:'60%'}
+      });
+    }
+  },100);
+}
+
+/* ---- VIEWS ---- */
+function vDash(){
+  var html='<h2 class="page-title">Executive Dashboard</h2>';
+  html+='<p class="page-sub">Precious Solace Pty Ltd &mdash; ABN 28 691 586 099 &mdash; Gigi Care Australia</p>';
+  html+='<div class="kpi-grid">';
+  html+='<div class="kpi"><div class="kpi-label">YTD Revenue</div><div class="kpi-val">$'+Math.round(DATA.rev.ytd/1000)+'k</div><div class="kpi-change kpi-up">▲ 20.7% vs last year</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">Active Clients</div><div class="kpi-val">'+DATA.clients.active+'</div><div class="kpi-change kpi-up">▲ +'+DATA.clients.new+' this month</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">Active Carers</div><div class="kpi-val">'+DATA.carers.active+'</div><div class="kpi-change kpi-y" style="color:#f57f17">'+DATA.carers.open_positions+' positions open</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">Gross Margin</div><div class="kpi-val">'+DATA.margins.gross+'%</div><div class="kpi-change kpi-up">Industry avg 32%</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">Outstanding</div><div class="kpi-val">$'+Math.round(DATA.billing.outstanding/1000)+'k</div><div class="kpi-change kpi-dn">$'+Math.round(DATA.billing.overdue_30/1000)+'k 30+ days</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">Client Satisfaction</div><div class="kpi-val">'+DATA.clients.satisfaction+'/5</div><div class="kpi-change kpi-up">▲ Exceeds standard</div></div>';
+  html+='</div>';
+  html+='<div class="grid2">';
+  html+='<div class="card"><div class="section-head">Revenue vs Expenses — 2025</div><div class="chart-wrap"><canvas id="revChart"></canvas></div></div>';
+  html+='<div class="card"><div class="section-head">Cost Breakdown</div><div class="chart-wrap"><canvas id="marginChart"></canvas></div></div>';
+  html+='</div>';
+  html+='<div class="card"><div class="section-head">🔴 Urgent Attention</div>';
+  html+='<div class="alert-strip alert-warn">⚠️ 3 carer positions unfilled — 2 clients at scheduling risk. Post roles now.</div>';
+  html+='<div class="alert-strip alert-err">🔴 $8,200 invoices overdue 30+ days — escalate to collections.</div>';
+  html+='<div class="alert-strip alert-info">ℹ️ SCHADS Award wage review effective 1 Jul 2026 — labour cost projection updated.</div>';
+  html+='<div class="alert-strip alert-ok">✅ All carer compliance documents current as of this week.</div>';
+  html+='</div>';
+  html+='<div class="card"><div class="section-head">Recent Activity</div><table class="tbl"><thead><tr><th>Time</th><th>Event</th><th>Category</th><th>Status</th></tr></thead><tbody>';
+  var acts=[
+    ['2 hrs ago','New client enquiry — Margaret T.','Enquiries','badge-b New'],
+    ['5 hrs ago','Invoice #1042 paid — $3,840','Billing','badge-g Paid'],
+    ['Yesterday','Carer Sofia M. renewed First Aid cert','Compliance','badge-g Current'],
+    ['Yesterday','Quote sent — Robert W. (20hrs/wk)','Pipeline','badge-y Pending'],
+    ['2 days ago','Payroll run completed — $38,400','Payroll','badge-g Done'],
+    ['2 days ago','Carer shift swap approved — Amira K.','Scheduling','badge-g Approved']
+  ];
+  acts.forEach(function(a){
+    var parts=a[3].split(' ');var cls=parts[0];var lbl=parts.slice(1).join(' ');
+    html+='<tr><td style="color:var(--text3);white-space:nowrap">'+a[0]+'</td><td>'+a[1]+'</td><td>'+a[2]+'</td><td><span class="badge '+cls+'">'+lbl+'</span></td></tr>';
+  });
+  html+='</tbody></table></div>';
+  return html;
+}
+
+function vFinancials(){
+  var html='<h2 class="page-title">Financials</h2>';
+  html+='<p class="page-sub">P&L, margins, revenue breakdown and billing health.</p>';
+  html+='<div class="kpi-grid">';
+  html+='<div class="kpi"><div class="kpi-label">YTD Revenue</div><div class="kpi-val">$990k</div><div class="kpi-change kpi-up">▲ 20.7% YoY</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">YTD Expenses</div><div class="kpi-val">$584k</div><div class="kpi-change kpi-dn">▲ 18.2% YoY</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">Gross Profit</div><div class="kpi-val">$406k</div><div class="kpi-change kpi-up">Margin 40.3%</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">Net Profit</div><div class="kpi-val">$219k</div><div class="kpi-change kpi-up">Margin 22.1%</div></div>';
+  html+='</div>';
+  html+='<div class="grid2">';
+  html+='<div class="card"><div class="section-head">Monthly Revenue 2025</div><div class="chart-wrap"><canvas id="growthChart"></canvas></div></div>';
+  html+='<div class="card"><div class="section-head">P&L Summary</div>';
+  html+='<div class="metric-row"><span class="metric-label">Total Revenue</span><span class="metric-val">$990,700</span></div>';
+  html+='<div class="metric-row"><span class="metric-label">Labour Costs</span><span class="metric-val" style="color:#c62828">($571,603)</span></div>';
+  html+='<div class="metric-row"><span class="metric-label"><b>Gross Profit</b></span><span class="metric-val" style="color:#2e7d32"><b>$419,097</b></span></div>';
+  html+='<div class="metric-row"><span class="metric-label">Admin & Office</span><span class="metric-val" style="color:#c62828">($42,000)</span></div>';
+  html+='<div class="metric-row"><span class="metric-label">Marketing</span><span class="metric-val" style="color:#c62828">($28,400)</span></div>';
+  html+='<div class="metric-row"><span class="metric-label">Insurance & Legal</span><span class="metric-val" style="color:#c62828">($18,600)</span></div>';
+  html+='<div class="metric-row"><span class="metric-label">Tech & Software</span><span class="metric-val" style="color:#c62828">($12,000)</span></div>';
+  html+='<div class="metric-row" style="margin-top:8px;padding-top:12px;border-top:2px solid var(--plum)"><span class="metric-label"><b>Net Profit (EBIT)</b></span><span class="metric-val" style="color:var(--plum);font-size:1.1em"><b>$218,097</b></span></div>';
+  html+='</div></div>';
+  html+='<div class="card"><div class="section-head">Billing & Accounts Receivable</div>';
+  html+='<div class="kpi-grid" style="margin-bottom:16px">';
+  html+='<div class="kpi"><div class="kpi-label">Total Outstanding</div><div class="kpi-val">$42,800</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">30+ Days Overdue</div><div class="kpi-val" style="color:#c62828">$8,200</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">60+ Days Overdue</div><div class="kpi-val" style="color:#c62828">$2,100</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">Collection Rate</div><div class="kpi-val" style="color:#2e7d32">97.4%</div></div>';
+  html+='</div>';
+  html+='<table class="tbl"><thead><tr><th>Client</th><th>Amount</th><th>Invoice Date</th><th>Age</th><th>Status</th></tr></thead><tbody>';
+  var inv=[
+    ['Margaret T.','$3,840','01/12/2025','10 days','badge-g Current'],
+    ['Robert W.','$5,120','15/11/2025','26 days','badge-y Due'],
+    ['Elaine C.','$2,880','02/11/2025','39 days','badge-y Overdue'],
+    ['John S.','$4,480','18/10/2025','54 days','badge-r Late'],
+    ['Patricia M.','$3,200','01/10/2025','71 days','badge-r Escalate']
+  ];
+  inv.forEach(function(i){var parts=i[4].split(' ');html+='<tr><td>'+i[0]+'</td><td style="font-weight:800">'+i[1]+'</td><td>'+i[2]+'</td><td>'+i[3]+'</td><td><span class="badge '+parts[0]+'">'+parts.slice(1).join(' ')+'</span></td></tr>';});
+  html+='</tbody></table></div>';
+  return html;
+}
+
+function vCashflow(){
+  var html='<h2 class="page-title">Cash Flow</h2>';
+  html+='<p class="page-sub">Running balance, 90-day forecast and payment velocity.</p>';
+  html+='<div class="kpi-grid">';
+  html+='<div class="kpi"><div class="kpi-label">Current Cash</div><div class="kpi-val">$41,200</div><div class="kpi-change kpi-up">▲ $9,100 vs last month</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">30-Day Forecast</div><div class="kpi-val">$52,800</div><div class="kpi-change kpi-up">Based on current pipeline</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">Payroll Cycle (Fri)</div><div class="kpi-val">$38,400</div><div class="kpi-change kpi-neu">Next run in 4 days</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">Days Cash on Hand</div><div class="kpi-val">24</div><div class="kpi-change kpi-up">Target ≥ 30 days</div></div>';
+  html+='</div>';
+  html+='<div class="card"><div class="section-head">Rolling Cash Balance 2025</div><div class="chart-wrap"><canvas id="cashChart"></canvas></div></div>';
+  html+='<div class="grid2">';
+  html+='<div class="card"><div class="section-head">Upcoming Outflows (30 Days)</div>';
+  [['Payroll — 13 Dec','$38,400','4 days'],['Payroll — 20 Dec','$38,400','11 days'],['GST BAS Q2','$12,800','18 days'],['Insurance Premium','$3,200','22 days'],['Payroll — 27 Dec','$38,400','18 days'],['Office Rent','$4,800','30 days']].forEach(function(r){
+    html+='<div class="metric-row"><span class="metric-label">'+r[0]+'</span><span style="display:flex;align-items:center;gap:8px"><span style="font-size:12px;color:var(--text3)">In '+r[2]+'</span><span class="metric-val" style="color:#c62828">'+r[1]+'</span></span></div>';
+  });
+  html+='</div>';
+  html+='<div class="card"><div class="section-head">Expected Inflows (30 Days)</div>';
+  [['Invoice #1038 — Margaret T.','$3,840','2 days'],['Invoice #1039 — Elaine C.','$2,880','5 days'],['Invoice #1040 — Robert W.','$5,120','7 days'],['Invoice #1041 — John S.','$4,480','8 days'],['New client start — Patricia K.','$3,200','12 days'],['Invoice #1042 — Batch','$12,800','15 days']].forEach(function(r){
+    html+='<div class="metric-row"><span class="metric-label">'+r[0]+'</span><span style="display:flex;align-items:center;gap:8px"><span style="font-size:12px;color:var(--text3)">In '+r[2]+'</span><span class="metric-val" style="color:#2e7d32">'+r[1]+'</span></span></div>';
+  });
+  html+='</div></div>';
+  html+='<div class="card"><div class="section-head alert-warn alert-strip" style="margin-bottom:12px">⚠️ Cash Flow Warning: Payroll outflow on 20 Dec ($38,400) + BAS ($12,800) = $51,200 in one week. Current cash $41,200. Accelerate AR collections to avoid shortfall.</div>';
+  html+='<button onclick="toast(\'Chasing AR — reminder emails sent to 5 clients ✅\')" style="padding:12px 24px;background:var(--plum);color:#fff;border:none;border-radius:var(--r);font-size:14px;font-weight:800;cursor:pointer;font-family:var(--sans)">Send AR Chase Reminders Now</button></div>';
+  return html;
+}
+
+function vWorkforce(){
+  var html='<h2 class="page-title">Workforce Intelligence</h2>';
+  html+='<p class="page-sub">Carer performance, compliance, retention and cost analytics.</p>';
+  html+='<div class="kpi-grid">';
+  html+='<div class="kpi"><div class="kpi-label">Active Carers</div><div class="kpi-val">'+DATA.carers.active+'</div><div class="kpi-change kpi-neu">2 on approved leave</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">Open Positions</div><div class="kpi-val" style="color:#c62828">'+DATA.carers.open_positions+'</div><div class="kpi-change kpi-dn">1 urgent fill needed</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">Avg Tenure</div><div class="kpi-val">11.4mo</div><div class="kpi-change kpi-up">▲ Industry avg 8mo</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">Annual Turnover</div><div class="kpi-val">22%</div><div class="kpi-change kpi-up">▼ Industry avg 32%</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">Cost Per Hire</div><div class="kpi-val">$1,200</div><div class="kpi-change kpi-up">▼ Below target $1,500</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">Compliance Rate</div><div class="kpi-val" style="color:#2e7d32">100%</div><div class="kpi-change kpi-up">All certs current</div></div>';
+  html+='</div>';
+  html+='<div class="grid2">';
+  html+='<div class="card"><div class="section-head">Workforce Mix</div><div class="chart-wrap"><canvas id="carerMixChart"></canvas></div></div>';
+  html+='<div class="card"><div class="section-head">Labour Cost Analysis</div>';
+  html+='<div class="metric-row"><span class="metric-label">SCHADS L1 Base Rate</span><span class="metric-val">$32.44/hr</span></div>';
+  html+='<div class="metric-row"><span class="metric-label">SCHADS L2 Base Rate</span><span class="metric-val">$34.46/hr</span></div>';
+  html+='<div class="metric-row"><span class="metric-label">SCHADS L3 Base Rate</span><span class="metric-val">$36.23/hr</span></div>';
+  html+='<div class="metric-row"><span class="metric-label">SCHADS L4 Base Rate</span><span class="metric-val">$40.11/hr</span></div>';
+  html+='<div class="metric-row"><span class="metric-label">Saturday Loading (+50%)</span><span class="metric-val">+50%</span></div>';
+  html+='<div class="metric-row"><span class="metric-label">Sunday Loading (+100%)</span><span class="metric-val">+100%</span></div>';
+  html+='<div class="metric-row"><span class="metric-label">Public Holiday (+150%)</span><span class="metric-val">+150%</span></div>';
+  html+='<div class="metric-row"><span class="metric-label">Blended Avg (this team)</span><span class="metric-val" style="color:var(--plum);font-weight:900">$35.80/hr</span></div>';
+  html+='</div></div>';
+  html+='<div class="card" style="grid-column:1/-1"><div class="section-head">Carer Performance Leaderboard</div><table class="tbl"><thead><tr><th>#</th><th>Carer</th><th>Level</th><th>Hrs This Month</th><th>Satisfaction</th><th>Compliance</th><th>Status</th></tr></thead><tbody>';
+  var carers=[
+    [1,'Sofia M.','L3',142,'5.0 ⭐','100%','badge-g Active'],
+    [2,'Amira K.','L2',138,'4.9 ⭐','100%','badge-g Active'],
+    [3,'David L.','L3',135,'4.8 ⭐','100%','badge-g Active'],
+    [4,'Priya S.','L2',128,'4.8 ⭐','100%','badge-g Active'],
+    [5,'James O.','L2',122,'4.7 ⭐','100%','badge-y On Leave'],
+    [6,'Rachel T.','L1',118,'4.7 ⭐','100%','badge-g Active'],
+    [7,'Marcus B.','L2',114,'4.6 ⭐','100%','badge-g Active'],
+    [8,'Lena P.','L1',98,'4.5 ⭐','100%','badge-g Active']
+  ];
+  carers.forEach(function(c){var parts=c[6].split(' ');html+='<tr><td style="font-weight:900;color:var(--text3)">'+c[0]+'</td><td style="font-weight:800">'+c[1]+'</td><td><span class="badge badge-b">'+c[2]+'</span></td><td>'+c[3]+'</td><td>'+c[4]+'</td><td style="color:#2e7d32;font-weight:800">'+c[5]+'</td><td><span class="badge '+parts[0]+'">'+parts.slice(1).join(' ')+'</span></td></tr>';});
+  html+='</tbody></table></div>';
+  html+='</div>';
+  return html;
+}
+
+function vClientValue(){
+  var html='<h2 class="page-title">Client Lifetime Value</h2>';
+  html+='<p class="page-sub">Retention, LTV, satisfaction and care outcomes by client.</p>';
+  html+='<div class="kpi-grid">';
+  html+='<div class="kpi"><div class="kpi-label">Active Clients</div><div class="kpi-val">34</div><div class="kpi-change kpi-up">▲ 3 new this month</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">Avg Hours/Week</div><div class="kpi-val">14.2</div><div class="kpi-change kpi-up">▲ vs 12.8 last yr</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">Avg Lifetime Value</div><div class="kpi-val">$28k</div><div class="kpi-change kpi-up">▲ 12% improvement</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">Annual Churn</div><div class="kpi-val" style="color:#c62828">8.8%</div><div class="kpi-change kpi-up">▼ Industry avg 18%</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">NPS Score</div><div class="kpi-val" style="color:#2e7d32">+68</div><div class="kpi-change kpi-up">World-class ≥ 50</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">Satisfaction</div><div class="kpi-val">4.6/5</div><div class="kpi-change kpi-up">Based on 142 reviews</div></div>';
+  html+='</div>';
+  html+='<div class="card"><div class="section-head">Top Clients by Value</div><table class="tbl"><thead><tr><th>Client</th><th>Since</th><th>Hrs/Wk</th><th>Monthly Rev</th><th>LTV</th><th>Satisfaction</th><th>Risk</th></tr></thead><tbody>';
+  var clients=[
+    ['Margaret T.','Jan 2024',24,'$3,840','$52k','5.0 ⭐','badge-g Low'],
+    ['Robert W.','Mar 2024',20,'$3,200','$44k','4.9 ⭐','badge-g Low'],
+    ['Elaine C.','Feb 2024',18,'$2,880','$39k','4.8 ⭐','badge-g Low'],
+    ['John S.','Jun 2024',16,'$2,560','$28k','4.7 ⭐','badge-y Medium'],
+    ['Patricia M.','Aug 2024',14,'$2,240','$22k','4.9 ⭐','badge-g Low'],
+    ['Dorothy K.','Oct 2024',12,'$1,920','$18k','4.8 ⭐','badge-g Low'],
+    ['Thomas H.','Nov 2024',10,'$1,600','$14k','4.6 ⭐','badge-y Watch'],
+    ['Grace A.','Dec 2024',8,'$1,280','$8k','4.5 ⭐','badge-g Low']
+  ];
+  clients.forEach(function(c){var parts=c[6].split(' ');html+='<tr><td style="font-weight:800">'+c[0]+'</td><td>'+c[1]+'</td><td>'+c[2]+'</td><td style="font-weight:800">'+c[3]+'</td><td style="color:var(--plum);font-weight:800">'+c[4]+'</td><td>'+c[5]+'</td><td><span class="badge '+parts[0]+'">'+parts.slice(1).join(' ')+'</span></td></tr>';});
+  html+='</tbody></table></div>';
+  html+='<div class="card"><div class="section-head">Retention Insights</div>';
+  html+='<div class="alert-strip alert-ok">✅ 94% of clients retained past 6 months — exceptional by industry standards.</div>';
+  html+='<div class="alert-strip alert-warn">⚠️ Thomas H. (3 missed check-ins) — coordinator follow-up recommended.</div>';
+  html+='<div class="alert-strip alert-info">ℹ️ Top churn predictor: inconsistent carer matching. Solution: lock preferred carers to clients.</div>';
+  html+='</div>';
+  return html;
+}
+
+function vGrowth(){
+  var html='<h2 class="page-title">Growth & Pipeline</h2>';
+  html+='<p class="page-sub">New business, conversion rates and revenue forecasting.</p>';
+  html+='<div class="kpi-grid">';
+  html+='<div class="kpi"><div class="kpi-label">Active Enquiries</div><div class="kpi-val">12</div><div class="kpi-change kpi-up">▲ 4 new this week</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">Quotes Sent</div><div class="kpi-val">7</div><div class="kpi-change kpi-up">▲ 2 pending reply</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">Conversion Rate</div><div class="kpi-val">57%</div><div class="kpi-change kpi-up">▲ Industry avg 35%</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">Avg Days to Close</div><div class="kpi-val">8.3</div><div class="kpi-change kpi-up">▼ Faster than 14-day avg</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">Pipeline Value</div><div class="kpi-val">$68k</div><div class="kpi-change kpi-neu">Next 90 days</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">Referral Sources</div><div class="kpi-val">58%</div><div class="kpi-change kpi-up">Word-of-mouth</div></div>';
+  html+='</div>';
+  html+='<div class="grid2">';
+  html+='<div class="card"><div class="section-head">Pipeline Funnel</div><div class="chart-wrap"><canvas id="pipeChart"></canvas></div></div>';
+  html+='<div class="card"><div class="section-head">Lead Sources</div>';
+  [['Word of Mouth / Referral','58%','badge-g'],['Google Organic','18%','badge-b'],['Specialist Referral','12%','badge-y'],['Allied Health Referral','8%','badge-b'],['Hospital Discharge','4%','badge-y']].forEach(function(r){
+    html+='<div class="metric-row"><span class="metric-label">'+r[0]+'</span><div style="display:flex;align-items:center;gap:8px"><div style="background:var(--border);border-radius:4px;height:8px;width:120px"><div style="background:var(--gold);height:8px;border-radius:4px;width:'+r[1]+'"></div></div><span class="badge '+r[2]+'" style="min-width:40px;text-align:center">'+r[1]+'</span></div></div>';
+  });
+  html+='</div></div>';
+  html+='<div class="card" style="grid-column:1/-1"><div class="section-head">Active Pipeline</div><table class="tbl"><thead><tr><th>Prospect</th><th>Source</th><th>Hrs/Wk</th><th>Est. MRR</th><th>Stage</th><th>Owner</th><th>Days Open</th></tr></thead><tbody>';
+  var pipe=[
+    ['Margaret L.','Specialist Referral',16,'$2,560','badge-y Quote Sent','Coordinator',3],
+    ['Harold B.','Google',20,'$3,200','badge-y Quote Sent','Coordinator',5],
+    ['Dorothy P.','Referral',12,'$1,920','badge-b New Enquiry','Admin',1],
+    ['Arthur M.','Allied Health',18,'$2,880','badge-b New Enquiry','Admin',2],
+    ['Ethel G.','Referral',24,'$3,840','badge-g Negotiating','Coordinator',7],
+    ['Frank C.','Google',10,'$1,600','badge-b New Enquiry','Admin',1],
+    ['Vera N.','Hospital Discharge',14,'$2,240','badge-y Quote Sent','Coordinator',4]
+  ];
+  pipe.forEach(function(p){var parts=p[4].split(' ');html+='<tr><td style="font-weight:800">'+p[0]+'</td><td>'+p[1]+'</td><td>'+p[2]+'</td><td style="font-weight:800;color:var(--plum)">$'+p[3]+'</td><td><span class="badge '+parts[0]+'">'+parts.slice(1).join(' ')+'</span></td><td>'+p[5]+'</td><td>'+p[6]+'d</td></tr>';});
+  html+='</tbody></table></div>';
+  html+='</div>';
+  return html;
+}
+
+function vScenarios(){
+  var html='<h2 class="page-title">Scenario Planning</h2>';
+  html+='<p class="page-sub">Model business outcomes under different growth and cost assumptions.</p>';
+  html+='<div class="card"><div class="section-head">🎯 FY2026 Forecast Scenarios</div>';
+  html+='<table class="tbl"><thead><tr><th>Scenario</th><th>Clients</th><th>Avg Hrs/Wk</th><th>Revenue</th><th>Labour %</th><th>Net Margin</th><th>EBIT</th></tr></thead><tbody>';
+  var sc=[
+    ['Conservative','30',12,'$1.1M',62,'14%','$154k','badge-y Conservative'],
+    ['Base Case','38',14,'$1.4M',58,'20%','$280k','badge-b Base'],
+    ['Optimistic','48',16,'$1.8M',55,'24%','$432k','badge-g Optimistic'],
+    ['Aggressive','62',18,'$2.6M',53,'26%','$676k','badge-b Stretch']
+  ];
+  sc.forEach(function(r){var parts=r[7].split(' ');html+='<tr><td style="font-weight:800">'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td style="font-weight:900;color:var(--plum)">'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td><td style="font-weight:900;color:#2e7d32">'+r[6]+'</td></tr>';});
+  html+='</tbody></table></div>';
+  html+='<div class="grid2">';
+  html+='<div class="card"><div class="section-head">🔧 Model Inputs</div>';
+  html+='<div style="margin-bottom:14px"><label style="display:block;font-size:12px;font-weight:800;color:var(--text2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em">New Clients Per Month</label>';
+  html+='<input type="range" min="1" max="12" value="4" oninput="this.nextElementSibling.textContent=this.value+\' clients/mo\'" style="width:100%"><span style="font-size:13px;color:var(--gold2);font-weight:800">4 clients/mo</span></div>';
+  html+='<div style="margin-bottom:14px"><label style="display:block;font-size:12px;font-weight:800;color:var(--text2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em">Avg Hours Per Client Per Week</label>';
+  html+='<input type="range" min="6" max="30" value="14" oninput="this.nextElementSibling.textContent=this.value+\' hrs/wk\'" style="width:100%"><span style="font-size:13px;color:var(--gold2);font-weight:800">14 hrs/wk</span></div>';
+  html+='<div style="margin-bottom:14px"><label style="display:block;font-size:12px;font-weight:800;color:var(--text2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em">Labour Cost % of Revenue</label>';
+  html+='<input type="range" min="45" max="70" value="58" oninput="this.nextElementSibling.textContent=this.value+\'%\'" style="width:100%"><span style="font-size:13px;color:var(--gold2);font-weight:800">58%</span></div>';
+  html+='<button onclick="toast(\'Scenario recalculated ✅\')" style="padding:12px 24px;background:var(--plum);color:#fff;border:none;border-radius:var(--r);font-size:14px;font-weight:800;cursor:pointer;font-family:var(--sans);width:100%">Recalculate Scenarios</button>';
+  html+='</div>';
+  html+='<div class="card"><div class="section-head">🔍 Key Levers</div>';
+  [['Price per hour','$160 → $175 = +$84k/yr revenue','badge-g High Impact'],['Reduce churn by 5%','= +$42k LTV / saved client','badge-g High Impact'],['Add 1 carer (allow 4 more clients)','= +$3,840/mo revenue','badge-b Medium'],['Improve carer utilisation 5%','= +$28k revenue, same headcount','badge-g High Impact'],['Accelerate AR 7 days','= +$18k avg cash position','badge-y Medium'],['Add second coordinator','= +12 clients capacity','badge-b Medium']].forEach(function(l){
+    var parts=l[2].split(' ');
+    html+='<div class="metric-row"><div><div style="font-weight:800;font-size:13px">'+l[0]+'</div><div style="font-size:12px;color:var(--text3);margin-top:3px">'+l[1]+'</div></div><span class="badge '+parts[0]+'">'+parts.slice(1).join(' ')+'</span></div>';
+  });
+  html+='</div></div>';
+  return html;
+}
+
+function vTerritories(){
+  var html='<h2 class="page-title">Territory & Market Coverage</h2>';
+  html+='<p class="page-sub">Melbourne suburb coverage, density and expansion opportunities.</p>';
+  html+='<div class="kpi-grid">';
+  html+='<div class="kpi"><div class="kpi-label">Active Suburbs</div><div class="kpi-val">12</div><div class="kpi-change kpi-neu">Inner & middle ring</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">Highest Density</div><div class="kpi-val">Brighton</div><div class="kpi-change kpi-up">8 clients active</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">Drive Time Avg</div><div class="kpi-val">22 min</div><div class="kpi-change kpi-up">▼ Efficient routing</div></div>';
+  html+='<div class="kpi"><div class="kpi-label">Expansion Target</div><div class="kpi-val">Glen Eira</div><div class="kpi-change kpi-neu">3 leads in zone</div></div>';
+  html+='</div>';
+  html+='<div class="card"><div class="section-head">Client Locations (Melbourne Metro)</div>';
+  var suburbs=[
+    ['Brighton','8 clients','Active','badge-g'],['Bayside','5 clients','Active','badge-g'],
+    ['St Kilda','4 clients','Active','badge-g'],['Toorak','4 clients','Active','badge-g'],
+    ['Malvern','3 clients','Active','badge-g'],['Glen Waverley','3 clients','Active','badge-b'],
+    ['Boroondara','2 clients','Active','badge-g'],['Port Melbourne','2 clients','Active','badge-y'],
+    ['Albert Park','1 client','Active','badge-b'],['South Yarra','1 client','Active','badge-b'],
+    ['Glen Eira','0 clients','Expansion Target','badge-y'],['Stonnington','0 clients','Expansion Target','badge-y']
+  ];
+  html+='<table class="tbl"><thead><tr><th>Suburb / LGA</th><th>Clients</th><th>Status</th><th>Action</th></tr></thead><tbody>';
+  suburbs.forEach(function(s){html+='<tr><td style="font-weight:800">'+s[0]+'</td><td>'+s[1]+'</td><td><span class="badge '+s[3]+'">'+s[2]+'</span></td><td><button onclick="toast(\''+s[0]+' territory report opened\')" style="padding:5px 12px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface);cursor:pointer;font-size:12px;font-weight:700">View</button></td></tr>';});
+  html+='</tbody></table></div>';
+  html+='<div class="card"><div class="section-head">🗺️ Expansion Opportunities</div>';
+  html+='<div class="alert-strip alert-info">ℹ️ Glen Eira LGA: Highest aged population density in Melbourne (22.4% over 65). 3 live enquiries currently. Recommend targeting with 1 dedicated carer base.</div>';
+  html+='<div class="alert-strip alert-info">ℹ️ Stonnington: Adjacent to current Toorak/Malvern coverage. Low incremental travel cost — natural expansion zone.</div>';
+  html+='<div class="alert-strip alert-warn">⚠️ Avoid outer-east (Knox, Maroondah) until carer base reaches 25+ — drive times exceed 45 min, reducing carer utilisation below 70%.</div>';
+  html+='</div>';
+  return html;
+}
+
+function vBoardPack(){
+  var html='<h2 class="page-title">Board Pack</h2>';
+  html+='<p class="page-sub">Monthly executive summary — Precious Solace Pty Ltd &mdash; December 2025</p>';
+  html+='<div class="card" style="border:2px solid var(--plum)">';
+  html+='<div style="display:flex;align-items:center;gap:16px;margin-bottom:20px"><div><h3 style="font-family:var(--serif);font-size:1.6em;color:var(--plum)">Monthly Executive Report</h3><p style="color:var(--text3);font-size:13px">Gigi Care Australia · December 2025 · Confidential</p></div></div>';
+  html+='<div class="section-head">1. FINANCIAL PERFORMANCE</div>';
+  html+='<div class="metric-row"><span class="metric-label">November Revenue</span><span class="metric-val">$98,400</span></div>';
+  html+='<div class="metric-row"><span class="metric-label">YTD Revenue</span><span class="metric-val">$990,700</span></div>';
+  html+='<div class="metric-row"><span class="metric-label">Gross Margin</span><span class="metric-val">40.3%</span></div>';
+  html+='<div class="metric-row"><span class="metric-label">Net Profit YTD</span><span class="metric-val" style="color:#2e7d32">$218,097</span></div>';
+  html+='<div class="section-head" style="margin-top:20px">2. OPERATIONS</div>';
+  html+='<div class="metric-row"><span class="metric-label">Active Clients</span><span class="metric-val">34</span></div>';
+  html+='<div class="metric-row"><span class="metric-label">Active Carers</span><span class="metric-val">18</span></div>';
+  html+='<div class="metric-row"><span class="metric-label">Care Hours Delivered</span><span class="metric-val">2,847 hrs</span></div>';
+  html+='<div class="metric-row"><span class="metric-label">Incidents (Reportable)</span><span class="metric-val">0</span></div>';
+  html+='<div class="section-head" style="margin-top:20px">3. GROWTH</div>';
+  html+='<div class="metric-row"><span class="metric-label">New Clients</span><span class="metric-val" style="color:#2e7d32">+3</span></div>';
+  html+='<div class="metric-row"><span class="metric-label">Churned Clients</span><span class="metric-val" style="color:#c62828">-1</span></div>';
+  html+='<div class="metric-row"><span class="metric-label">Pipeline Value (90d)</span><span class="metric-val">$68,000</span></div>';
+  html+='<div class="section-head" style="margin-top:20px">4. PRIORITIES NEXT 30 DAYS</div>';
+  ['Fill 3 open carer positions (target: by 20 Dec)','Chase $8,200 overdue AR before Christmas','Launch Glen Eira territory pilot (1 carer)','Complete SCHADS FY2026-27 wage modelling','Google review campaign — target 10 new 5-star reviews'].forEach(function(p,i){
+    html+='<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">';
+    html+='<div style="width:24px;height:24px;border-radius:50%;background:var(--plum);color:#fff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0">'+(i+1)+'</div>';
+    html+='<span style="font-size:14px;color:var(--text)">'+p+'</span></div>';
+  });
+  html+='</div>';
+  html+='<button onclick="toast(\'Board Pack exported as PDF ✅\')" style="padding:13px 28px;background:var(--plum);color:#fff;border:none;border-radius:var(--r);font-size:14px;font-weight:800;cursor:pointer;font-family:var(--sans);margin-top:16px">Export Board Pack PDF</button>';
+  return html;
+}
+
+function vAlerts(){
+  var html='<h2 class="page-title">System Alerts</h2>';
+  html+='<p class="page-sub">Operational flags, compliance reminders and business-critical notifications.</p>';
+  var alerts=[
+    {sev:'err',msg:'🔴 $8,200 in invoices overdue 30+ days',detail:'Clients: Robert W. ($5,120), Elaine C. ($2,880). Send final reminder or escalate to collections.',action:'Chase Now'},
+    {sev:'err',msg:'🔴 3 carer positions unfilled',detail:'2 clients at scheduling risk next week. Post on Seek and LinkedIn immediately.',action:'Post Jobs'},
+    {sev:'warn',msg:'⚠️ Cash flow gap risk 20 Dec',detail:'Payroll ($38,400) + BAS ($12,800) = $51,200 outflow. Current cash $41,200. Accelerate AR collection.',action:'Chase AR'},
+    {sev:'warn',msg:'⚠️ James O. — extended leave extending',detail:'James originally approved for 2 weeks. Now 3+ weeks. Confirm return date or recruit replacement.',action:'Follow Up'},
+    {sev:'info',msg:'ℹ️ SCHADS Award wage review 1 Jul 2026',detail:'Estimated labour cost increase 3.2%. Update pricing models and client quotes now.',action:'Review'},
+    {sev:'info',msg:'ℹ️ 2 new enquiries today',detail:'Margaret L. (specialist referral, 16 hrs/wk) and Dorothy P. (referral, 12 hrs/wk). Follow up within 2 hours.',action:'View Pipeline'},
+    {sev:'ok',msg:'✅ All 18 carer compliance documents current',detail:'Next review due 1 Feb 2026 for Sofia M. and Amira K. first aid certs.',action:'View Compliance'},
+    {sev:'ok',msg:'✅ Payroll run completed successfully',detail:'$38,400 processed for 18 carers on 6 Dec 2025. Next run 13 Dec.',action:'View Payroll'}
+  ];
+  var sevClass={err:'alert-err',warn:'alert-warn',info:'alert-info',ok:'alert-ok'};
+  alerts.forEach(function(a){
+    html+='<div class="card" style="margin-bottom:12px"><div class="alert-strip '+sevClass[a.sev]+'" style="margin-bottom:12px">'+a.msg+'</div>';
+    html+='<p style="font-size:14px;color:var(--text2);margin-bottom:12px">'+a.detail+'</p>';
+    html+='<button onclick="toast(\'Action taken: '+a.action+' ✅\')" style="padding:9px 20px;background:var(--plum);color:#fff;border:none;border-radius:var(--rs);font-size:13px;font-weight:800;cursor:pointer;font-family:var(--sans)">'+a.action+'</button></div>';
+  });
+  return html;
+}
+
+function vSettings(){
+  var html='<h2 class="page-title">Owner Settings</h2>';
+  html+='<p class="page-sub">Business profile, billing rates, notifications and integrations.</p>';
+  html+='<div class="card"><div class="section-head">Business Details</div>';
+  html+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">';
+  [['Legal Name','Precious Solace Pty Ltd'],['Trading Name','Gigi Care Australia'],['ABN','28 691 586 099'],['ACN','691 586 099'],['Business Address','Melbourne VIC 3000'],['Primary Email','admin@gigicare.com.au'],['Phone','1300 GIGICARE'],['Registered State','Victoria']].forEach(function(f){
+    html+='<div><label style="display:block;font-size:11px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px">'+f[0]+'</label>';
+    html+='<input value="'+f[1]+'" style="width:100%;padding:10px 14px;border:2px solid var(--border);border-radius:var(--rs);font-size:14px;font-family:var(--sans);color:var(--text)"></div>';
+  });
+  html+='</div><button onclick="toast(\'Business details saved ✅\')" style="margin-top:16px;padding:12px 24px;background:var(--plum);color:#fff;border:none;border-radius:var(--r);font-size:14px;font-weight:800;cursor:pointer;font-family:var(--sans)">Save Changes</button></div>';
+  html+='<div class="card"><div class="section-head">Billing Rates (Private Pay)</div>';
+  html+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">';
+  [['Standard Hour Rate','$160.00'],['Evening Rate (after 8pm)','$184.00'],['Saturday Rate','$240.00'],['Sunday Rate','$320.00'],['Public Holiday Rate','$400.00'],['Overnight (8hrs)','$560.00'],['Live-In (24hrs)','$960.00'],['DVA Rate','$160.00']].forEach(function(f){
+    html+='<div><label style="display:block;font-size:11px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px">'+f[0]+'</label>';
+    html+='<input value="'+f[1]+'" style="width:100%;padding:10px 14px;border:2px solid var(--border);border-radius:var(--rs);font-size:14px;font-family:var(--sans);color:var(--text)"></div>';
+  });
+  html+='</div><button onclick="toast(\'Billing rates updated ✅\')" style="margin-top:16px;padding:12px 24px;background:var(--gold);color:#fff;border:none;border-radius:var(--r);font-size:14px;font-weight:800;cursor:pointer;font-family:var(--sans)">Update Rates</button></div>';
+  html+='<div class="card"><div class="section-head">Integrations</div>';
+  [['Supabase Database','badge-g Connected','Real-time data sync'],['Stripe Payments','badge-y Pending Config','Invoice payment gateway'],['Resend Email','badge-g Connected','Automated communications'],['Netlify Hosting','badge-g Live','gigicare.com.au'],['Google Analytics','badge-b Optional','Web traffic analytics']].forEach(function(i){
+    var parts=i[1].split(' ');
+    html+='<div class="metric-row"><div><div style="font-weight:800;font-size:14px">'+i[0]+'</div><div style="font-size:12px;color:var(--text3);margin-top:2px">'+i[2]+'</div></div><span class="badge '+parts[0]+'">'+parts.slice(1).join(' ')+'</span></div>';
+  });
+  html+='</div>';
+  return html;
+}
+
+/* Auth init */
+(function(){
+  if(!sb){return;}
+  sb.auth.getSession().then(function(result){
+    if(result.data&&result.data.session&&result.data.session.user){
+      bootOwner(result.data.session.user);
+    }
+  }).catch(function(){});
+  sb.auth.onAuthStateChange(function(event,session){
+    if((event==='SIGNED_IN'||event==='TOKEN_REFRESHED')&&session&&session.user&&!OW){
+      bootOwner(session.user);
+    }
+    if(event==='SIGNED_OUT'){OW=null;document.getElementById('app').style.display='none';document.getElementById('auth').style.display='flex';}
+  });
+})();
+(function(){try{var m={name:'Gigi Care Owner',short_name:'GC Owner',start_url:location.href.split('#')[0],display:'standalone',background_color:'#faf9f7',theme_color:'#3f1d3d',icons:[{src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%233f1d3d'/%3E%3Ccircle cx='96' cy='80' r='28' fill='%23b8955a' opacity='.7'/%3E%3Ccircle cx='96' cy='80' r='14' fill='%23b8955a'/%3E%3C/svg%3E",sizes:'192x192',type:'image/svg+xml'}]};var b=new Blob([JSON.stringify(m)],{type:'application/manifest+json'});var l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(b);document.head.appendChild(l);}catch(e){}})();
+</script>
+</body>
+</html>

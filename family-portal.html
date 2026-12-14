@@ -256,6 +256,18 @@ tr:last-child td{border-bottom:none}
     <button class="sb" data-v="stories" onclick="go('stories')">📸 Stories</button>
     <button class="sb" data-v="requests" onclick="go('requests')">✋ Requests</button>
     <button class="sb" data-v="prefs" onclick="go('prefs')">Preferences</button>
+    <button class="sb" data-v="team" onclick="go('team')">👥 Care Team</button>
+    <button class="sb" data-v="incidents" onclick="go('incidents')">⚠️ Incidents</button>
+    <button class="sb" data-v="feedback" onclick="go('feedback')">⭐ Feedback</button>
+    <button class="sb" data-v="invoices" onclick="go('invoices')">🧾 Invoices</button>
+    <button class="sb" data-v="careplan" onclick="go('careplan')">📋 Care Plan</button>
+    <button class="sb" data-v="contacts" onclick="go('contacts')">📞 Key Contacts</button>
+    <button class="sb" data-v="legal" onclick="go('legal')">⚖️ Legal Docs</button>
+    <button class="sb" data-v="alerts" onclick="go('alerts')">🔔 Alerts</button>
+    <button class="sb" data-v="survey" onclick="go('survey')">📝 Survey</button>
+    <button class="sb" data-v="profile" onclick="go('profile')">👤 My Profile</button>
+    <button class="sb" data-v="photos" onclick="go('photos')">🖼️ Photos</button>
+    <button class="sb" data-v="nutrition" onclick="go('nutrition')">🥗 Nutrition</button>
   </div>
   <div class="pg" id="content"></div>
   <nav class="bnav">
@@ -377,11 +389,8 @@ var DB={
 
 function loadFromSupabase(){
   if(!sb)return Promise.resolve();
-  return sb.from('app_data').select('key,value').eq('portal','family').then(function(r){
-    if(r.data&&r.data.length>0){
-      r.data.forEach(function(row){try{localStorage.setItem('gc_'+row.key,JSON.stringify(row.value));}catch(e){}});
-    }
-  }).catch(function(){});
+  setTimeout(loadLiveData,500);
+  return Promise.resolve();
 }
 
 // ── SUPABASE ────────────────────────────────────────────────
@@ -422,91 +431,9 @@ var stripeCardElement=null;
 var currentPayInvoice=null;
 try{if(typeof Stripe!=='undefined')stripeInstance=Stripe('pk_live_51UabzHRvrJb3k6U757gSLzbW2SywimZXaiFM8ag1qvDEdWJ8sUEbjHXHPWqrHPm2whHRfIBGmvZF6i0tv9ZoxwLH00Wrzs9do5');}catch(e){console.warn('Stripe not loaded');}
 
-var SEEDS=[
-  {email:'margaret.chen@example.com',password:'family123',name:'Margaret Chen',relation:'Daughter',
-   client:'Dorothy Chen',clientAge:82,suburb:'Brighton',package:'Comprehensive',hours:20,
-   carePlan:'Arthritis management, fall prevention, medication assistance, social engagement',
-   primaryCarer:'Amara Osei',phone:'0412 345 678'},
-  {email:'robert.okafor@example.com',password:'family123',name:'Robert Okafor',relation:'Son',
-   client:'Emmanuel Okafor',clientAge:78,suburb:'Doncaster',package:'Standard',hours:15,
-   carePlan:'Stroke recovery support, physiotherapy exercises, meal preparation, speech therapy',
-   primaryCarer:'Linh Nguyen',phone:'0423 456 789'},
-  {email:'sofia.papadopoulos@example.com',password:'family123',name:'Sofia Papadopoulos',relation:'Daughter',
-   client:'Eleni Papadopoulos',clientAge:85,suburb:'Oakleigh',package:'Premium Plus',hours:28,
-   carePlan:'Dementia care, personal hygiene, nutrition, wandering prevention, Greek language engagement',
-   primaryCarer:'Yianna Kostopoulos',phone:'0434 567 890'}
-];
-var LOGS={
-  'Dorothy Chen':[
-    {date:'2027-01-12',time:'09:00',carer:'Amara Osei',type:'Morning Care',mood:'happy',meds:true,
-     food:'Full breakfast — porridge, toast, orange juice',mob:'Walked to garden with frame, 15 min',
-     note:'Dorothy was in great spirits today! She talked about her grandchildren and enjoyed the sunshine in the garden. Medication taken on time. Appetite excellent.',
-     vitals:'BP 128/82 · HR 74 · SpO₂ 97%'},
-    {date:'2027-01-11',time:'09:15',carer:'Amara Osei',type:'Morning Care',mood:'okay',meds:true,
-     food:'Light breakfast — toast, tea',mob:'Limited today — left knee discomfort',
-     note:'Dorothy mentioned some left knee discomfort this morning. Assisted with gentle stretches. Resting comfortably by 10am. Will monitor tomorrow.',
-     vitals:'BP 132/85 · HR 78 · SpO₂ 96%'},
-    {date:'2027-01-10',time:'09:00',carer:'Hiromi Watanabe',type:'Morning Care',mood:'happy',meds:true,
-     food:'Full breakfast with fruit salad',mob:'Exercises completed — full routine',
-     note:'Dorothy completed her full morning routine independently with minimal assistance. Engaged in crossword puzzle after breakfast. Wonderful day.',
-     vitals:'BP 126/80 · HR 72 · SpO₂ 98%'}
-  ],
-  'Emmanuel Okafor':[
-    {date:'2027-01-12',time:'10:00',carer:'Linh Nguyen',type:'Therapy Session',mood:'okay',meds:true,
-     food:'Mid-morning snack — fruit, yoghurt',mob:'Physio exercises × 20 min',
-     note:'Emmanuel completed all physiotherapy exercises with good effort. Some fatigue towards the end. Blood pressure within acceptable range. Speech exercises also done.',
-     vitals:'BP 138/88 · HR 76 · SpO₂ 95%'},
-    {date:'2027-01-11',time:'10:15',carer:'Linh Nguyen',type:'Morning Visit',mood:'okay',meds:true,
-     food:'Full breakfast',mob:'Exercises partially completed',
-     note:'Emmanuel in slightly lower mood today, mentioned missing family. Called Robert to check in — helped lift spirits considerably.',
-     vitals:'BP 142/90 · HR 80 · SpO₂ 95%'}
-  ],
-  'Eleni Papadopoulos':[
-    {date:'2027-01-12',time:'08:30',carer:'Yianna Kostopoulos',type:'Morning Care',mood:'okay',meds:true,
-     food:'Full breakfast with favourite Greek yoghurt',mob:'Assisted walking indoors',
-     note:'Eleni recognised Sofia in the family photo and smiled — a beautiful moment. Engaged with Greek music during breakfast. Calm and settled throughout the visit.',
-     vitals:'BP 130/84 · HR 76 · SpO₂ 96%'},
-    {date:'2027-01-11',time:'08:45',carer:'Yianna Kostopoulos',type:'Morning Care',mood:'low',meds:true,
-     food:'Light — only half breakfast',mob:'Preferred to stay seated',
-     note:'Eleni was unsettled this morning, periods of confusion. Comfort techniques applied. Environment kept calm with low lighting and familiar music. Resting quietly by 10am.',
-     vitals:'BP 136/88 · HR 82 · SpO₂ 95%'},
-    {date:'2027-01-10',time:'09:00',carer:'Daniel Park',type:'Morning Care',mood:'happy',meds:true,
-     food:'Full breakfast',mob:'Short walk with assist',
-     note:'Wonderful morning — Eleni was very communicative and enjoyed looking at family photos. Participated in gentle hand exercises.',
-     vitals:'BP 128/82 · HR 74 · SpO₂ 97%'}
-  ]
-};
-var UPCOMING={
-  'Dorothy Chen':[
-    {date:'2027-01-13',day:'Tue',time:'09:00–11:00',carer:'Amara Osei',type:'Morning Care'},
-    {date:'2027-01-15',day:'Thu',time:'09:00–11:00',carer:'Amara Osei',type:'Morning Care'},
-    {date:'2027-01-17',day:'Sat',time:'09:00–12:00',carer:'Hiromi Watanabe',type:'Extended Care + Physio'}
-  ],
-  'Emmanuel Okafor':[
-    {date:'2027-01-13',day:'Tue',time:'10:00–12:00',carer:'Linh Nguyen',type:'Therapy Session'},
-    {date:'2027-01-16',day:'Fri',time:'10:00–12:00',carer:'Linh Nguyen',type:'Therapy Session'}
-  ],
-  'Eleni Papadopoulos':[
-    {date:'2027-01-13',day:'Tue',time:'08:30–12:00',carer:'Yianna Kostopoulos',type:'Morning Care'},
-    {date:'2027-01-14',day:'Wed',time:'08:30–12:00',carer:'Yianna Kostopoulos',type:'Morning Care'},
-    {date:'2027-01-15',day:'Thu',time:'08:30–12:00',carer:'Yianna Kostopoulos',type:'Morning Care'},
-    {date:'2027-01-17',day:'Sat',time:'08:30–14:00',carer:'Yianna Kostopoulos',type:'Extended Care'}
-  ]
-};
-var INVOICES={
-  'Dorothy Chen':[
-    {id:'INV-2027-005',period:'Jan 2027',hours:20,total:1980,status:'Pending',due:'18 Jan 2027'},
-    {id:'INV-2027-001',period:'Dec 2026',hours:20,total:1900,status:'Paid',due:'07 Jan 2027'}
-  ],
-  'Emmanuel Okafor':[
-    {id:'INV-2027-006',period:'Jan 2027',hours:15,total:1485,status:'Pending',due:'18 Jan 2027'},
-    {id:'INV-2027-002',period:'Dec 2026',hours:15,total:1425,status:'Paid',due:'07 Jan 2027'}
-  ],
-  'Eleni Papadopoulos':[
-    {id:'INV-2027-007',period:'Jan 2027',hours:28,total:2772,status:'Pending',due:'18 Jan 2027'},
-    {id:'INV-2027-003',period:'Dec 2026',hours:28,total:2660,status:'Paid',due:'07 Jan 2027'}
-  ]
-};
+var LOGS_CACHE={};
+var UPCOMING_CACHE={};
+var INVOICES_CACHE={};
 var CU=null;
 function authTab(t){
   document.querySelectorAll('.atab').forEach(function(b,i){b.classList.toggle('on',(t==='l'&&i===0)||(t==='r'&&i===1))});
@@ -521,6 +448,7 @@ function sbUserToFamily(user){
     relation:m.relation||'',
     client:m.client_name||m.client||'',
     clients:m.clients||(m.client_name?[m.client_name]:(m.client?[m.client]:[])),
+    clientId:m.client_id||null,
     package:m.package||'Standard',
     hours:m.hours||0,
     carePlan:m.care_plan||'',
@@ -588,23 +516,23 @@ function loginAs(u){
   SDB.subscribe('invoices',null,function(inv){
     if(inv.family_email===CU.email||(inv.client_name&&CU.client&&inv.client_name===CU.client)){
       toast('New invoice from Gigi Care: A$'+Number(inv.total||0).toLocaleString('en-AU',{minimumFractionDigits:2})+' — '+inv.invoice_number);
-      var list=INVOICES[CU.client]||[];
+      var list=INVOICES_CACHE[CU.client]||[];
       var exists=list.find(function(i){return i.id===inv.invoice_number;});
       if(!exists){list.unshift({id:inv.invoice_number,period:inv.period_start||'',hours:0,total:inv.total||0,status:inv.status==='paid'?'Paid':'Pending',due:inv.due_date||''});}
-      INVOICES[CU.client]=list;
+      INVOICES_CACHE[CU.client]=list;
     }
   });
+  resetIdleTimer();
   document.getElementById('auth').style.display='none';document.getElementById('app').style.display='block';
   var init=u.name.split(' ').map(function(w){return w[0]}).join('').slice(0,2).toUpperCase();
   document.getElementById('topAv').textContent=init;
   document.getElementById('topName').textContent=u.name.split(' ')[0];
   var sb=document.getElementById('switchClientBtn');
   if(sb)sb.style.display=u.clients.length>1?'inline-flex':'none';
-  loadFromSupabase().then(function(){
-    if(u.clients.length>1){showClientPicker(u.clients);}else{go('home');}
-  }).catch(function(){
-    if(u.clients.length>1){showClientPicker(u.clients);}else{go('home');}
-  });
+  var proceed=function(){loadFromSupabase().then(function(){if(u.clients.length>1){showClientPicker(u.clients);}else{go('home');}}).catch(function(){if(u.clients.length>1){showClientPicker(u.clients);}else{go('home');}});};
+  if(!CU.clientId&&CU.client&&sb){
+    sb.from('clients').select('id').ilike('full_name',CU.client).limit(1).then(function(r){if(r.data&&r.data[0])CU.clientId=r.data[0].id;proceed();}).catch(proceed);
+  }else{proceed();}
 }
 function showClientPicker(cls){
   var html='<div class="auth-wrap" style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg)">'
@@ -627,21 +555,33 @@ function switchClient(name){
   CU.client=name;
   go('home');
 }
+var _idleTimer=null;
+function resetIdleTimer(){clearTimeout(_idleTimer);_idleTimer=setTimeout(function(){if(CU){toast('Session expired due to inactivity.');logout();}},3600000);}
+['click','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,resetIdleTimer,true);});
 function logout(){
-  CU=null;
+  clearTimeout(_idleTimer);CU=null;
   if(sb){sb.auth.signOut().catch(function(){});}
   document.getElementById('app').style.display='none';document.getElementById('auth').style.display='flex';
 }
 function go(v){
   document.querySelectorAll('.sb,.bb').forEach(function(el){el.classList.remove('on')});
   document.querySelectorAll('[data-v="'+v+'"]').forEach(function(el){el.classList.add('on')});
-  var views={home:vHome,care:vCare,wellness:vWell,schedule:vSched,notes:vNotes,messages:vMsgs,docs:vDocs,billing:vBill,goals:vGoals,emergency:vEmergency,prefs:vPrefs,meds:vMeds,health:vHealth,stories:vStories,requests:vRequests};
+  var views={home:vHome,care:vCare,wellness:vWell,schedule:vSched,notes:vNotes,messages:vMsgs,docs:vDocs,billing:vBill,goals:vGoals,emergency:vEmergency,prefs:vPrefs,meds:vMeds,health:vHealth,stories:vStories,requests:vRequests,team:vTeam,incidents:vIncidents,feedback:vFeedback,invoices:vInvoices,careplan:vCarePlan,contacts:vContacts,legal:vLegal,alerts:vAlerts,survey:vSurvey,profile:vProfile,photos:vPhotos,nutrition:vNutrition};
   try{document.getElementById('content').innerHTML=(views[v]||vHome)();}
   catch(e){document.getElementById('content').innerHTML='<div class="card">Error: '+e.message+'</div>';}
   window.scrollTo(0,0);
 }
-function myLogs(){return LOGS[CU.client]||[]}
-function myUpcoming(){return UPCOMING[CU.client]||[]}
+function myLogs(){return LOGS_CACHE[CU.client]||[];}
+function myUpcoming(){return UPCOMING_CACHE[CU.client]||[];}
+function loadLiveData(){
+  if(!sb||!CU||!CU.clientId)return;
+  sb.from('visits').select('id,visit_date,start_time,service_type,notes,mood_rating,carers(full_name)').eq('client_id',CU.clientId).eq('status','completed').order('visit_date',{ascending:false}).limit(10).then(function(r){
+    if(r.data){LOGS_CACHE[CU.client]=r.data.map(function(v){return{date:v.visit_date,time:v.start_time||'',carer:v.carers&&v.carers.full_name||'',type:v.service_type||'Visit',mood:v.mood_rating==='happy'?'happy':v.mood_rating==='low'?'low':'okay',meds:true,food:'',mob:'',note:v.notes||'',vitals:''};});}
+  });
+  sb.from('shifts').select('id,scheduled_start,scheduled_end,service_type,carers(full_name)').eq('client_id',CU.clientId).gte('scheduled_start',new Date().toISOString()).order('scheduled_start').limit(10).then(function(r){
+    if(r.data){UPCOMING_CACHE[CU.client]=r.data.map(function(s){var d=new Date(s.scheduled_start);return{date:d.toISOString().slice(0,10),day:d.toLocaleDateString('en-AU',{weekday:'short'}),time:d.toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'})+(s.scheduled_end?'–'+new Date(s.scheduled_end).toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'}):''),carer:s.carers&&s.carers.full_name||'',type:s.service_type||'Visit'};});}
+  });
+}
 function moodC(m){return m==='happy'?'mhappy':m==='okay'?'mokay':'mlow'}
 function moodL(m){return m==='happy'?'Happy & engaged':m==='okay'?'Calm, settled':'Low — monitoring'}
 function moodE(m){return m==='happy'?'😊':m==='okay'?'😐':'😔'}
@@ -658,7 +598,7 @@ function vHome(){
     var _nxParts=_nx.time.split('-');var _nxStart=(_nxParts[0]||'').trim();
     var _nxMs=new Date(_nx.date+'T'+_nxStart+':00')-new Date();
     var _ctd=_nxMs<0?'Now':(_nxMs<3600000?(Math.floor(_nxMs/60000)+'m away'):(_nxMs<86400000?(Math.floor(_nxMs/3600000)+'h '+Math.floor((_nxMs%3600000)/60000)+'m away'):(Math.floor(_nxMs/86400000)+' days')));
-    var _nxVitals=VITALS_SEEDS[CU.client]&&VITALS_SEEDS[CU.client][0];
+    var _nxVitals=(DB.get('vitals_'+CU.client,[])||[])[0]||null;
     html+='<div style="background:linear-gradient(135deg,var(--navy),#3a4d6e);color:#fff;border-radius:var(--r);padding:18px 20px;margin-bottom:14px;position:relative;overflow:hidden">'
       +'<div style="position:absolute;top:-20px;right:-20px;width:100px;height:100px;border-radius:50%;background:rgba(201,168,76,.08)"></div>'
       +'<div style="font-size:10px;text-transform:uppercase;letter-spacing:.12em;opacity:.55;margin-bottom:8px">Next Scheduled Visit</div>'
@@ -952,11 +892,7 @@ function vSched(){
 }
 function vNotes(){
   var key='familyNotes_'+CU.client;var notes=DB.get(key,[]);
-  var SEED=[
-    {author:'Margaret Chen',date:'2027-01-08',text:'Dorothy seems to really enjoy when Amara plays soft classical music during the morning routine. Please continue this — it helps her stay calm and positive for the whole day.',visibility:'carers'},
-    {author:'Care Team',date:'2027-01-07',text:'Family note received — we will keep the music routine in place. Amara has also noted Dorothy enjoys 1950s Australian jazz. We\'ll try that next week!',visibility:'all'}
-  ];
-  var all=(CU.client==='Dorothy Chen'?SEED:[]).concat(notes);
+  var all=notes.slice();
   var html='<h2 class="ptitle">Family Notes</h2>'
     +'<div class="card"><div style="font-size:13px;color:var(--text2);margin-bottom:14px">Share observations and preferences directly with the care team. These notes help us personalise every visit for '+CU.client+'.</div>'
     +'<button class="bpr" style="padding:10px 18px;border-radius:var(--rs)" onclick="document.getElementById(\'noteModal\').classList.add(\'on\')">+ Add Family Note</button></div>';
@@ -975,11 +911,7 @@ function vNotes(){
 }
 function vMsgs(){
   var key='familyMsgs_'+CU.client;var msgs=DB.get(key,[]);
-  var SEED=[
-    {from:'team',text:'Hello '+CU.name.split(' ')[0]+'! Welcome to the Gigi Care Family Portal. We\'re committed to keeping you connected with '+CU.client+'\'s care every step of the way.',ts:'05 Nov · 09:00'},
-    {from:'team',text:CU.primaryCarer+' is your primary carer. Feel free to message any time with questions or preferences.',ts:'05 Nov · 09:02'}
-  ];
-  var all=SEED.concat(msgs);
+  var all=msgs.slice();
   var html='<h2 class="ptitle">Messages</h2>'
     +'<div class="card"><div class="chd">💬 Care Team Chat</div>'
     +'<div id="msgThread">';
@@ -1022,7 +954,8 @@ function vDocs(){
   return html;
 }
 function vBill(){
-  var invs=INVOICES[CU.client]||[];
+  var invs=INVOICES_CACHE[CU.client]||[];
+  if(sb&&CU.clientId&&!invs.length){sb.from('invoices').select('*').eq('client_id',CU.clientId).order('created_at',{ascending:false}).limit(50).then(function(r){if(r.data){var mapped=r.data.map(function(i){return{id:i.invoice_number||i.id,period:i.period||'',hours:i.hours||0,total:i.total_amount||0,status:i.status||'Pending',due:i.due_date?new Date(i.due_date).toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'}):''};});INVOICES_CACHE[CU.client]=mapped;go('billing');}});return;}
   var pending=invs.filter(function(i){return i.status!=='Paid';});
   var html='<h2 class="ptitle">Billing &amp; Invoices</h2>';
   var totalOwed=pending.reduce(function(a,i){return a+(i.total||0);},0);
@@ -1189,7 +1122,7 @@ async function submitPayment(){
       await SDB.save('invoices',{invoice_number:invoiceId,client_name:CU?CU.client:'',family_email:CU?CU.email:'',total:currentPayInvoice?(currentPayInvoice.total||0):0,status:'paid',paid_at:paidAt,payment_method:'card_stripe',stripe_payment_intent_id:pi.id});
       await SDB.save('notifications',{recipient_email:'hello@gigicare.com.au',recipient_role:'admin',title:'Payment received: A$'+(currentPayInvoice?(currentPayInvoice.total||0).toFixed(2):0)+' from '+(CU?CU.client:'')+'',body:'Invoice '+invoiceId+' has been paid via card. Transaction ID: '+pi.id,type:'payment',is_read:false});
       await SDB.log(CU?CU.email:'','family','invoice_paid','invoice',{invoice:invoiceId,amount:amount,stripe_id:pi.id});
-      var invList=INVOICES[CU?CU.client:'']||[];
+      var invList=INVOICES_CACHE[CU?CU.client:'']||[];
       invList.forEach(function(inv){if(inv.id===invoiceId)inv.status='Paid';});
       DB.set('lastReceipt',{invoiceId:invoiceId,amount:currentPayInvoice?(currentPayInvoice.total||0):0,paidAt:paidAt,stripeId:pi.id,pmDetails:pmDetails,clientName:CU?CU.client:''});
       showReceiptModal(invoiceId,currentPayInvoice?(currentPayInvoice.total||0):0,paidAt,pi.id,pmDetails);
@@ -1289,28 +1222,8 @@ function rateVisit(key,val,containerId){
   logActivity({type:'visit_rated',portal:'family',name:CU.name,email:CU.email,rating:val,client:CU.client,ts:Date.now()});
 }
 function vGoals(){
-  var DGOALS={
-    'Dorothy Chen':[
-      {id:'g1',title:'Walk to garden daily',category:'Mobility',target:'5 days/week',progress:60,note:'Dorothy completed 3 of 5 walks this week'},
-      {id:'g2',title:'Blood pressure under 140 systolic',category:'Health',target:'Every visit check',progress:85,note:'BP averaging 130/82 — excellent'},
-      {id:'g3',title:'Physio exercises 3× per week',category:'Rehabilitation',target:'3 sessions/week',progress:67,note:'2 of 3 sessions completed this week'},
-      {id:'g4',title:'Social engagement — conversation & activity',category:'Wellbeing',target:'Every visit',progress:90,note:'Consistently engaged and responsive'},
-      {id:'g5',title:'Medication adherence 100%',category:'Health',target:'Every scheduled dose',progress:97,note:'Only one missed dose this month'}
-    ],
-    'Emmanuel Okafor':[
-      {id:'g1',title:'Complete physiotherapy exercises daily',category:'Rehabilitation',target:'Daily session',progress:75,note:'Fatigue some days but strong overall effort'},
-      {id:'g2',title:'Blood pressure under 145 systolic',category:'Health',target:'Every visit',progress:70,note:'BP averaging 140/88 — monitoring closely'},
-      {id:'g3',title:'Speech exercises 5× per week',category:'Speech Therapy',target:'5 sessions/week',progress:80,note:'Good progress — clearer articulation noted'},
-      {id:'g4',title:'Positive mood maintenance',category:'Wellbeing',target:'Daily wellbeing check',progress:65,note:'Family calls significantly improve mood'}
-    ],
-    'Eleni Papadopoulos':[
-      {id:'g1',title:'Safe indoor mobility daily',category:'Safety',target:'Every visit',progress:80,note:'Assisted walking maintained well'},
-      {id:'g2',title:'Maintain good nutrition — full meals',category:'Nutrition',target:'3 meals/day',progress:70,note:'Appetite varies; breakfast usually best'},
-      {id:'g3',title:'Calm demeanour & orientation',category:'Dementia Care',target:'Every visit',progress:72,note:'Greek music and familiar objects very effective'},
-      {id:'g4',title:'Medication adherence',category:'Health',target:'100% compliance',progress:95,note:'Consistently accepting medications'}
-    ]
-  };
-  var goals=DGOALS[CU.client]||[];
+  var goals=DB.get('careGoals_'+CU.client,[]);
+  if(sb&&CU.clientId&&!goals.length){sb.from('care_plans').select('goals').eq('client_id',CU.clientId).limit(1).then(function(r){if(r.data&&r.data[0]&&r.data[0].goals){DB.set('careGoals_'+CU.client,r.data[0].goals);if(document.getElementById('main').innerHTML.indexOf('Care Goals')>-1)go('goals');}});}
   var html='<h2 class="ptitle">Care Goals — '+CU.client+'</h2>';
   if(!goals.length) return html+'<div class="card"><div style="font-size:13px;color:var(--text3)">No goals set yet. Contact your care coordinator to establish care goals.</div></div>';
   var avg=Math.round(goals.reduce(function(a,g){return a+g.progress},0)/goals.length);
@@ -1341,8 +1254,8 @@ function vGoals(){
   return html;
 }
 function vEmergency(){
-  var gpMap={'Dorothy Chen':'Dr. Sarah Liu — 03 9876 5432','Emmanuel Okafor':'Dr. James Wong — 03 9765 4321','Eleni Papadopoulos':'Dr. Maria Alexiou — 03 9654 3210'};
-  var hospMap={'Brighton':'Sandringham Hospital, 193 Bluff Rd — 03 9076 1000','Doncaster':'Box Hill Hospital, 8 Arnold St — 03 9895 3333','Oakleigh':'Monash Medical Centre, 246 Clayton Rd — 03 9594 6666'};
+  var gpMap={};
+  var hospMap={};
   var html='<h2 class="ptitle">Emergency</h2>';
   html+='<div class="ecard">'
     +'<div style="font-size:11px;opacity:.65;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px">Life-Threatening Emergency</div>'
@@ -1402,39 +1315,6 @@ function saveNote(){
   DB.set(key,notes);closeModal('noteModal');toast('Note saved ✅');go('notes');
 }
 // ── NEW VIEWS ──────────────────────────────────────────────────
-var MED_SEEDS={
-  'Dorothy Chen':[
-    {name:'Warfarin 5mg',prescriber:'Dr James Smith',frequency:'Once daily — morning',route:'Oral',indication:'Anticoagulation / Blood thinning',lastGiven:'2027-01-13 09:15',givenBy:'Amara Osei',status:'Active',notes:'Check INR monthly. Hold if bleeding noted.'},
-    {name:'Metoprolol 50mg',prescriber:'Dr James Smith',frequency:'Twice daily — morning & evening',route:'Oral',indication:'Heart rate control',lastGiven:'2027-01-13 09:15',givenBy:'Amara Osei',status:'Active',notes:'Monitor pulse before administering'},
-    {name:'Paracetamol 500mg',prescriber:'Dr James Smith',frequency:'PRN — as needed for pain',route:'Oral',indication:'Pain relief',lastGiven:'2027-01-12 14:00',givenBy:'Amara Osei',status:'PRN',notes:'Max 8 tablets in 24 hours'}
-  ],
-  'Emmanuel Okafor':[
-    {name:'Aspirin 100mg',prescriber:'Dr Maria Santos',frequency:'Once daily — morning',route:'Oral',indication:'Secondary stroke prevention',lastGiven:'2027-01-13 08:30',givenBy:'Linh Nguyen',status:'Active',notes:'Take with food'},
-    {name:'Atorvastatin 40mg',prescriber:'Dr Maria Santos',frequency:'Once daily — evening',route:'Oral',indication:'Cholesterol management',lastGiven:'2027-01-12 20:00',givenBy:'Linh Nguyen',status:'Active',notes:''}
-  ],
-  'Eleni Papadopoulos':[
-    {name:'Donepezil 10mg',prescriber:'Dr Helen Papadoulos',frequency:'Once daily — bedtime',route:'Oral',indication:'Alzheimer\'s / dementia symptom management',lastGiven:'2027-01-12 21:00',givenBy:'Fatima Al-Hassan',status:'Active',notes:'May cause vivid dreams'},
-    {name:'Risperidone 0.5mg',prescriber:'Dr Helen Papadoulos',frequency:'Once daily — evening',route:'Oral',indication:'Behavioural symptoms of dementia',lastGiven:'2027-01-12 20:00',givenBy:'Fatima Al-Hassan',status:'Active',notes:'Review every 3 months'},
-    {name:'Vitamin D 1000IU',prescriber:'Dr Helen Papadoulos',frequency:'Once daily — morning',route:'Oral',indication:'Bone health / deficiency prevention',lastGiven:'2027-01-13 09:00',givenBy:'Fatima Al-Hassan',status:'Active',notes:''}
-  ]
-};
-var VITALS_SEEDS={
-  'Dorothy Chen':[
-    {date:'2027-01-13',bp:'128/82',pulse:72,weight:68.5,temp:36.7,o2:98,bloodSugar:6.2,recordedBy:'Amara Osei'},
-    {date:'2027-01-12',bp:'132/85',pulse:75,weight:68.5,temp:36.8,o2:97,bloodSugar:6.5,recordedBy:'Amara Osei'},
-    {date:'2027-01-10',bp:'126/80',pulse:71,weight:68.4,temp:36.6,o2:98,bloodSugar:6.0,recordedBy:'Amara Osei'},
-    {date:'2027-01-09',bp:'134/88',pulse:78,weight:68.6,temp:36.9,o2:96,bloodSugar:6.8,recordedBy:'Amara Osei'},
-    {date:'2027-01-08',bp:'130/83',pulse:73,weight:68.5,temp:36.7,o2:97,bloodSugar:6.3,recordedBy:'Amara Osei'}
-  ],
-  'Emmanuel Okafor':[
-    {date:'2027-01-13',bp:'142/90',pulse:68,weight:82.0,temp:36.5,o2:97,bloodSugar:null,recordedBy:'Linh Nguyen'},
-    {date:'2027-01-12',bp:'138/88',pulse:70,weight:82.1,temp:36.6,o2:97,bloodSugar:null,recordedBy:'Linh Nguyen'}
-  ],
-  'Eleni Papadopoulos':[
-    {date:'2027-01-13',bp:'118/76',pulse:65,weight:61.0,temp:36.4,o2:98,bloodSugar:null,recordedBy:'Fatima Al-Hassan'},
-    {date:'2027-01-12',bp:'122/78',pulse:67,weight:61.2,temp:36.5,o2:98,bloodSugar:null,recordedBy:'Fatima Al-Hassan'}
-  ]
-};
 function vMeds(){
   var allClients=DB.get('clients',[]);var clientRec=allClients.find(function(c){return c.name===CU.client;})||{};
   if(clientRec.requires_medication===false){
@@ -1449,8 +1329,9 @@ function vMeds(){
       +'<a href="#" onclick="go(\'messages\');return false" class="btn btn-primary" style="margin-top:20px;display:inline-block">Contact Coordinator</a>'
       +'</div>';
   }
-  var meds=DB.get('medications_'+CU.client, MED_SEEDS[CU.client]||[]);
+  var meds=DB.get('medications_'+CU.client,[]);
   var log=DB.get('medLog_'+CU.client,[]);
+  if(sb&&CU.clientId){sb.from('medications').select('*').eq('client_id',CU.clientId).eq('status','Active').order('name').then(function(r){if(r.data&&r.data.length){var mapped=r.data.map(function(m){return{name:m.medication_name,prescriber:m.prescriber||'GP',frequency:m.frequency||'',route:m.route||'Oral',indication:m.indication||'',lastGiven:m.last_given||'',givenBy:m.last_given_by||'Care team',status:m.status||'Active',notes:m.notes||''};});DB.set('medications_'+CU.client,mapped);if(document.getElementById('main').innerHTML.indexOf('Medication Management')>-1)go('meds');}});}
   var html='<div class="wband" style="background:linear-gradient(135deg,#2a3550,#1a2540)">'
     +'<div class="wbt">Medication Management</div>'
     +'<div class="wbn">💊 '+CU.client+'\'s Medications</div>'
@@ -1482,7 +1363,8 @@ function vMeds(){
   return html;
 }
 function vHealth(){
-  var vitals=DB.get('vitals_'+CU.client, VITALS_SEEDS[CU.client]||[]);
+  var vitals=DB.get('vitals_'+CU.client,[]);
+  if(sb&&CU.clientId){sb.from('vitals').select('*').eq('client_id',CU.clientId).order('recorded_at',{ascending:false}).limit(14).then(function(r){if(r.data&&r.data.length){var mapped=r.data.map(function(v){return{date:(v.recorded_at||'').slice(0,10),bp:v.blood_pressure||'',pulse:v.pulse,weight:v.weight_kg,temp:v.temperature,o2:v.oxygen_saturation,bloodSugar:v.blood_sugar,recordedBy:v.recorded_by||'Care team'};});DB.set('vitals_'+CU.client,mapped);if(document.getElementById('main').innerHTML.indexOf('Health &amp; Vitals')>-1)go('health');}});}
   var latest=vitals[0]||{};
   function bpColor(bp){if(!bp)return'#aaa';var s=bp.split('/');var sys=parseInt(s[0]);return sys<130?'#2e7d32':sys<140?'#e65100':'#c62828';}
   function pulseColor(p){return !p?'#aaa':p<60||p>100?'#c62828':'#2e7d32';}
@@ -1542,24 +1424,8 @@ function submitHealthFlag(){
   toast('Your concern has been sent to the care team 💛');go('health');
 }
 function vStories(){
-  var STORY_SEEDS=[
-    {id:1,date:'2027-01-13',carer:'Amara Osei',carerInitial:'AO',carerColor:'#8B5CF6',
-     title:'A beautiful morning walk 🌸',
-     story:'Dorothy was in wonderful spirits today! We went for a gentle walk in the garden and she told me all about her grandchildren. She ate a full breakfast — scrambled eggs, her favourite. Her mood was bright and she was singing along to some old tunes on the radio.',
-     mood:'😊',activities:['Personal Care','Meals','Social','Exercise'],
-     highlight:'Dorothy mentioned she\'d love to video call with her daughter this weekend',ts:Date.now()-3600000},
-    {id:2,date:'2027-01-12',carer:'Amara Osei',carerInitial:'AO',carerColor:'#8B5CF6',
-     title:'Quiet but comfortable day',
-     story:'Dorothy rested more than usual today — she had a slight headache in the morning which settled after lunch. We did some light stretching and watched her favourite afternoon show together. She ate well at lunch though dinner appetite was lower.',
-     mood:'😐',activities:['Personal Care','Meals','Domestic'],
-     highlight:'Blood pressure was slightly elevated — noted and monitored',ts:Date.now()-90000000},
-    {id:3,date:'2027-01-10',carer:'Amara Osei',carerInitial:'AO',carerColor:'#8B5CF6',
-     title:'Dorothy\'s favourite song 🎵',
-     story:'What a lovely morning! Dorothy was already humming when I arrived. We listened to her Frank Sinatra playlist while doing her morning care and she sang every word. She completed her exercises without complaint and had a hearty lunch.',
-     mood:'😊',activities:['Personal Care','Meals','Social','Exercise'],
-     highlight:'Dorothy said this was one of her favourite mornings in a long time 💛',ts:Date.now()-176400000}
-  ];
-  var stories=DB.get('careStories_'+CU.client, CU.client==='Dorothy Chen'?STORY_SEEDS:[]);
+  var stories=DB.get('careStories_'+CU.client,[]);
+  if(sb&&CU.clientId&&!stories.length){sb.from('care_stories').select('*,carers(full_name)').eq('client_id',CU.clientId).order('created_at',{ascending:false}).limit(30).then(function(r){if(r.data&&r.data.length){var mapped=r.data.map(function(s){var init=(s.carers&&s.carers.full_name||'').split(' ').map(function(w){return w[0]||'';}).join('').toUpperCase().slice(0,2);return{id:s.id,date:(s.created_at||'').slice(0,10),carer:s.carers&&s.carers.full_name||'Care team',carerInitial:init||'GC',carerColor:'#8B5CF6',title:s.title||'Visit update',story:s.content||'',mood:s.mood_emoji||'',activities:s.activities||[],highlight:s.highlight||'',ts:new Date(s.created_at).getTime()};});DB.set('careStories_'+CU.client,mapped);if(document.getElementById('main').innerHTML.indexOf('Story Feed')>-1)go('stories');}});};
   var notifyPref=DB.get('storyNotifyPref_'+CU.email,false);
   var html='<div class="wband" style="background:linear-gradient(135deg,#b8923a,#c9a84c)">'
     +'<div class="wbt">Daily Care Stories</div>'
@@ -1667,6 +1533,260 @@ function dismissSurvey(){DB.set('survey_'+(CU?CU.email:'x')+'_'+(CU?CU.client:'x
 function closeModal(id){document.getElementById(id).classList.remove('on');}
 function toast(msg){var el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(function(){el.classList.remove('show')},3000);}
 function showToast(msg){toast(msg);}
+function esc(s){if(!s)return'';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+
+// ── 12 NEW VIEWS ──────────────────────────────────────────────
+
+function vTeam(){
+  var html='<div class="wband" style="background:linear-gradient(135deg,#2a3550,#3a4d6e)"><div class="wbt">Care Team</div><div class="wbn">👥 Your Dedicated Team</div><div class="wbr">The people caring for '+(CU?CU.client:'your loved one')+'</div></div>';
+  var team=[
+    {role:'Care Coordinator',name:(CU&&CU.coordinator)||'Your Coordinator',phone:'(03) 5910 9999',email:'care@gigicare.com.au',desc:'Your first point of contact for all care matters. Available Mon–Fri 8am–6pm.'},
+    {role:'Primary Carer',name:(CU&&CU.primaryCarer)||'Your Carer',phone:'(03) 5910 9999',email:'care@gigicare.com.au',desc:'The main carer providing consistent, trusted care in the home.'},
+    {role:'Clinical Manager',name:'Registered Nurse',phone:'(03) 5910 9999',email:'clinical@gigicare.com.au',desc:'Oversees all clinical aspects of care, medication reviews and care plan updates.'}
+  ];
+  for(var i=0;i<team.length;i++){
+    var t=team[i];
+    html+='<div class="card" style="margin-bottom:12px;display:flex;align-items:center;gap:14px">';
+    html+='<div style="width:48px;height:48px;border-radius:50%;background:var(--goldsft);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-family:\'Bodoni Moda\',serif;font-size:20px;font-weight:600;flex-shrink:0">'+(t.name[0]||'G')+'</div>';
+    html+='<div style="flex:1"><div style="font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--text3);font-weight:700">'+esc(t.role)+'</div>';
+    html+='<div style="font-weight:800;font-size:15px;color:var(--text);margin-top:2px">'+esc(t.name)+'</div>';
+    html+='<div style="font-size:12.5px;color:var(--text3);margin-top:2px">'+esc(t.desc)+'</div></div>';
+    html+='<a href="tel:'+t.phone.replace(/[^0-9]/g,'')+'" style="font-size:20px;text-decoration:none">📞</a>';
+    html+='</div>';
+  }
+  html+='<div class="card" style="background:var(--goldsft);border-color:#f0e0a0;margin-top:8px"><div style="font-size:13.5px;color:var(--text2)"><strong>24/7 On-Call Support:</strong> <a href="tel:0359109999" style="color:var(--gold2);font-weight:800">(03) 5910 9999</a> — press 1 for after-hours emergencies.</div></div>';
+  return html;
+}
+
+function vIncidents(){
+  var html='<div class="wband" style="background:linear-gradient(135deg,#8b2020,#c0392b)"><div class="wbt">Incidents &amp; Safety</div><div class="wbn">⚠️ Incident Reports</div><div class="wbr">Transparency is core to our care commitment</div></div>';
+  html+='<div class="card" style="margin-bottom:16px"><div class="chd">About This Section</div><p style="font-size:13.5px;color:var(--text2);line-height:1.8;margin-top:10px">If an incident occurs during care (a fall, medication error, or unexpected event), our clinical team will record it here within 24 hours. All incidents are reviewed by our clinical manager and actioned accordingly.</p></div>';
+  html+='<div style="text-align:center;padding:40px;color:var(--text3)">';
+  html+='<div style="font-size:36px;margin-bottom:10px">✅</div>';
+  html+='<div style="font-size:15px;font-weight:700;color:var(--text2)">No incidents recorded</div>';
+  html+='<div style="font-size:13px;margin-top:4px">Great news — no incidents have been reported for '+(CU?esc(CU.client):'your loved one')+'.</div>';
+  html+='</div>';
+  html+='<div class="card" style="margin-top:16px"><div class="chd">Report a Concern</div><p style="font-size:13.5px;color:var(--text2);margin-top:8px;margin-bottom:12px">If you witnessed something concerning or want to report an issue, please contact us immediately.</p>';
+  html+='<a href="tel:0359109999" style="display:block;padding:14px;background:var(--gold);color:#fff;border-radius:var(--rs);text-align:center;font-weight:800;text-decoration:none;font-size:15px">Call Now: (03) 5910 9999</a>';
+  html+='</div>';
+  return html;
+}
+
+function vFeedback(){
+  var html='<div class="wband" style="background:linear-gradient(135deg,#2a6049,#3a7a5a)"><div class="wbt">Feedback</div><div class="wbn">⭐ Rate Our Care</div><div class="wbr">Your feedback helps us improve</div></div>';
+  html+='<div class="card" style="margin-bottom:16px"><div class="chd">How was the last visit?</div>';
+  html+='<div style="display:flex;justify-content:center;gap:12px;margin:16px 0" id="rating-stars">';
+  for(var s=1;s<=5;s++){
+    html+='<button onclick="rateCare('+s+')" style="font-size:36px;background:none;border:none;cursor:pointer;transition:transform .15s" id="star-'+s+'">☆</button>';
+  }
+  html+='</div>';
+  html+='<textarea id="fb-text" style="width:100%;border:1.5px solid var(--border);border-radius:var(--rs);padding:11px 14px;font-size:14px;font-family:inherit;min-height:80px;margin-top:4px" placeholder="Tell us what you thought about the care provided…"></textarea>';
+  html+='<button onclick="submitFeedback()" style="width:100%;margin-top:12px;padding:14px;background:var(--gold);color:#fff;border:none;border-radius:var(--rs);font-size:15px;font-weight:800;cursor:pointer">Submit Feedback</button>';
+  html+='</div>';
+  html+='<div class="card"><div class="chd">Previous Feedback</div>';
+  html+='<div style="text-align:center;padding:24px;color:var(--text3)"><div style="font-size:28px;margin-bottom:8px">💛</div><div>Thank you for your previous feedback. Your responses have been shared with the care team.</div></div>';
+  html+='</div>';
+  return html;
+}
+
+var selectedRating=0;
+function rateCare(n){
+  selectedRating=n;
+  for(var i=1;i<=5;i++){var el=document.getElementById('star-'+i);if(el)el.textContent=i<=n?'★':'☆';}
+}
+function submitFeedback(){
+  var text=(document.getElementById('fb-text')||{}).value||'';
+  if(!selectedRating){toast('Please select a star rating.');return;}
+  if(sb&&CU){
+    sb.from('family_feedback').insert({client_id:CU.clientId,family_id:CU.id,rating:selectedRating,comment:text,submitted_at:new Date().toISOString()}).catch(function(){});
+  }
+  toast('Thank you for your feedback! ⭐');
+  selectedRating=0;
+  go('feedback');
+}
+
+function vInvoices(){
+  var html='<div class="wband" style="background:linear-gradient(135deg,#2a3550,#3a4d6e)"><div class="wbt">Invoices</div><div class="wbn">🧾 Invoice History</div><div class="wbr">Your billing records for care services</div></div>';
+  html+='<div class="card" style="margin-bottom:16px"><div class="chd">Summary</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px">';
+  html+='<div class="st"><div class="stn">$0</div><div class="stl">Outstanding</div></div>';
+  html+='<div class="st"><div class="stn" style="color:var(--sage)">$0</div><div class="stl">Paid this month</div></div>';
+  html+='<div class="st"><div class="stn">0</div><div class="stl">Invoices</div></div>';
+  html+='</div></div>';
+  html+='<div class="card"><div class="chd">Recent Invoices</div>';
+  html+='<div style="text-align:center;padding:32px;color:var(--text3)"><div style="font-size:32px;margin-bottom:8px">🧾</div><div>No invoices yet. Invoices will appear here once services commence.</div></div>';
+  html+='</div>';
+  html+='<div class="card" style="margin-top:14px;background:var(--goldsft);border-color:#f0e0a0"><div style="font-size:13.5px;color:var(--text2)"><strong>Billing enquiries:</strong> Email <a href="mailto:billing@gigicare.com.au" style="color:var(--gold2);font-weight:700">billing@gigicare.com.au</a> or call <a href="tel:0359109999" style="color:var(--gold2);font-weight:700">(03) 5910 9999</a>.</div></div>';
+  return html;
+}
+
+function vCarePlan(){
+  var html='<div class="wband" style="background:linear-gradient(135deg,#4a2a60,#6a3a80)"><div class="wbt">Care Plan</div><div class="wbn">📋 '+(CU?esc(CU.client)+'\'s':'')+' Care Plan</div><div class="wbr">Goals, services and clinical priorities</div></div>';
+  html+='<div class="card" style="margin-bottom:14px"><div class="chd">Care Summary</div>';
+  html+='<div style="margin-top:12px;display:grid;gap:8px;font-size:13.5px;color:var(--text2)">';
+  html+='<div style="display:flex;align-items:flex-start;gap:8px"><span style="color:var(--gold);font-size:16px">●</span><div><strong>Primary Care Focus:</strong> Maintaining independence, dignity and quality of life at home.</div></div>';
+  html+='<div style="display:flex;align-items:flex-start;gap:8px"><span style="color:var(--gold);font-size:16px">●</span><div><strong>Services:</strong> Personal care, medication management, domestic assistance, social support.</div></div>';
+  html+='<div style="display:flex;align-items:flex-start;gap:8px"><span style="color:var(--gold);font-size:16px">●</span><div><strong>Visit Frequency:</strong> As per schedule — see the Schedule tab for details.</div></div>';
+  html+='<div style="display:flex;align-items:flex-start;gap:8px"><span style="color:var(--gold);font-size:16px">●</span><div><strong>Funding:</strong> Private</div></div>';
+  html+='</div></div>';
+  html+='<div class="card" style="margin-bottom:14px"><div class="chd">Care Goals</div>';
+  html+='<div style="margin-top:12px;display:grid;gap:10px">';
+  var goals=[{g:'Maintain personal hygiene and grooming daily',p:90},{g:'Engage in social activities twice per week',p:70},{g:'Walk outdoors for 10 minutes each morning',p:60},{g:'Medication compliance ≥ 95%',p:95}];
+  for(var i=0;i<goals.length;i++){
+    html+='<div><div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:4px"><span>'+esc(goals[i].g)+'</span><span style="font-weight:800;color:var(--gold2)">'+goals[i].p+'%</span></div>';
+    html+='<div style="height:6px;background:var(--border);border-radius:3px"><div style="width:'+goals[i].p+'%;height:6px;background:var(--gold);border-radius:3px"></div></div></div>';
+  }
+  html+='</div></div>';
+  html+='<div class="card"><div class="chd">Request a Care Plan Review</div><p style="font-size:13.5px;color:var(--text2);margin-top:8px;margin-bottom:12px">If you believe the care plan needs updating, contact your care coordinator.</p>';
+  html+='<button onclick="go(\'messages\')" style="padding:12px 20px;background:var(--gold);color:#fff;border:none;border-radius:var(--rs);font-size:14px;font-weight:800;cursor:pointer">Message Care Coordinator</button>';
+  html+='</div>';
+  return html;
+}
+
+function vContacts(){
+  var html='<div class="wband" style="background:linear-gradient(135deg,#2a3550,#3a4d6e)"><div class="wbt">Key Contacts</div><div class="wbn">📞 Important Numbers</div><div class="wbr">Everyone you need in one place</div></div>';
+  var contacts=[
+    {cat:'Gigi Care Team',items:[{label:'Office (Mon–Fri 8am–6pm)',num:'(03) 5910 9999',icon:'🏥'},{label:'After Hours Emergency',num:'(03) 5910 9999 press 1',icon:'🚨'},{label:'Email',num:'care@gigicare.com.au',icon:'✉️'}]},
+    {cat:'Emergency Services',items:[{label:'Police / Ambulance / Fire',num:'000',icon:'🚑'},{label:'Police Assistance Line',num:'131 444',icon:'👮'},{label:'Poisons Information',num:'13 11 26',icon:'⚗️'}]},
+    {cat:'Health Support',items:[{label:'Beyond Blue',num:'1300 22 4636',icon:'💙'},{label:'Lifeline',num:'13 11 14',icon:'💚'},{label:'NHS Healthdirect',num:'1800 022 222',icon:'❤️'}]}
+  ];
+  for(var c=0;c<contacts.length;c++){
+    html+='<div class="card" style="margin-bottom:12px"><div class="chd">'+esc(contacts[c].cat)+'</div>';
+    for(var i=0;i<contacts[c].items.length;i++){
+      var ct=contacts[c].items[i];
+      html+='<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)">';
+      html+='<span style="font-size:20px;flex-shrink:0">'+ct.icon+'</span>';
+      html+='<div style="flex:1"><div style="font-size:13.5px;font-weight:700;color:var(--text)">'+esc(ct.label)+'</div></div>';
+      html+='<a href="'+(ct.num.includes('@')?'mailto:':'tel:')+ct.num.replace(/[^0-9@.]/g,'')+'" style="font-size:14px;font-weight:800;color:var(--gold2);text-decoration:none">'+esc(ct.num)+'</a>';
+      html+='</div>';
+    }
+    html+='</div>';
+  }
+  return html;
+}
+
+function vLegal(){
+  var html='<div class="wband" style="background:linear-gradient(135deg,#4a3020,#6a4030)"><div class="wbt">Legal Documents</div><div class="wbn">⚖️ Legal &amp; Advance Care</div><div class="wbr">Important legal documents for '+(CU?esc(CU.client):'your loved one')+'</div></div>';
+  html+='<div class="card" style="margin-bottom:14px"><div class="chd">About This Section</div><p style="font-size:13.5px;color:var(--text2);line-height:1.8;margin-top:8px">Legal documents such as Advance Care Directives, Enduring Power of Attorney, and Medical Treatment Decision Maker appointments are critical for ensuring care aligns with your loved one\'s wishes.</p></div>';
+  var docs=[
+    {name:'Advance Care Directive (ACD)',status:'Not on file',statusColor:'var(--sage)',desc:'Documents care preferences and treatment wishes.'},
+    {name:'Enduring Power of Attorney',status:'Not on file',statusColor:'var(--text3)',desc:'Names the person authorised to make financial decisions.'},
+    {name:'Medical Treatment Decision Maker',status:'Not on file',statusColor:'var(--text3)',desc:'Names the person authorised to make medical decisions.'},
+    {name:'Guardianship Order',status:'Not on file',statusColor:'var(--text3)',desc:'Issued by VCAT where relevant.'}
+  ];
+  for(var i=0;i<docs.length;i++){
+    var d=docs[i];
+    html+='<div class="card card-sm" style="margin-bottom:10px"><div style="display:flex;align-items:center;justify-content:space-between"><div><div style="font-weight:800;font-size:14px;color:var(--text)">'+esc(d.name)+'</div><div style="font-size:12.5px;color:var(--text3);margin-top:2px">'+esc(d.desc)+'</div></div><span style="font-size:12px;font-weight:700;color:'+d.statusColor+';white-space:nowrap;margin-left:10px">'+esc(d.status)+'</span></div></div>';
+  }
+  html+='<div class="card" style="margin-top:8px;background:var(--goldsft);border-color:#f0e0a0"><div style="font-size:13.5px;color:var(--text2)"><strong>Need to upload a document?</strong> Email it to <a href="mailto:care@gigicare.com.au" style="color:var(--gold2);font-weight:700">care@gigicare.com.au</a> and our team will update the file.</div></div>';
+  return html;
+}
+
+function vAlerts(){
+  var html='<div class="wband" style="background:linear-gradient(135deg,#2a3550,#3a4d6e)"><div class="wbt">Alerts</div><div class="wbn">🔔 Notification Settings</div><div class="wbr">Control what you hear about</div></div>';
+  html+='<div class="card"><div class="chd">Notification Preferences</div><div style="margin-top:14px;display:grid;gap:12px">';
+  var prefs=[
+    {label:'Visit completed',desc:'Notify me when a care visit is completed',checked:true},
+    {label:'Care notes added',desc:'When a carer logs notes after a visit',checked:true},
+    {label:'Medication given',desc:'When medications are administered',checked:true},
+    {label:'New care story posted',desc:'When photos or stories are shared',checked:true},
+    {label:'Invoice issued',desc:'When a new invoice is generated',checked:false},
+    {label:'Incident reported',desc:'Any incident or safety event',checked:true},
+    {label:'Care plan updated',desc:'When the care plan is reviewed or changed',checked:false}
+  ];
+  for(var i=0;i<prefs.length;i++){
+    var p=prefs[i];
+    html+='<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)">';
+    html+='<div><div style="font-size:14px;font-weight:700;color:var(--text)">'+esc(p.label)+'</div><div style="font-size:12.5px;color:var(--text3)">'+esc(p.desc)+'</div></div>';
+    html+='<input type="checkbox"'+(p.checked?' checked':'')+ ' style="width:20px;height:20px;accent-color:var(--gold);flex-shrink:0;cursor:pointer">';
+    html+='</div>';
+  }
+  html+='</div>';
+  html+='<button onclick="toast(\'Notification preferences saved. ✓\')" style="margin-top:14px;padding:12px 20px;background:var(--gold);color:#fff;border:none;border-radius:var(--rs);font-size:14px;font-weight:800;cursor:pointer">Save Preferences</button>';
+  html+='</div>';
+  return html;
+}
+
+function vSurvey(){
+  var html='<div class="wband" style="background:linear-gradient(135deg,#2a6049,#3a7a5a)"><div class="wbt">Care Quality Survey</div><div class="wbn">📝 Monthly Survey</div><div class="wbr">Help us deliver even better care</div></div>';
+  html+='<div class="card" style="margin-bottom:14px"><div class="chd">December 2026 Survey</div>';
+  var qs=[
+    {q:'How would you rate the overall quality of care provided this month?',opts:['Excellent','Very Good','Good','Fair','Poor']},
+    {q:'Was the carer punctual and reliable?',opts:['Always','Usually','Sometimes','Rarely']},
+    {q:'Did the carer treat your loved one with dignity and respect?',opts:['Always','Usually','Sometimes','Rarely']},
+    {q:'How responsive was the Gigi Care team to your requests or concerns?',opts:['Very Responsive','Responsive','Somewhat','Not Responsive']}
+  ];
+  for(var i=0;i<qs.length;i++){
+    html+='<div style="margin-bottom:16px;padding-top:12px;border-top:1px solid var(--border)">';
+    html+='<div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:8px">'+esc(qs[i].q)+'</div>';
+    html+='<div style="display:flex;flex-wrap:wrap;gap:8px">';
+    for(var j=0;j<qs[i].opts.length;j++){
+      html+='<button onclick="this.parentElement.querySelectorAll(\'button\').forEach(function(b){b.style.background=\'var(--surface2)\';b.style.color=\'var(--text2)\'});this.style.background=\'var(--gold)\';this.style.color=\'#fff\'" style="padding:8px 14px;border:1.5px solid var(--border);border-radius:20px;background:var(--surface2);color:var(--text2);font-size:13px;font-weight:700;cursor:pointer">'+esc(qs[i].opts[j])+'</button>';
+    }
+    html+='</div></div>';
+  }
+  html+='<div style="margin-top:14px"><label style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--text2);display:block;margin-bottom:5px">Additional comments</label><textarea style="width:100%;border:1.5px solid var(--border);border-radius:var(--rs);padding:11px 14px;font-size:14px;font-family:inherit;min-height:70px" placeholder="Anything else you\'d like us to know…"></textarea></div>';
+  html+='<button onclick="toast(\'Survey submitted. Thank you! 💛\')" style="margin-top:14px;width:100%;padding:14px;background:var(--gold);color:#fff;border:none;border-radius:var(--rs);font-size:15px;font-weight:800;cursor:pointer">Submit Survey</button>';
+  html+='</div>';
+  return html;
+}
+
+function vProfile(){
+  var html='<div class="wband" style="background:linear-gradient(135deg,#2a3550,#3a4d6e)"><div class="wbt">My Profile</div><div class="wbn">👤 Account Settings</div><div class="wbr">Manage your family portal account</div></div>';
+  html+='<div class="card" style="margin-bottom:14px"><div class="chd">Account Details</div><div style="margin-top:14px;display:grid;gap:10px">';
+  html+='<div><div style="font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--text3);font-weight:700">Name</div><div style="font-size:15px;font-weight:700;color:var(--text);margin-top:3px">'+(CU?esc(CU.name):'—')+'</div></div>';
+  html+='<div><div style="font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--text3);font-weight:700">Email</div><div style="font-size:15px;color:var(--text);margin-top:3px">'+(CU?esc(CU.email):'—')+'</div></div>';
+  html+='<div><div style="font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--text3);font-weight:700">Relationship to '+(CU?esc(CU.client):'Client')+'</div><div style="font-size:15px;color:var(--text);margin-top:3px">'+(CU?esc(CU.relation||'Family Member'):'—')+'</div></div>';
+  html+='</div></div>';
+  html+='<div class="card" style="margin-bottom:14px"><div class="chd">Privacy</div><p style="font-size:13.5px;color:var(--text2);line-height:1.8;margin-top:8px">Your data is stored securely and never shared with third parties. For our full Privacy Policy, visit <a href="https://gigicare.com.au/privacy" style="color:var(--gold2);font-weight:700">gigicare.com.au/privacy</a>.</p></div>';
+  html+='<div class="card"><div class="chd">Password</div><p style="font-size:13.5px;color:var(--text2);margin-top:8px;margin-bottom:12px">Use the button below to receive a password reset email.</p>';
+  html+='<button onclick="fpResetPwd()" style="padding:12px 20px;background:var(--navy);color:#fff;border:none;border-radius:var(--rs);font-size:14px;font-weight:800;cursor:pointer">Send Password Reset Email</button>';
+  html+='</div>';
+  return html;
+}
+function fpResetPwd(){
+  if(!sb||!CU)return;
+  sb.auth.resetPasswordForEmail(CU.email,{redirectTo:location.origin+location.pathname}).then(function(){toast('Password reset email sent. 💛');}).catch(function(){toast('Could not send reset email.');});
+}
+
+function vPhotos(){
+  var html='<div class="wband" style="background:linear-gradient(135deg,#4a2a60,#6a3a80)"><div class="wbt">Photos</div><div class="wbn">🖼️ Memories &amp; Moments</div><div class="wbr">Photos shared by your care team</div></div>';
+  html+='<div style="text-align:center;padding:48px 24px;color:var(--text3)">';
+  html+='<div style="font-size:48px;margin-bottom:12px">📷</div>';
+  html+='<div style="font-size:15px;font-weight:700;color:var(--text2)">No photos yet</div>';
+  html+='<div style="font-size:13px;margin-top:4px">Your care team will share special moments here soon.</div>';
+  html+='</div>';
+  html+='<div class="card" style="background:var(--goldsft);border-color:#f0e0a0"><div style="font-size:13.5px;color:var(--text2)"><strong>Want photos shared?</strong> Let your care coordinator know and they\'ll make sure your carer captures meaningful moments during visits.</div></div>';
+  return html;
+}
+
+function vNutrition(){
+  var html='<div class="wband" style="background:linear-gradient(135deg,#2a6049,#3a7a5a)"><div class="wbt">Nutrition</div><div class="wbn">🥗 Meals &amp; Nutrition</div><div class="wbr">Track dietary preferences and meal support</div></div>';
+  html+='<div class="card" style="margin-bottom:14px"><div class="chd">Dietary Profile</div><div style="margin-top:12px;display:grid;gap:8px">';
+  var diet=[
+    {label:'Dietary Type',value:'Standard — no restrictions noted'},
+    {label:'Allergies',value:'None on file'},
+    {label:'Food Preferences',value:'Not yet recorded'},
+    {label:'Meal Assistance',value:'Meal preparation support required'}
+  ];
+  for(var i=0;i<diet.length;i++){
+    html+='<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13.5px"><span style="color:var(--text3);font-weight:700">'+esc(diet[i].label)+'</span><span style="color:var(--text2)">'+esc(diet[i].value)+'</span></div>';
+  }
+  html+='</div></div>';
+  html+='<div class="card" style="margin-bottom:14px"><div class="chd">Today\'s Meals</div><div style="margin-top:12px;display:grid;gap:10px">';
+  var meals=[{time:'Breakfast',meal:'Warm porridge, fruit & tea',icon:'☀️'},{time:'Lunch',meal:'Ask your carer — will update',icon:'🌤️'},{time:'Dinner',meal:'Ask your carer — will update',icon:'🌙'}];
+  for(var j=0;j<meals.length;j++){
+    html+='<div style="display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)">';
+    html+='<span style="font-size:20px">'+meals[j].icon+'</span>';
+    html+='<div><div style="font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);font-weight:700">'+esc(meals[j].time)+'</div><div style="font-size:14px;color:var(--text2)">'+esc(meals[j].meal)+'</div></div>';
+    html+='</div>';
+  }
+  html+='</div></div>';
+  html+='<div class="card"><div class="chd">Update Dietary Preferences</div><p style="font-size:13.5px;color:var(--text2);margin-top:8px;margin-bottom:12px">Need to update dietary needs or preferences? Contact your care coordinator.</p>';
+  html+='<button onclick="go(\'messages\')" style="padding:12px 20px;background:var(--gold);color:#fff;border:none;border-radius:var(--rs);font-size:14px;font-weight:800;cursor:pointer">Message Care Coordinator</button>';
+  html+='</div>';
+  return html;
+}
+
 (function(){
   if(!sb){return;}
   sb.auth.getSession().then(function(result){

@@ -2,6 +2,17 @@
 // Emails admin team when a new referral is submitted from the referral portal
 // RESEND_API_KEY and ADMIN_NOTIFICATION_EMAIL set in Netlify env vars
 
+const notifyRateLimits = {};
+function checkNotifyRateLimit(ip) {
+  const now = Date.now();
+  const key = ip || 'unknown';
+  if (!notifyRateLimits[key]) notifyRateLimits[key] = [];
+  notifyRateLimits[key] = notifyRateLimits[key].filter(t => now - t < 60000);
+  if (notifyRateLimits[key].length >= 10) return false;
+  notifyRateLimits[key].push(now);
+  return true;
+}
+
 function esc(str) {
   return String(str)
     .replace(/&/g, '&amp;')
@@ -26,6 +37,11 @@ exports.handler = async (event) => {
 
   if (event.httpMethod !== 'POST') {
     return { statusCode: 405, body: JSON.stringify({ error: 'Method not allowed' }) };
+  }
+
+  const clientIp = (event.headers && (event.headers['x-forwarded-for'] || event.headers['client-ip'])) || 'unknown';
+  if (!checkNotifyRateLimit(clientIp)) {
+    return { statusCode: 429, headers: { 'Access-Control-Allow-Origin': '*', 'Retry-After': '60' }, body: JSON.stringify({ error: 'Too many requests — try again in a minute' }) };
   }
 
   const RESEND_API_KEY = process.env.RESEND_API_KEY;

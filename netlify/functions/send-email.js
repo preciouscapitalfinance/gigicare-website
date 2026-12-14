@@ -77,6 +77,18 @@ const CORS = {
   'Access-Control-Allow-Headers': 'Content-Type'
 };
 
+// Simple in-memory rate limiter (resets on function cold start)
+const rateLimits = {};
+function checkRateLimit(ip, maxPerMinute) {
+  const now = Date.now();
+  const key = ip || 'unknown';
+  if (!rateLimits[key]) rateLimits[key] = [];
+  rateLimits[key] = rateLimits[key].filter(t => now - t < 60000);
+  if (rateLimits[key].length >= maxPerMinute) return false;
+  rateLimits[key].push(now);
+  return true;
+}
+
 exports.handler = async (event) => {
   if (event.httpMethod === 'OPTIONS') {
     return { statusCode: 204, headers: CORS, body: '' };
@@ -84,6 +96,11 @@ exports.handler = async (event) => {
 
   if (event.httpMethod !== 'POST') {
     return { statusCode: 405, body: JSON.stringify({ error: 'Method not allowed' }) };
+  }
+
+  const clientIp = (event.headers && (event.headers['x-forwarded-for'] || event.headers['client-ip'])) || 'unknown';
+  if (!checkRateLimit(clientIp, 10)) {
+    return { statusCode: 429, headers: CORS, body: JSON.stringify({ error: 'Too many requests. Please try again in a minute.' }) };
   }
 
   const RESEND_API_KEY = process.env.RESEND_API_KEY;

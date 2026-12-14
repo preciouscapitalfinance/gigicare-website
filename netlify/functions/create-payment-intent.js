@@ -2,6 +2,17 @@
 // Creates a Stripe PaymentIntent for family portal invoice payments
 // STRIPE_SECRET_KEY set in Netlify → Site settings → Environment variables
 
+const piRateLimits = {};
+function checkPiRateLimit(ip) {
+  const now = Date.now();
+  const key = ip || 'unknown';
+  if (!piRateLimits[key]) piRateLimits[key] = [];
+  piRateLimits[key] = piRateLimits[key].filter(t => now - t < 60000);
+  if (piRateLimits[key].length >= 5) return false;
+  piRateLimits[key].push(now);
+  return true;
+}
+
 exports.handler = async (event) => {
   // Handle CORS preflight
   if (event.httpMethod === 'OPTIONS') {
@@ -18,6 +29,11 @@ exports.handler = async (event) => {
 
   if (event.httpMethod !== 'POST') {
     return { statusCode: 405, body: JSON.stringify({ error: 'Method not allowed' }) };
+  }
+
+  const clientIp = (event.headers && (event.headers['x-forwarded-for'] || event.headers['client-ip'])) || '';
+  if (!checkPiRateLimit(clientIp)) {
+    return { statusCode: 429, headers: { 'Access-Control-Allow-Origin': '*', 'Retry-After': '60' }, body: JSON.stringify({ error: 'Too many requests — try again in a minute' }) };
   }
 
   const STRIPE_SECRET_KEY = process.env.STRIPE_SECRET_KEY;

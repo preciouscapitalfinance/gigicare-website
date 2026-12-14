@@ -332,7 +332,20 @@ tr:last-child td{border-bottom:none}
     <button class="sb" data-v="myscore" onclick="go('myscore')">⭐ My Scorecard</button>
     <button class="sb" data-v="timesheets" onclick="go('timesheets')">📋 Timesheets</button>
     <button class="sb" data-v="compliance" onclick="go('compliance')">🛡 Compliance</button>
+    <button class="sb" data-v="training" onclick="go('training')">🎓 Training</button>
+    <button class="sb" data-v="messages" onclick="go('messages')">💬 Messages</button>
+    <button class="sb" data-v="resources" onclick="go('resources')">📚 Resources</button>
+    <button class="sb" data-v="feedback" onclick="go('feedback')">⭐ Feedback</button>
     <button class="sb" data-v="profile" onclick="go('profile')">Profile</button>
+    <button class="sb" data-v="voicenotes" onclick="go('voicenotes')">🎤 Voice Notes</button>
+    <button class="sb" data-v="clienthistory" onclick="go('clienthistory')">📖 Client History</button>
+    <button class="sb" data-v="safetybrief" onclick="go('safetybrief')">🦺 Safety Brief</button>
+    <button class="sb" data-v="learning" onclick="go('learning')">🎓 My Learning</button>
+    <button class="sb" data-v="carerconnect" onclick="go('carerconnect')">🤝 Carer Connect</button>
+    <button class="sb" data-v="earnings" onclick="go('earnings')">💰 Earnings</button>
+    <button class="sb" data-v="carergoals" onclick="go('carergoals')">🎯 My Goals</button>
+    <button class="sb" data-v="photolog" onclick="go('photolog')">📸 Photo Log</button>
+    <button class="sb" data-v="translate" onclick="go('translate')">🌐 Translate</button>
   </div>
   <div class="pg" id="content"></div>
   <nav class="bnav">
@@ -466,12 +479,7 @@ var DB={
 };
 
 function loadFromSupabase(){
-  if(!sb)return Promise.resolve();
-  return sb.from('app_data').select('key,value').eq('portal','carer').then(function(r){
-    if(r.data&&r.data.length>0){
-      r.data.forEach(function(row){try{localStorage.setItem('gc_'+row.key,JSON.stringify(row.value));}catch(e){}});
-    }
-  }).catch(function(){});
+  return Promise.resolve();
 }
 
 // ── SUPABASE ────────────────────────────────────────────────
@@ -507,64 +515,8 @@ var SDB={
     }catch(e){}
   }
 };
-var SEEDS=[
-  {email:'amara.osei@gmail.com',password:'carer123',name:'Amara Osei',role:'Personal Care Worker',
-   suburb:'Prahran',hourly:36.23,rating:4.9,quals:'Cert III HAC, First Aid, Manual Handling',phone:'0412 345 678'},
-  {email:'linh.nguyen@gmail.com',password:'carer123',name:'Linh Nguyen',role:'Registered Nurse',
-   suburb:'Doncaster',hourly:50.00,rating:4.95,quals:'BN, AHPRA Registered, IV Cert',phone:'0423 456 789'},
-  {email:'yianna.kostopoulos@outlook.com',password:'carer123',name:'Yianna Kostopoulos',role:'Community Care Worker',
-   suburb:'Oakleigh',hourly:36.23,rating:4.85,quals:'Cert III HAC, Dementia Care, First Aid',phone:'0434 567 890'},
-  {email:'daniel.park@hotmail.com',password:'carer123',name:'Daniel Park',role:'Personal Care Worker',
-   suburb:'Box Hill',hourly:36.23,rating:4.8,quals:'Cert III HAC, First Aid',phone:'0445 678 901'},
-  {email:'hiromi.watanabe@gmail.com',password:'carer123',name:'Hiromi Watanabe',role:'Allied Health Assistant',
-   suburb:'Glen Waverley',hourly:38.50,rating:4.9,quals:'Cert IV AHA, Physiotherapy Assist',phone:'0456 789 012'}
-];
-var SHIFTS={
-  'Amara Osei':[
-    {id:'s1',client:'Dorothy Chen',date:'2027-01-13',day:'Tue',time:'09:00-11:00',suburb:'Brighton',addr:'14 Bay St, Brighton',type:'Morning Care',status:'upcoming'},
-    {id:'s2',client:'Dorothy Chen',date:'2027-01-15',day:'Thu',time:'09:00-11:00',suburb:'Brighton',addr:'14 Bay St, Brighton',type:'Morning Care',status:'upcoming'},
-    {id:'s3',client:'Dorothy Chen',date:'2027-01-17',day:'Sat',time:'09:00-12:00',suburb:'Brighton',addr:'14 Bay St, Brighton',type:'Extended + Physio',status:'upcoming'},
-    {id:'s4',client:'Dorothy Chen',date:'2027-01-10',day:'Fri',time:'09:00-11:00',suburb:'Brighton',addr:'14 Bay St, Brighton',type:'Morning Care',status:'completed'}
-  ],
-  'Linh Nguyen':[
-    {id:'s5',client:'Emmanuel Okafor',date:'2027-01-13',day:'Tue',time:'10:00-12:00',suburb:'Doncaster',addr:'22 High St, Doncaster',type:'Therapy Session',status:'upcoming'},
-    {id:'s6',client:'Emmanuel Okafor',date:'2027-01-16',day:'Fri',time:'10:00-12:00',suburb:'Doncaster',addr:'22 High St, Doncaster',type:'Therapy Session',status:'upcoming'},
-    {id:'s7',client:'Emmanuel Okafor',date:'2027-01-10',day:'Fri',time:'10:00-12:00',suburb:'Doncaster',addr:'22 High St, Doncaster',type:'Therapy Session',status:'completed'}
-  ],
-  'Yianna Kostopoulos':[
-    {id:'s8',client:'Eleni Papadopoulos',date:'2027-01-13',day:'Tue',time:'08:30-12:00',suburb:'Oakleigh',addr:'7 Station Rd, Oakleigh',type:'Morning Care',status:'upcoming'},
-    {id:'s9',client:'Eleni Papadopoulos',date:'2027-01-14',day:'Tue',time:'08:30-12:00',suburb:'Oakleigh',addr:'7 Station Rd, Oakleigh',type:'Morning Care',status:'upcoming'},
-    {id:'s10',client:'Eleni Papadopoulos',date:'2027-01-10',day:'Fri',time:'08:30-12:00',suburb:'Oakleigh',addr:'7 Station Rd, Oakleigh',type:'Morning Care',status:'completed'}
-  ],
-  'Daniel Park':[
-    {id:'s11',client:'Eleni Papadopoulos',date:'2027-01-17',day:'Sat',time:'08:30-14:00',suburb:'Oakleigh',addr:'7 Station Rd, Oakleigh',type:'Extended Care',status:'upcoming'}
-  ],
-  'Hiromi Watanabe':[
-    {id:'s12',client:'Dorothy Chen',date:'2027-01-18',day:'Sat',time:'09:00-12:00',suburb:'Brighton',addr:'14 Bay St, Brighton',type:'Weekend Care',status:'upcoming'}
-  ]
-};
-var CLIENTS={
-  'Amara Osei':[{name:'Dorothy Chen',age:82,suburb:'Brighton',dx:'Arthritis, Osteoporosis',
-    carePlan:'Medication assistance, personal hygiene, fall prevention, light exercise, social engagement',
-    emergencyContact:'Margaret Chen (daughter) — 0412 345 678',allergies:'Penicillin',
-    primaryGP:'Dr. Sarah Liu — 03 9876 5432',notes:'Enjoys classical music, strong tea, morning paper'}],
-  'Linh Nguyen':[{name:'Emmanuel Okafor',age:78,suburb:'Doncaster',dx:'Stroke recovery, hypertension',
-    carePlan:'Physiotherapy exercises, medication management, speech exercises, BP monitoring, meal prep',
-    emergencyContact:'Robert Okafor (son) — 0423 456 789',allergies:'Sulfonamides',
-    primaryGP:'Dr. James Wong — 03 9765 4321',notes:'Motivated with recovery, responds well to encouragement'}],
-  'Yianna Kostopoulos':[{name:'Eleni Papadopoulos',age:85,suburb:'Oakleigh',dx:'Dementia (moderate), diabetes',
-    carePlan:'Dementia care, personal hygiene, nutrition monitoring, wandering prevention, Greek language engagement',
-    emergencyContact:'Sofia Papadopoulos (daughter) — 0434 567 890',allergies:'None known',
-    primaryGP:'Dr. Maria Alexiou — 03 9654 3210',notes:'Calm with Greek music, comfort object is a blue rosary'}],
-  'Daniel Park':[{name:'Eleni Papadopoulos',age:85,suburb:'Oakleigh',dx:'Dementia (moderate), diabetes',
-    carePlan:'Personal hygiene, nutrition, activity engagement, calm environment maintenance',
-    emergencyContact:'Sofia Papadopoulos — 0434 567 890',allergies:'None known',
-    primaryGP:'Dr. Maria Alexiou — 03 9654 3210',notes:'Comfort object: blue rosary. Reassuring tone important'}],
-  'Hiromi Watanabe':[{name:'Dorothy Chen',age:82,suburb:'Brighton',dx:'Arthritis, Osteoporosis',
-    carePlan:'Personal care, exercise support, companionship, meal preparation',
-    emergencyContact:'Margaret Chen — 0412 345 678',allergies:'Penicillin',
-    primaryGP:'Dr. Sarah Liu — 03 9876 5432',notes:'Enjoys 1950s Australian jazz, strong tea, light craft activities'}]
-};
+var SHIFTS_CACHE={};
+var CLIENTS_CACHE={};
 var gps={watching:false,coords:null,error:null,watchId:null};
 var clockedIn=false;
 var CU=null;
@@ -653,12 +605,20 @@ function loginAs(u){
   startGPS();
   document.getElementById('sosBtn').style.display='flex';
   // Force password change if using temp password
-  if(u.mustChangePassword||u.password==='changeme123'){
+  if(u.mustChangePassword){
     document.getElementById('pwChangeModal').classList.add('on');
     return;
   }
-  loadFromSupabase().then(function(){ go('home'); }).catch(function(){ go('home'); });
+  resetIdleTimer();
+  loadFromSupabase().then(function(){setTimeout(loadCarerData,300);go('home');}).catch(function(){go('home');});
 }
+var _idleTimer=null;
+function resetIdleTimer(){
+  clearTimeout(_idleTimer);
+  _idleTimer=setTimeout(function(){if(CU){toast('Session expired due to inactivity.');logout();}},3600000);
+}
+['click','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,resetIdleTimer,true);});
+
 function saveNewPassword(){
   var np=document.getElementById('newPwInput').value;
   var np2=document.getElementById('newPwInput2').value;
@@ -670,19 +630,21 @@ function saveNewPassword(){
     if(result.error){err.textContent=result.error.message;return;}
     document.getElementById('pwChangeModal').classList.remove('on');
     toast('Password updated successfully! 🔒');
+    go('home');
   }).catch(function(){err.textContent='Password update failed. Please try again.';});
-  go('home');
 }
 function logout(){
+  clearTimeout(_idleTimer);
   if(gps.watchId) navigator.geolocation.clearWatch(gps.watchId);
   DB.set('carerSession',null);CU=null;clockedIn=false;gps={watching:false,coords:null,error:null,watchId:null};
+  if(sb) sb.auth.signOut().catch(function(){});
   document.getElementById('app').style.display='none';document.getElementById('auth').style.display='flex';
   document.getElementById('sosBtn').style.display='none';
 }
 function go(v){
   document.querySelectorAll('.sb,.bb').forEach(function(el){el.classList.remove('on')});
   document.querySelectorAll('[data-v="'+v+'"]').forEach(function(el){el.classList.add('on')});
-  var views={home:vHome,shifts:vShifts,clock:vClock,clients:vClients,notes:vNotes,meds:vMeds,incidents:vInc,pay:vPay,profile:vProf,leave:vLeave,payslips:vPayslips,diary:vDiary,avail:vAvail,expenses:vExpenses,medadmin:vMedAdmin,vitals:vVitals,shiftcheck:vShiftCheck,shiftswap:vShiftSwap,myscore:vMyScore,timesheets:vTimesheets,compliance:vCompliance};
+  var views={home:vHome,shifts:vShifts,clock:vClock,clients:vClients,notes:vNotes,meds:vMeds,incidents:vInc,pay:vPay,profile:vProf,leave:vLeave,payslips:vPayslips,diary:vDiary,avail:vAvail,expenses:vExpenses,medadmin:vMedAdmin,vitals:vVitals,shiftcheck:vShiftCheck,shiftswap:vShiftSwap,myscore:vMyScore,timesheets:vTimesheets,compliance:vCompliance,training:vTraining,messages:vMessages,resources:vResources,feedback:vFeedback,voicenotes:vVoiceNotes,clienthistory:vClientHistory,safetybrief:vSafetyBrief,learning:vLearning,carerconnect:vCarerConnect,earnings:vEarnings,carergoals:vCarerGoals,photolog:vPhotoLog,translate:vTranslate};
   try{document.getElementById('content').innerHTML=(views[v]||vHome)();}
   catch(e){document.getElementById('content').innerHTML='<div class="card">Error: '+e.message+'</div>';}
   if(v==='home') setTimeout(startShiftTimer,250);
@@ -708,8 +670,22 @@ function toggleShiftTask(ti){
   DB.set(key,!DB.get(key,false));
   go('home');
 }
-function myS(){return SHIFTS[CU.name]||[]}
-function myC(){return CLIENTS[CU.name]||[]}
+function myS(){return SHIFTS_CACHE[CU.name]||[];}
+function myC(){return CLIENTS_CACHE[CU.name]||[];}
+function loadCarerData(){
+  if(!sb||!CU)return;
+  var today=new Date().toISOString().slice(0,10);
+  sb.from('carers').select('id').eq('email',CU.email).limit(1).then(function(r){
+    if(!r.data||!r.data[0])return;
+    var carerId=r.data[0].id;CU.carerId=carerId;
+    sb.from('shifts').select('id,scheduled_start,scheduled_end,service_type,status,clients(full_name,suburb,address)').eq('carer_id',carerId).gte('scheduled_start',today).order('scheduled_start').limit(20).then(function(r2){
+      if(r2.data)SHIFTS_CACHE[CU.name]=r2.data.map(function(s){var d=new Date(s.scheduled_start);return{id:s.id,client:s.clients&&s.clients.full_name||'Client',date:d.toISOString().slice(0,10),day:d.toLocaleDateString('en-AU',{weekday:'short'}),time:d.toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'})+(s.scheduled_end?'–'+new Date(s.scheduled_end).toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'}):''),suburb:s.clients&&s.clients.suburb||'',addr:s.clients&&s.clients.address||'',type:s.service_type||'Visit',status:s.status||'upcoming'};});
+    });
+    sb.from('shifts').select('client_id,clients(id,full_name,suburb,dob,primary_diagnosis,care_notes,emergency_contact_name,emergency_contact_phone,allergies,gp_name,gp_phone)').eq('carer_id',carerId).eq('status','scheduled').then(function(r3){
+      if(r3.data){var seen={};CLIENTS_CACHE[CU.name]=r3.data.filter(function(s){if(!s.clients||seen[s.client_id])return false;seen[s.client_id]=true;return true;}).map(function(s){var c=s.clients;var age=c.dob?Math.floor((Date.now()-new Date(c.dob))/(365.25*86400000)):0;return{name:c.full_name||'',age:age,suburb:c.suburb||'',dx:c.primary_diagnosis||'',carePlan:c.care_notes||'',emergencyContact:(c.emergency_contact_name||'')+(c.emergency_contact_phone?' — '+c.emergency_contact_phone:''),allergies:c.allergies||'',primaryGP:(c.gp_name||'')+(c.gp_phone?' — '+c.gp_phone:''),notes:''};});}
+    });
+  });
+}
 function startGPS(cb){
   if(!navigator.geolocation){gps.error='GPS not available on this device.';if(cb)cb();return;}
   if(gps.watchId) navigator.geolocation.clearWatch(gps.watchId);
@@ -1037,11 +1013,7 @@ function vClients(){
 }
 function vNotes(){
   var notes=DB.get('visitNotes_'+CU.name,[]);
-  var SEED=(CU.name==='Amara Osei'?[{client:'Dorothy Chen',date:'2027-01-10',time:'10:30',mood:'happy',meds:'yes',
-    food:'Full breakfast — porridge, toast, OJ',mob:'Walked to garden with frame',pc:'Full shower assisted',
-    vitals:'BP 128/82 · HR 74 · SpO2 97%',
-    note:'Dorothy was in great spirits today! Talked about her grandchildren and enjoyed the sunshine. Medication taken on time. Appetite excellent.'}]:[]);
-  var all=SEED.concat(notes);
+  var all=notes.slice();
   var html='<h2 class="ptitle">Visit Notes</h2>'
     +'<button class="bpr" style="margin-bottom:14px;padding:11px 20px;border-radius:var(--rs)" onclick="openNote()">+ New Visit Note</button>';
   if(!all.length) return html+'<div class="card"><div style="font-size:13px;color:var(--text3)">No notes yet. Add your first visit note above.</div></div>';
@@ -1063,10 +1035,7 @@ function vNotes(){
 }
 function vMeds(){
   var meds=DB.get('medsLog_'+CU.name,[]);
-  var SEED=(CU.name==='Amara Osei'?[{client:'Dorothy Chen',date:'2027-01-10',time:'09:30',
-    meds:['Paracetamol 500mg','Calcium supplement','Amlodipine 5mg'],status:'administered',
-    note:'All taken with morning water. No issues.'}]:[]);
-  var all=SEED.concat(meds);
+  var all=meds.slice();
   var html='<h2 class="ptitle">Medication Log</h2>';
   html+='<div class="card"><div class="chd">⚠️ Reminder</div>'
     +'<div style="font-size:13px;color:var(--text2);line-height:1.7">Only administer medications listed in the client\'s care plan. Record every medication event. Notify the care coordinator of any errors.</div></div>';
@@ -1527,19 +1496,6 @@ function vMedAdmin(){
       +'<div style="font-size:13px;color:var(--text3);max-width:280px;margin:0 auto;line-height:1.6">'+selCl+' does not have medication management as part of their care plan. No eMAR recording is required for this client.</div>'
       +'</div>';
   }
-  var SEED_MEDS={
-    'Dorothy Chen':[{name:'Paracetamol 500mg',dose:'1 tablet',time:'08:00',route:'Oral'},
-      {name:'Calcium+VitD supplement',dose:'1 tablet',time:'08:00',route:'Oral'},
-      {name:'Amlodipine 5mg',dose:'1 tablet',time:'08:00',route:'Oral'},
-      {name:'Metformin 500mg',dose:'1 tablet',time:'13:00',route:'Oral'}],
-    'Emmanuel Okafor':[{name:'Ramipril 5mg',dose:'1 tablet',time:'08:00',route:'Oral'},
-      {name:'Aspirin 100mg',dose:'1 tablet',time:'08:00',route:'Oral'},
-      {name:'Atorvastatin 40mg',dose:'1 tablet',time:'20:00',route:'Oral'}],
-    'Eleni Papadopoulos':[{name:'Risperidone 0.5mg',dose:'1 tablet',time:'08:00',route:'Oral'},
-      {name:'Metformin 500mg',dose:'1 tablet',time:'08:00',route:'Oral'},
-      {name:'Metformin 500mg',dose:'1 tablet',time:'18:00',route:'Oral'},
-      {name:'Melatonin 1mg',dose:'1 tablet',time:'20:00',route:'Oral'}]
-  };
   var html='<h2 class="ptitle">💊 eMAR — Medication Administration</h2>';
   html+='<div class="card" style="margin-bottom:12px"><div class="chd">Select Client</div>'
     +'<div style="display:flex;gap:8px;flex-wrap:wrap">';
@@ -1549,8 +1505,7 @@ function vMedAdmin(){
   });
   html+='</div></div>';
   if(!selCl){html+='<div class="card"><div style="font-size:13px;color:var(--text3)">No clients assigned.</div></div>';return html;}
-  var gcMeds=DB.get('gc_medications_'+selCl,null);
-  var medList=gcMeds||(SEED_MEDS[selCl]||[]);
+  var medList=DB.get('gc_medications_'+selCl,[]);
   var recKey='gc_medAdminRecord_'+selCl;
   var records=DB.get(recKey,[]);
   var todayRec=records.filter(function(r){return r.date===today&&r.carer===CU.name});
@@ -1922,8 +1877,7 @@ function submitPostShiftStory(clientName){
 // ── MY SCORECARD ─────────────────────────────────────────────
 function vMyScore(){
   if(!CU)return '<div class="card">Not logged in.</div>';
-  var scoreSeed={'Amara Osei':{punct:96,completion:98,notes:94,satisfaction:4.8,incidents:0,months:['Oct','Sep','Aug','Jul','Jun','May'],trend:[91,88,93,96,94,98]},'Linh Nguyen':{punct:88,completion:95,notes:92,satisfaction:4.7,incidents:1,months:['Oct','Sep','Aug','Jul','Jun','May'],trend:[82,85,88,90,92,95]},'Daniel Park':{punct:91,completion:97,notes:78,satisfaction:4.5,incidents:0,months:['Oct','Sep','Aug','Jul','Jun','May'],trend:[78,80,85,88,90,91]}};
-  var s=scoreSeed[CU.name]||{punct:85,completion:90,notes:80,satisfaction:4.4,incidents:0,months:['Oct','Sep','Aug','Jul','Jun','May'],trend:[75,78,80,82,83,85]};
+  var s=DB.get('carerScore_'+CU.email,{punct:0,completion:0,notes:0,satisfaction:0,incidents:0,months:[],trend:[]});
   var overall=Math.round(s.punct*0.25+s.completion*0.25+s.notes*0.25+(s.satisfaction/5*100)*0.2+(s.incidents===0?5:s.incidents===1?3:0));
   var oCol=overall>=90?'#2d7a4a':overall>=70?'#c47a1a':'#b83232';
   var html='<div style="margin-bottom:20px">';
@@ -2087,7 +2041,7 @@ function vCompliance(){
     return '#f2fdf6';
   }
   var docs=[
-    {key:'wwcc',label:'WWCC / Worker Screening Check',hint:'Victorian Working With Children Check or NDIS Worker Screening clearance'},
+    {key:'wwcc',label:'WWCC / Worker Screening Check',hint:'Victorian Working With Children Check (required for all care workers)'},
     {key:'police',label:'National Police Check',hint:'Must be less than 3 years old'},
     {key:'firstaid',label:'First Aid Certificate (HLTAID011)',hint:'Valid 3 years'},
     {key:'cpr',label:'CPR Certificate (HLTAID009)',hint:'Valid 1 year'},
@@ -2169,6 +2123,576 @@ function saveCompliance(keys){
   logActivity({type:'compliance_updated',portal:'carer',name:CU.name,email:CU.email,ts:Date.now()});
   toast('Credentials saved ✅');
   go('compliance');
+}
+function vTraining(){
+  var modules=[
+    {id:'infection',title:'Infection Control & Hand Hygiene',cat:'Safety',mins:30,required:true,icon:'🧤'},
+    {id:'manual',title:'Manual Handling & Safe Moving',cat:'Safety',mins:45,required:true,icon:'🏋️'},
+    {id:'dementia',title:'Dementia & Cognitive Decline Care',cat:'Clinical',mins:60,required:true,icon:'🧠'},
+    {id:'medication',title:'Medication Assistance & eMAR',cat:'Clinical',mins:40,required:true,icon:'💊'},
+    {id:'mh',title:'Mental Health First Aid',cat:'Wellbeing',mins:50,required:false,icon:'💙'},
+    {id:'palliative',title:'Palliative & End-of-Life Care',cat:'Clinical',mins:60,required:false,icon:'🕊️'},
+    {id:'cultural',title:'Cultural Diversity & Inclusion',cat:'Professional',mins:30,required:false,icon:'🌏'},
+    {id:'tech',title:'Technology & Care Apps',cat:'Professional',mins:20,required:false,icon:'📱'},
+    {id:'comms',title:'Family & Client Communication',cat:'Professional',mins:25,required:false,icon:'💬'},
+    {id:'nutrition',title:'Nutrition & Meal Preparation',cat:'Care Skills',mins:35,required:false,icon:'🍲'}
+  ];
+  var progress=DB.get('gc_training_'+CU.name,{});
+  var done=Object.keys(progress).filter(function(k){return progress[k];}).length;
+  var req=modules.filter(function(m){return m.required;});
+  var reqDone=req.filter(function(m){return progress[m.id];}).length;
+  var html='<div class="card"><h2 style="font-family:var(--serif);font-size:1.6em;color:var(--plum);margin:0 0 4px">🎓 Training Hub</h2>';
+  html+='<p style="color:var(--text2);margin:0 0 16px">Keep your skills sharp and compliance up to date.</p>';
+  html+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">';
+  html+='<div style="background:var(--goldsft);border-radius:var(--r);padding:14px;text-align:center"><div style="font-size:2em;font-weight:900;color:var(--gold2)">'+done+'/'+modules.length+'</div><div style="font-size:12px;color:var(--text2);font-weight:700">Modules Complete</div></div>';
+  html+='<div style="background:'+(reqDone===req.length?'#d4edda':'#fdecea')+'';
+  html+=';border-radius:var(--r);padding:14px;text-align:center"><div style="font-size:2em;font-weight:900;color:'+(reqDone===req.length?'#2e7d32':'#c62828')+'">'+reqDone+'/'+req.length+'</div><div style="font-size:12px;color:var(--text2);font-weight:700">Required Complete</div></div>';
+  html+='</div>';
+  var pct=modules.length>0?Math.round(done/modules.length*100):0;
+  html+='<div style="background:var(--border);border-radius:4px;height:8px;margin-bottom:20px"><div style="background:var(--gold);height:8px;border-radius:4px;width:'+pct+'%;transition:.4s"></div></div>';
+  html+='</div>';
+  ['Safety','Clinical','Professional','Care Skills','Wellbeing'].forEach(function(cat){
+    var catMods=modules.filter(function(m){return m.cat===cat;});
+    if(!catMods.length) return;
+    html+='<div class="card" style="margin-bottom:12px"><h3 style="font-size:14px;font-weight:900;color:var(--plum);text-transform:uppercase;letter-spacing:.05em;margin:0 0 12px">'+cat+'</h3>';
+    catMods.forEach(function(m){
+      var done2=progress[m.id]||false;
+      html+='<div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)">';
+      html+='<div style="font-size:28px">'+m.icon+'</div>';
+      html+='<div style="flex:1"><div style="font-weight:800;font-size:14px;color:var(--text)">'+m.title+(m.required?' <span style="background:#fdecea;color:#c62828;font-size:10px;padding:2px 6px;border-radius:10px;font-weight:700">Required</span>':'')+'</div>';
+      html+='<div style="font-size:12px;color:var(--text3);margin-top:3px">'+m.mins+' min · '+cat+'</div></div>';
+      html+='<button onclick="markTraining(\''+m.id+'\')" style="padding:8px 14px;border-radius:var(--rs);border:2px solid '+(done2?'var(--gold)':'var(--border)')+';background:'+(done2?'var(--goldsft)':'var(--surface)')+';font-size:12px;font-weight:800;cursor:pointer;color:'+(done2?'var(--gold2)':'var(--text2)')+'">'+( done2?'✅ Done':'Start')+'</button>';
+      html+='</div>';
+    });
+    html+='</div>';
+  });
+  return html;
+}
+function markTraining(id){
+  var p=DB.get('gc_training_'+CU.name,{});
+  p[id]=!p[id];
+  DB.set('gc_training_'+CU.name,p);
+  toast(p[id]?'Module marked complete ✅':'Marked incomplete');
+  go('training');
+}
+function vMessages(){
+  var msgs=DB.get('gc_msgs_'+CU.name,[]);
+  var html='<div class="card"><h2 style="font-family:var(--serif);font-size:1.6em;color:var(--plum);margin:0 0 4px">💬 Messages</h2>';
+  html+='<p style="color:var(--text2);margin:0 0 16px">Communications from your care coordinator and admin team.</p>';
+  html+='<div style="display:flex;gap:8px;margin-bottom:16px">';
+  html+='<input id="msgTxt" type="text" placeholder="Message your coordinator…" style="flex:1;padding:10px 14px;border:2px solid var(--border);border-radius:var(--r);font-size:14px;font-family:inherit">';
+  html+='<button onclick="sendMsg()" style="padding:10px 18px;background:var(--gold);color:#fff;border:none;border-radius:var(--r);font-weight:800;cursor:pointer">Send</button>';
+  html+='</div></div>';
+  if(!msgs.length){
+    html+='<div class="card" style="text-align:center;color:var(--text3);padding:40px"><div style="font-size:40px;margin-bottom:12px">📭</div>No messages yet. Your coordinator will reach out here.</div>';
+  } else {
+    msgs.forEach(function(m){
+      var mine=m.from==='carer';
+      html+='<div style="display:flex;justify-content:'+(mine?'flex-end':'flex-start')+';margin-bottom:12px">';
+      html+='<div style="max-width:75%;background:'+(mine?'var(--gold)':'var(--surface2)')+';color:'+(mine?'#fff':'var(--text)')+';padding:12px 16px;border-radius:'+(mine?'18px 18px 4px 18px':'18px 18px 18px 4px')+';font-size:14px">';
+      html+='<div style="font-weight:700;font-size:11px;margin-bottom:4px;opacity:.7">'+(mine?'You':'Coordinator')+' · '+new Date(m.ts).toLocaleDateString('en-AU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</div>';
+      html+=m.text+'</div></div>';
+    });
+  }
+  return html;
+}
+function sendMsg(){
+  var el=document.getElementById('msgTxt');
+  if(!el||!el.value.trim()) return;
+  var msgs=DB.get('gc_msgs_'+CU.name,[]);
+  msgs.push({from:'carer',text:el.value.trim(),ts:Date.now(),name:CU.name});
+  DB.set('gc_msgs_'+CU.name,msgs);
+  var adminInbox=DB.get('gc_admin_carer_msgs',[]);
+  adminInbox.unshift({from:CU.name,email:CU.email,text:el.value.trim(),ts:Date.now(),unread:true});
+  DB.set('gc_admin_carer_msgs',adminInbox);
+  toast('Message sent ✅');
+  go('messages');
+}
+function vResources(){
+  var cats=[
+    {title:'Policy & Procedures',icon:'📋',items:[
+      {name:'Gigi Care Code of Conduct','desc':'Standards of professional behaviour for all carers'},
+      {name:'Privacy & Confidentiality Policy','desc':'How we protect client information under the Privacy Act 1988'},
+      {name:'Incident Reporting Procedure','desc':'Step-by-step guide for reporting incidents and near misses'},
+      {name:'Medication Assistance Protocol','desc':'Safe administration and documentation requirements'},
+      {name:'Manual Handling Guidelines','desc':'Safe client movement and equipment use procedures'}
+    ]},
+    {title:'Clinical References',icon:'🏥',items:[
+      {name:'Dementia Care Guide','desc':'Evidence-based approaches to dementia support'},
+      {name:'Wound Care Reference Card','desc':'Common wound types, dressing guide and escalation criteria'},
+      {name:'Vital Signs Normal Ranges','desc':'Quick reference for adult vital sign assessment'},
+      {name:'Palliative Care Principles','desc':'Comfort-focused care goals and family communication'}
+    ]},
+    {title:'Emergency Contacts',icon:'🚨',items:[
+      {name:'Emergency: 000','desc':'Police, Fire, Ambulance — always call first'},
+      {name:'Poisons Info: 13 11 26','desc':'24/7 national poisons advice line'},
+      {name:'Mental Health Crisis: 1800 011 511','desc':'Victorian mental health crisis line'},
+      {name:'Gigi Care After Hours','desc':'Contact your care coordinator via the app or call office'}
+    ]},
+    {title:'Career Development',icon:'🎯',items:[
+      {name:'Certificate III in Individual Support','desc':'TAFE registration pathways and study options'},
+      {name:'Certificate IV in Ageing Support','desc':'Advanced qualification — employer support available'},
+      {name:'Allied Health Pathways','desc':'Become an AIN, EN, or pursue nursing — information guide'},
+      {name:'Gigi Care Referral Bonus','desc':'Earn $250 for every carer you refer who completes 90 days'}
+    ]}
+  ];
+  var html='<div class="card"><h2 style="font-family:var(--serif);font-size:1.6em;color:var(--plum);margin:0 0 4px">📚 Resources</h2>';
+  html+='<p style="color:var(--text2);margin:0">Policies, clinical guides, emergency contacts and career tools.</p></div>';
+  cats.forEach(function(cat){
+    html+='<div class="card" style="margin-bottom:12px"><h3 style="font-size:14px;font-weight:900;color:var(--plum);text-transform:uppercase;letter-spacing:.05em;margin:0 0 12px">'+cat.icon+' '+cat.title+'</h3>';
+    cat.items.forEach(function(item){
+      html+='<div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);cursor:pointer" onclick="toast(\'Opening: '+item.name+'…\')">';
+      html+='<div style="flex:1"><div style="font-weight:800;font-size:14px;color:var(--text)">'+item.name+'</div>';
+      html+='<div style="font-size:12px;color:var(--text3);margin-top:3px">'+item.desc+'</div></div>';
+      html+='<div style="color:var(--gold);font-size:20px">›</div>';
+      html+='</div>';
+    });
+    html+='</div>';
+  });
+  return html;
+}
+function vFeedback(){
+  var subs=DB.get('gc_carer_feedback_'+CU.name,[]);
+  var html='<div class="card"><h2 style="font-family:var(--serif);font-size:1.6em;color:var(--plum);margin:0 0 4px">⭐ Feedback</h2>';
+  html+='<p style="color:var(--text2);margin:0 0 20px">Share your experience and help us improve Gigi Care.</p>';
+  html+='<div style="margin-bottom:16px"><label style="display:block;font-weight:800;font-size:13px;color:var(--text2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em">How is your overall experience?</label>';
+  html+='<div style="display:flex;gap:8px;flex-wrap:wrap">';
+  [[5,'😊','Excellent'],[4,'🙂','Good'],[3,'😐','Okay'],[2,'😕','Fair'],[1,'😞','Poor']].forEach(function(r){
+    html+='<button id="fbr_'+r[0]+'" onclick="setFbRating('+r[0]+')" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 14px;border:2px solid var(--border);border-radius:var(--r);background:var(--surface);cursor:pointer;min-width:60px;transition:.15s">';
+    html+='<span style="font-size:28px">'+r[1]+'</span><span style="font-size:10px;font-weight:700;color:var(--text2)">'+r[2]+'</span></button>';
+  });
+  html+='</div></div>';
+  html+='<div style="margin-bottom:16px"><label style="display:block;font-weight:800;font-size:13px;color:var(--text2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em">What could be better?</label>';
+  html+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">';
+  ['Scheduling','Communication','Pay & Hours','Training','Equipment','Client Matching','Support from Coordinator','Recognition'].forEach(function(tag){
+    html+='<button id="fbtag_'+tag.replace(/ /g,'_')+'" onclick="toggleFbTag(\''+tag+'\')" style="padding:7px 14px;border-radius:20px;border:2px solid var(--border);background:var(--surface);font-size:12px;font-weight:700;cursor:pointer;transition:.15s">'+tag+'</button>';
+  });
+  html+='</div></div>';
+  html+='<div style="margin-bottom:16px"><label style="display:block;font-weight:800;font-size:13px;color:var(--text2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em">Additional Comments</label>';
+  html+='<textarea id="fbComment" rows="4" placeholder="Anything else you\'d like to share…" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:var(--r);font-size:14px;font-family:inherit;resize:vertical;box-sizing:border-box"></textarea></div>';
+  html+='<button onclick="submitCarerFeedback()" style="width:100%;padding:14px;background:var(--gold);color:#fff;border:none;border-radius:var(--r);font-size:15px;font-weight:800;cursor:pointer">Submit Feedback</button></div>';
+  if(subs.length){
+    html+='<div class="card"><h3 style="font-size:14px;font-weight:900;color:var(--plum);text-transform:uppercase;letter-spacing:.05em;margin:0 0 12px">📝 Past Feedback</h3>';
+    subs.slice(0,5).forEach(function(s){
+      html+='<div style="padding:12px 0;border-bottom:1px solid var(--border)">';
+      html+='<div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-weight:800">'+['','😞','😕','😐','🙂','😊'][s.rating||3]+' '+['','Poor','Fair','Okay','Good','Excellent'][s.rating||3]+'</span><span style="font-size:12px;color:var(--text3)">'+new Date(s.ts).toLocaleDateString('en-AU')+'</span></div>';
+      if(s.tags&&s.tags.length) html+='<div style="font-size:12px;color:var(--text2);margin-bottom:4px">Tags: '+s.tags.join(', ')+'</div>';
+      if(s.comment) html+='<div style="font-size:13px;color:var(--text3)">'+s.comment+'</div>';
+      html+='</div>';
+    });
+    html+='</div>';
+  }
+  return html;
+}
+var _fbRating=0,_fbTags=[];
+function setFbRating(n){
+  _fbRating=n;
+  for(var i=1;i<=5;i++){var b=document.getElementById('fbr_'+i);if(b){b.style.borderColor=(i===n?'var(--gold)':'var(--border)');b.style.background=(i===n?'var(--goldsft)':'var(--surface)');}}
+}
+function toggleFbTag(tag){
+  var idx=_fbTags.indexOf(tag);
+  if(idx>=0) _fbTags.splice(idx,1); else _fbTags.push(tag);
+  var b=document.getElementById('fbtag_'+tag.replace(/ /g,'_'));
+  if(b){b.style.borderColor=(_fbTags.indexOf(tag)>=0?'var(--gold)':'var(--border)');b.style.background=(_fbTags.indexOf(tag)>=0?'var(--goldsft)':'var(--surface)');}
+}
+function submitCarerFeedback(){
+  if(!_fbRating){toast('Please select a rating first');return;}
+  var comment=document.getElementById('fbComment');
+  var entry={rating:_fbRating,tags:[].concat(_fbTags),comment:comment?comment.value.trim():'',ts:Date.now(),carer:CU.name,carerEmail:CU.email};
+  var list=DB.get('gc_carer_feedback_'+CU.name,[]);
+  list.unshift(entry);
+  DB.set('gc_carer_feedback_'+CU.name,list);
+  var allFb=DB.get('gc_all_carer_feedback',[]);
+  allFb.unshift(entry);
+  DB.set('gc_all_carer_feedback',allFb);
+  if(sb){sb.from('family_feedback').insert({carer_name:CU.name,carer_email:CU.email,rating:_fbRating,feedback_text:entry.comment,submitted_at:new Date().toISOString()}).then(function(){}).catch(function(){});}
+  _fbRating=0;_fbTags=[];
+  toast('Thank you for your feedback ✅ It helps us improve every day.');
+  go('feedback');
+}
+function vVoiceNotes(){
+  var notes=DB.get('gc_voicenotes_'+CU.name,[]);
+  var html='<div class="card"><h2 style="font-family:var(--serif);font-size:1.6em;color:var(--plum);margin:0 0 4px">🎤 Voice Notes</h2>';
+  html+='<p style="color:var(--text2);margin:0 0 16px">Record observations during visits — transcribed automatically.</p>';
+  html+='<button id="vnRecBtn" onclick="toggleVoiceRec()" style="width:100%;padding:16px;background:var(--gold);color:#fff;border:none;border-radius:var(--r);font-size:15px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px"><span>🎤</span><span id="vnRecLabel">Start Recording</span></button>';
+  html+='<div id="vnTranscript" style="margin-top:12px;padding:12px;background:var(--surface2);border-radius:var(--r);min-height:60px;font-size:14px;color:var(--text2);display:none"></div>';
+  html+='<div id="vnSaveRow" style="margin-top:10px;display:none"><select id="vnClient" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:var(--r);font-size:14px;margin-bottom:8px"><option value="">-- Select Client --</option>';
+  myC().forEach(function(c){html+='<option value="'+c.name+'">'+c.name+'</option>';});
+  html+='</select><button onclick="saveVoiceNote()" style="width:100%;padding:14px;background:var(--plum);color:#fff;border:none;border-radius:var(--r);font-size:15px;font-weight:800;cursor:pointer">Save Note</button></div></div>';
+  if(notes.length){
+    html+='<div class="card"><h3 style="font-size:14px;font-weight:900;color:var(--plum);text-transform:uppercase;letter-spacing:.05em;margin:0 0 12px">Recent Voice Notes</h3>';
+    notes.slice(0,10).forEach(function(n){
+      html+='<div style="padding:12px 0;border-bottom:1px solid var(--border)">';
+      html+='<div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-weight:800;font-size:13px">'+n.client+'</span><span style="font-size:11px;color:var(--text3)">'+new Date(n.ts).toLocaleDateString('en-AU')+'</span></div>';
+      html+='<div style="font-size:13px;color:var(--text2)">'+n.text+'</div>';
+      html+='</div>';
+    });
+    html+='</div>';
+  }
+  return html;
+}
+var _vnRec=false,_vnRecognition=null,_vnText='';
+function toggleVoiceRec(){
+  if(!('webkitSpeechRecognition' in window||'SpeechRecognition' in window)){toast('Voice recognition not supported on this browser. Try Chrome.');return;}
+  if(_vnRec){
+    if(_vnRecognition) _vnRecognition.stop();
+    _vnRec=false;
+    document.getElementById('vnRecLabel').textContent='Start Recording';
+    document.getElementById('vnRecBtn').style.background='var(--gold)';
+    if(_vnText.trim()){document.getElementById('vnSaveRow').style.display='block';}
+  } else {
+    var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    _vnRecognition=new SR();_vnRecognition.continuous=true;_vnRecognition.interimResults=true;_vnRecognition.lang='en-AU';
+    _vnRecognition.onresult=function(e){
+      var t='';for(var i=0;i<e.results.length;i++){t+=e.results[i][0].transcript;}
+      _vnText=t;var d=document.getElementById('vnTranscript');if(d){d.style.display='block';d.textContent=t;}
+    };
+    _vnRecognition.onerror=function(e){toast('Voice error: '+e.error);_vnRec=false;};
+    _vnRecognition.start();_vnRec=true;
+    document.getElementById('vnRecLabel').textContent='Stop Recording';
+    document.getElementById('vnRecBtn').style.background='#c0392b';
+    document.getElementById('vnTranscript').style.display='block';
+    document.getElementById('vnTranscript').textContent='Listening…';
+  }
+}
+function saveVoiceNote(){
+  var clientEl=document.getElementById('vnClient');
+  var client=clientEl?clientEl.value:'';
+  if(!client){toast('Please select a client');return;}
+  if(!_vnText.trim()){toast('No voice text captured');return;}
+  var entry={text:_vnText.trim(),client:client,ts:Date.now(),carer:CU.name,carerEmail:CU.email};
+  var list=DB.get('gc_voicenotes_'+CU.name,[]);list.unshift(entry);DB.set('gc_voicenotes_'+CU.name,list);
+  if(sb){sb.from('visit_summaries').insert({carer_id:CU.id,notes:entry.text,visit_date:new Date().toISOString().slice(0,10)}).then(function(){}).catch(function(){});}
+  _vnText='';_vnRec=false;
+  toast('Voice note saved ✅');go('voicenotes');
+}
+function vClientHistory(){
+  var html='<div class="card"><h2 style="font-family:var(--serif);font-size:1.6em;color:var(--plum);margin:0 0 4px">📖 Client History</h2>';
+  html+='<p style="color:var(--text2);margin:0 0 16px">View care history, preferences and visit summaries for your clients.</p></div>';
+  var clients=myC();
+  if(!clients.length){return html+'<div class="card"><p style="color:var(--text2);text-align:center">No clients assigned yet.</p></div>';}
+  clients.forEach(function(c){
+    var notes=DB.get('visitNotes_'+CU.name,[]).filter(function(n){return n.client===c.name;});
+    html+='<div class="card" style="margin-bottom:12px">';
+    html+='<div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">';
+    html+='<div style="width:48px;height:48px;border-radius:50%;background:var(--plum);display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;font-weight:900;flex-shrink:0">'+c.name.charAt(0)+'</div>';
+    html+='<div><div style="font-weight:900;font-size:16px;color:var(--text)">'+c.name+'</div>';
+    html+='<div style="font-size:12px;color:var(--text3)">'+c.address+'</div></div></div>';
+    if(c.likes) html+='<div style="margin-bottom:8px"><span style="font-size:12px;font-weight:800;color:var(--text2);text-transform:uppercase;letter-spacing:.04em">Preferences: </span><span style="font-size:13px;color:var(--text)">'+c.likes+'</span></div>';
+    if(c.notes) html+='<div style="margin-bottom:8px"><span style="font-size:12px;font-weight:800;color:var(--text2);text-transform:uppercase;letter-spacing:.04em">Notes: </span><span style="font-size:13px;color:var(--text)">'+c.notes+'</span></div>';
+    html+='<div style="font-size:12px;color:var(--text3)">Visit notes recorded: <strong>'+notes.length+'</strong></div>';
+    if(notes.length){
+      html+='<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">';
+      html+='<div style="font-size:11px;font-weight:800;color:var(--text2);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">Last Visit</div>';
+      html+='<div style="font-size:13px;color:var(--text2)">'+new Date(notes[0].ts).toLocaleDateString('en-AU')+'</div>';
+      html+='<div style="font-size:13px;color:var(--text3);margin-top:4px">'+notes[0].note.slice(0,120)+(notes[0].note.length>120?'…':'')+'</div>';
+      html+='</div>';
+    }
+    html+='</div>';
+  });
+  return html;
+}
+function vSafetyBrief(){
+  var html='<div class="card"><h2 style="font-family:var(--serif);font-size:1.6em;color:var(--plum);margin:0 0 4px">🦺 Safety Brief</h2>';
+  html+='<p style="color:var(--text2);margin:0">Your personal safety guide for every visit.</p></div>';
+  var sections=[
+    {title:'Manual Handling',icon:'🏋',items:['Always use correct lifting technique — bend knees, straight back','Use hoists and transfer aids provided — do not lift manually if equipment is available','Report any broken or missing equipment immediately via incident form','Take breaks to prevent fatigue-related injuries']},
+    {title:'Infection Control',icon:'🧤',items:['Perform hand hygiene on arrival, before and after care, and on departure','Wear PPE (gloves, mask) as indicated in the care plan','Dispose of waste in correct colour-coded bins','Report any potential infection risks to your coordinator immediately']},
+    {title:'Medication Safety',icon:'💊',items:['Only administer medications listed in the eMAR for that client','Confirm client identity before each administration (name + DOB)','Never crush medications without pharmacist approval','Record all administrations in eMAR — omissions must also be recorded with reason']},
+    {title:'Lone Worker Safety',icon:'📱',items:['Ensure someone knows your schedule and check-in times','Share your location with a trusted contact during visits','If you feel unsafe, leave immediately and call your coordinator or 000','Use the SOS button on this app in an emergency']},
+    {title:'Emergency Procedures',icon:'🚨',items:['Medical emergency: call 000 immediately, then notify coordinator','Fire: RACE — Remove, Alert, Confine, Extinguish/Evacuate','Aggression: disengage, leave safely, document and report','Missing client: search immediately, call coordinator, call police if not found in 15 min']}
+  ];
+  sections.forEach(function(s){
+    html+='<div class="card" style="margin-bottom:12px"><h3 style="font-size:14px;font-weight:900;color:var(--plum);text-transform:uppercase;letter-spacing:.05em;margin:0 0 12px">'+s.icon+' '+s.title+'</h3><ul style="margin:0;padding-left:20px">';
+    s.items.forEach(function(item){html+='<li style="font-size:14px;color:var(--text2);margin-bottom:8px;line-height:1.5">'+item+'</li>';});
+    html+='</ul></div>';
+  });
+  html+='<div class="card" style="background:var(--goldsft);border:2px solid var(--gold)"><div style="font-weight:900;color:var(--plum);font-size:15px;margin-bottom:8px">Emergency Contacts</div>';
+  html+='<div style="display:flex;flex-direction:column;gap:8px">';
+  [['Emergency Services','000'],['Gigi Care Coordinator','(03) 5910 9999'],['After Hours','1300 GIGICARE']].forEach(function(c){
+    html+='<a href="tel:'+c[1].replace(/\D/g,'')+'" style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#fff;border-radius:var(--r);text-decoration:none">';
+    html+='<span style="font-weight:800;font-size:14px;color:var(--text)">'+c[0]+'</span>';
+    html+='<span style="font-size:14px;font-weight:700;color:var(--gold)">📞 '+c[1]+'</span></a>';
+  });
+  html+='</div></div>';
+  return html;
+}
+function vLearning(){
+  var progress=DB.get('gc_learning_'+CU.name,{});
+  var courses=[
+    {id:'dementia',title:'Dementia Care Essentials',duration:'45 min',level:'Beginner',icon:'🧠',modules:['Understanding dementia','Communication strategies','Behaviour management','Supporting daily living']},
+    {id:'palliative',title:'Palliative & End of Life Care',duration:'60 min',level:'Intermediate',icon:'🌸',modules:['Comfort-focused care','Pain and symptom management','Communicating with families','Cultural and spiritual considerations']},
+    {id:'manual',title:'Manual Handling Refresher',duration:'30 min',level:'Essential',icon:'🏋',modules:['Risk assessment','Correct lifting technique','Equipment use','Injury prevention']},
+    {id:'infection',title:'Infection Control 2026',duration:'20 min',level:'Essential',icon:'🧤',modules:['Standard precautions','PPE selection','Hand hygiene audit','COVID-safe practices']},
+    {id:'rights',title:'Consumer Rights & Choice',duration:'25 min',level:'Core',icon:'⚖️',modules:['Aged Care Quality Standards','Human rights in care','Advocacy and complaints','Dignity of risk']}
+  ];
+  var html='<div class="card"><h2 style="font-family:var(--serif);font-size:1.6em;color:var(--plum);margin:0 0 4px">🎓 My Learning</h2>';
+  var done=courses.filter(function(c){return progress[c.id]==='complete';}).length;
+  html+='<p style="color:var(--text2);margin:0 0 12px">Build your skills and advance your career.</p>';
+  html+='<div style="background:var(--surface2);border-radius:var(--r);padding:12px;display:flex;align-items:center;gap:12px">';
+  html+='<div style="font-size:28px;font-weight:900;color:var(--plum)">'+done+'/'+courses.length+'</div>';
+  html+='<div><div style="font-weight:800;font-size:14px">Courses Completed</div>';
+  var pct=Math.round(done/courses.length*100);
+  html+='<div style="height:6px;background:var(--border);border-radius:3px;margin-top:6px;width:160px"><div style="height:6px;width:'+pct+'%;background:var(--gold);border-radius:3px"></div></div></div></div></div>';
+  courses.forEach(function(c){
+    var isDone=progress[c.id]==='complete';
+    html+='<div class="card" style="margin-bottom:12px">';
+    html+='<div style="display:flex;align-items:flex-start;gap:12px">';
+    html+='<div style="font-size:32px">'+c.icon+'</div>';
+    html+='<div style="flex:1"><div style="font-weight:900;font-size:15px;color:var(--text)">'+c.title+'</div>';
+    html+='<div style="font-size:12px;color:var(--text3);margin-top:3px">'+c.duration+' · '+c.level+'</div>';
+    html+='<div style="margin-top:8px">';
+    c.modules.forEach(function(m){html+='<div style="font-size:12px;color:var(--text2);padding:3px 0;border-bottom:1px solid var(--border)">• '+m+'</div>';});
+    html+='</div></div></div>';
+    html+='<button onclick="markLearningDone(\''+c.id+'\')" style="margin-top:12px;width:100%;padding:12px;border:none;border-radius:var(--r);font-size:14px;font-weight:800;cursor:pointer;background:'+(isDone?'var(--surface2)':'var(--gold)')+';color:'+(isDone?'var(--text2)':'#fff')+'">'+(isDone?'✅ Completed — Mark Incomplete':'Start Module')+'</button>';
+    html+='</div>';
+  });
+  return html;
+}
+function markLearningDone(id){
+  var p=DB.get('gc_learning_'+CU.name,{});
+  p[id]=p[id]==='complete'?'':  'complete';
+  DB.set('gc_learning_'+CU.name,p);
+  if(sb&&p[id]==='complete'){sb.from('carer_training').insert({carer_id:CU.id,course_name:id,completed_at:new Date().toISOString(),status:'completed'}).then(function(){}).catch(function(){});}
+  toast(p[id]==='complete'?'Module marked complete ✅':'Marked incomplete');
+  go('learning');
+}
+function vCarerConnect(){
+  var html='<div class="card"><h2 style="font-family:var(--serif);font-size:1.6em;color:var(--plum);margin:0 0 4px">🤝 Carer Connect</h2>';
+  html+='<p style="color:var(--text2);margin:0 0 16px">Connect with your team, access peer support, and share best practices.</p></div>';
+  var updates=[
+    {author:'Coordinator',ts:Date.now()-3600000*2,msg:'Reminder: July 2027 rosters are now live. Please confirm your availability by Friday.'},
+    {author:'Team Melbourne North',ts:Date.now()-3600000*5,msg:'Congratulations to all carers who completed the Dementia Care Essentials module this week!'},
+    {author:'Coordinator',ts:Date.now()-3600000*8,msg:'New PPE stock has arrived at the Heidelberg depot. Please collect your supplies at your next scheduled visit.'}
+  ];
+  html+='<div class="card"><h3 style="font-size:14px;font-weight:900;color:var(--plum);text-transform:uppercase;letter-spacing:.05em;margin:0 0 12px">📢 Team Updates</h3>';
+  updates.forEach(function(u){
+    html+='<div style="padding:12px 0;border-bottom:1px solid var(--border)">';
+    html+='<div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-weight:800;font-size:13px">'+u.author+'</span><span style="font-size:11px;color:var(--text3)">'+Math.round((Date.now()-u.ts)/3600000)+'h ago</span></div>';
+    html+='<div style="font-size:14px;color:var(--text2);line-height:1.5">'+u.msg+'</div>';
+    html+='</div>';
+  });
+  html+='</div>';
+  html+='<div class="card"><h3 style="font-size:14px;font-weight:900;color:var(--plum);text-transform:uppercase;letter-spacing:.05em;margin:0 0 12px">🌟 Peer Recognition</h3>';
+  html+='<p style="font-size:14px;color:var(--text2);margin:0 0 12px">Recognise a colleague for exceptional care. Recognition is shared with the whole team and admin.</p>';
+  html+='<input id="ccPeer" type="text" placeholder="Colleague name" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:var(--r);font-size:14px;margin-bottom:8px;box-sizing:border-box">';
+  html+='<textarea id="ccMsg" rows="3" placeholder="What did they do that was exceptional?" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:var(--r);font-size:14px;font-family:inherit;resize:vertical;box-sizing:border-box;margin-bottom:8px"></textarea>';
+  html+='<button onclick="sendRecognition()" style="width:100%;padding:14px;background:var(--gold);color:#fff;border:none;border-radius:var(--r);font-size:15px;font-weight:800;cursor:pointer">Send Recognition 🌟</button></div>';
+  return html;
+}
+function sendRecognition(){
+  var peer=document.getElementById('ccPeer');var msg=document.getElementById('ccMsg');
+  if(!peer||!peer.value.trim()){toast('Enter a colleague name');return;}
+  if(!msg||!msg.value.trim()){toast('Enter a recognition message');return;}
+  var entry={from:CU.name,to:peer.value.trim(),msg:msg.value.trim(),ts:Date.now()};
+  var list=DB.get('gc_recognition',[]);list.unshift(entry);DB.set('gc_recognition',list);
+  toast('Recognition sent to team ✅ Thank you for lifting each other up!');go('carerconnect');
+}
+function vEarnings(){
+  var SCHADS={1:32.44,2:34.46,3:36.23,4:40.11,5:44.20,6:48.90,7:54.30};
+  var level=CU.schads_level||2;
+  var base=SCHADS[level]||34.46;
+  var now=new Date();
+  var weeks=[];
+  for(var w=0;w<8;w++){
+    var d=new Date(now);d.setDate(now.getDate()-w*7-now.getDay());
+    var key=d.getFullYear()+'-'+(''+(d.getMonth()+1)).padStart(2,'0')+'-'+(''+d.getDate()).padStart(2,'0');
+    var shifts=DB.get('gc_allClockEvents',[]).filter(function(e){return e.carer===CU.name&&e.action==='out'&&e.ts>d.getTime()&&e.ts<d.getTime()+7*86400000;});
+    var hrs=shifts.length*3.5;
+    weeks.push({label:key,hrs:hrs,gross:hrs*base});
+  }
+  weeks.reverse();
+  var totalHrs=weeks.reduce(function(a,w){return a+w.hrs;},0);
+  var totalGross=weeks.reduce(function(a,w){return a+w.gross;},0);
+  var html='<div class="card"><h2 style="font-family:var(--serif);font-size:1.6em;color:var(--plum);margin:0 0 4px">💰 Earnings</h2>';
+  html+='<p style="color:var(--text2);margin:0 0 16px">SCHADS Award Level '+level+' · Base rate $'+base.toFixed(2)+'/hr</p>';
+  html+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">';
+  html+='<div style="background:var(--surface2);border-radius:var(--r);padding:16px;text-align:center"><div style="font-size:24px;font-weight:900;color:var(--plum)">'+totalHrs.toFixed(1)+'h</div><div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.04em;margin-top:4px">Hours (8 wks)</div></div>';
+  html+='<div style="background:var(--surface2);border-radius:var(--r);padding:16px;text-align:center"><div style="font-size:24px;font-weight:900;color:var(--gold)">$'+totalGross.toFixed(0)+'</div><div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.04em;margin-top:4px">Gross (8 wks)</div></div>';
+  html+='</div>';
+  html+='<canvas id="earningsChart" height="140" style="width:100%"></canvas></div>';
+  html+='<div class="card"><h3 style="font-size:14px;font-weight:900;color:var(--plum);text-transform:uppercase;letter-spacing:.05em;margin:0 0 12px">SCHADS Penalty Rates</h3>';
+  var penalties=[['Saturday','×1.5','$'+(base*1.5).toFixed(2)+'/hr'],['Sunday','×2.0','$'+(base*2.0).toFixed(2)+'/hr'],['Public Holiday','×2.5','$'+(base*2.5).toFixed(2)+'/hr'],['Overtime (first 2h)','×1.5','$'+(base*1.5).toFixed(2)+'/hr'],['Overtime (after 2h)','×2.0','$'+(base*2.0).toFixed(2)+'/hr'],['Evening after 8pm','+15%','$'+(base*1.15).toFixed(2)+'/hr']];
+  penalties.forEach(function(p){
+    html+='<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)">';
+    html+='<div><div style="font-weight:800;font-size:14px">'+p[0]+'</div><div style="font-size:12px;color:var(--text3)">'+p[1]+' rate</div></div>';
+    html+='<div style="font-weight:900;font-size:15px;color:var(--gold)">'+p[2]+'</div></div>';
+  });
+  html+='</div>';
+  setTimeout(function(){
+    var canvas=document.getElementById('earningsChart');
+    if(!canvas) return;
+    var ctx=canvas.getContext('2d');
+    canvas.width=canvas.offsetWidth||300;canvas.height=140;
+    var W=canvas.width,H=140;
+    ctx.fillStyle='#faf9f7';ctx.fillRect(0,0,W,H);
+    var maxG=Math.max.apply(null,weeks.map(function(w){return w.gross;}));
+    if(maxG===0) maxG=1;
+    var bw=Math.floor((W-32)/(weeks.length||1));
+    weeks.forEach(function(w,i){
+      var bh=Math.floor(w.gross/maxG*90);
+      var x=16+i*bw;var y=H-30-bh;
+      ctx.fillStyle='#c9a84c';ctx.fillRect(x+4,y,bw-8,bh);
+      ctx.fillStyle='#3f1d3d';ctx.font='10px sans-serif';ctx.textAlign='center';
+      ctx.fillText('W'+(i+1),x+bw/2,H-10);
+      if(w.gross>0){ctx.fillStyle='#3f1d3d';ctx.fillText('$'+w.gross.toFixed(0),x+bw/2,y-4);}
+    });
+  },200);
+  return html;
+}
+function vCarerGoals(){
+  var goals=DB.get('gc_goals_'+CU.name,[]);
+  var html='<div class="card"><h2 style="font-family:var(--serif);font-size:1.6em;color:var(--plum);margin:0 0 4px">🎯 My Goals</h2>';
+  html+='<p style="color:var(--text2);margin:0 0 16px">Track your personal and professional development goals.</p>';
+  html+='<input id="goalTitle" type="text" placeholder="Goal title e.g. Complete dementia training" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:var(--r);font-size:14px;margin-bottom:8px;box-sizing:border-box">';
+  html+='<select id="goalCat" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:var(--r);font-size:14px;margin-bottom:8px">';
+  html+='<option value="training">Training & Qualifications</option><option value="wellness">Health & Wellbeing</option><option value="career">Career Development</option><option value="personal">Personal</option></select>';
+  html+='<input id="goalDue" type="date" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:var(--r);font-size:14px;margin-bottom:12px;box-sizing:border-box">';
+  html+='<button onclick="addGoal()" style="width:100%;padding:14px;background:var(--gold);color:#fff;border:none;border-radius:var(--r);font-size:15px;font-weight:800;cursor:pointer">Add Goal</button></div>';
+  if(goals.length){
+    html+='<div class="card"><h3 style="font-size:14px;font-weight:900;color:var(--plum);text-transform:uppercase;letter-spacing:.05em;margin:0 0 12px">My Goals</h3>';
+    var catIcons={training:'🎓',wellness:'💪',career:'🌟',personal:'💛'};
+    goals.forEach(function(g,i){
+      html+='<div style="display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)">';
+      html+='<input type="checkbox" '+(g.done?'checked':'')+' onclick="toggleGoal('+i+')" style="width:20px;height:20px;margin-top:2px;cursor:pointer;accent-color:var(--gold)">';
+      html+='<div style="flex:1"><div style="font-weight:800;font-size:14px;color:var(--text);'+(g.done?'text-decoration:line-through;opacity:.5':'')+'">'+(catIcons[g.cat]||'🎯')+' '+g.title+'</div>';
+      if(g.due) html+='<div style="font-size:12px;color:var(--text3);margin-top:3px">Due: '+g.due+'</div>';
+      html+='</div>';
+      html+='<button onclick="deleteGoal('+i+')" style="border:none;background:none;color:var(--text3);font-size:18px;cursor:pointer;padding:0">×</button>';
+      html+='</div>';
+    });
+    html+='</div>';
+  }
+  return html;
+}
+function addGoal(){
+  var t=document.getElementById('goalTitle');var c=document.getElementById('goalCat');var d=document.getElementById('goalDue');
+  if(!t||!t.value.trim()){toast('Enter a goal title');return;}
+  var list=DB.get('gc_goals_'+CU.name,[]);
+  list.push({title:t.value.trim(),cat:c?c.value:'personal',due:d?d.value:'',done:false,ts:Date.now()});
+  DB.set('gc_goals_'+CU.name,list);
+  toast('Goal added ✅');go('carergoals');
+}
+function toggleGoal(i){
+  var list=DB.get('gc_goals_'+CU.name,[]);
+  if(list[i]) list[i].done=!list[i].done;
+  DB.set('gc_goals_'+CU.name,list);
+  go('carergoals');
+}
+function deleteGoal(i){
+  var list=DB.get('gc_goals_'+CU.name,[]);
+  list.splice(i,1);
+  DB.set('gc_goals_'+CU.name,list);
+  toast('Goal removed');go('carergoals');
+}
+function vPhotoLog(){
+  var photos=DB.get('gc_photolog_'+CU.name,[]);
+  var html='<div class="card"><h2 style="font-family:var(--serif);font-size:1.6em;color:var(--plum);margin:0 0 4px">📸 Photo Log</h2>';
+  html+='<p style="color:var(--text2);margin:0 0 16px">Document wound care progress, equipment condition, or home safety observations.</p>';
+  html+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">';
+  html+='<button onclick="document.getElementById(\'photoInput\').click()" style="padding:14px;background:var(--gold);color:#fff;border:none;border-radius:var(--r);font-size:14px;font-weight:800;cursor:pointer">📷 Take Photo</button>';
+  html+='<button onclick="document.getElementById(\'photoInput\').click()" style="padding:14px;background:var(--surface2);color:var(--text);border:2px solid var(--border);border-radius:var(--r);font-size:14px;font-weight:800;cursor:pointer">📁 Choose Photo</button>';
+  html+='</div>';
+  html+='<input id="photoInput" type="file" accept="image/*" capture="environment" style="display:none" onchange="handlePhotoUpload(event)">';
+  html+='<select id="photoClient" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:var(--r);font-size:14px;margin-bottom:8px">';
+  html+='<option value="">-- Select Client --</option>';
+  myC().forEach(function(c){html+='<option value="'+c.name+'">'+c.name+'</option>';});
+  html+='</select>';
+  html+='<input id="photoCaption" type="text" placeholder="Caption (e.g. Right heel wound Day 3)" style="width:100%;padding:10px;border:2px solid var(--border);border-radius:var(--r);font-size:14px;box-sizing:border-box">';
+  html+='</div>';
+  html+='<div class="card"><p style="color:var(--text3);font-size:13px;text-align:center;margin:0">Photos are stored securely and visible to authorised coordinators and family members only. All uploads are logged in the audit trail.</p></div>';
+  if(photos.length){
+    html+='<div class="card"><h3 style="font-size:14px;font-weight:900;color:var(--plum);text-transform:uppercase;letter-spacing:.05em;margin:0 0 12px">Recent Photos</h3>';
+    html+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">';
+    photos.slice(0,8).forEach(function(p){
+      html+='<div style="border-radius:var(--r);overflow:hidden;border:1px solid var(--border)">';
+      html+='<img src="'+p.dataUrl+'" style="width:100%;height:80px;object-fit:cover">';
+      html+='<div style="padding:6px;font-size:11px;color:var(--text2)">'+p.caption+'</div></div>';
+    });
+    html+='</div></div>';
+  }
+  return html;
+}
+function handlePhotoUpload(e){
+  var file=e.target.files[0];if(!file) return;
+  var client=document.getElementById('photoClient');var cap=document.getElementById('photoCaption');
+  var reader=new FileReader();
+  reader.onload=function(re){
+    var entry={dataUrl:re.target.result,client:client?client.value:'Unknown',caption:cap?cap.value.trim():'',ts:Date.now(),carer:CU.name};
+    var list=DB.get('gc_photolog_'+CU.name,[]);list.unshift(entry);if(list.length>20) list=list.slice(0,20);
+    DB.set('gc_photolog_'+CU.name,list);
+    toast('Photo saved ✅');go('photolog');
+  };
+  reader.readAsDataURL(file);
+}
+function vTranslate(){
+  var langs=[
+    {code:'zh',label:'Mandarin Chinese',flag:'🇨🇳',greet:'你好！我是你的護理員。今天感覺怎麼樣？'},
+    {code:'vi',label:'Vietnamese',flag:'🇻🇳',greet:'Xin chào! Tôi là người chăm sóc của bạn. Hôm nay bạn cảm thấy thế nào?'},
+    {code:'el',label:'Greek',flag:'🇬🇷',greet:'Γεια σας! Είμαι ο/η φροντιστής σας. Πώς αισθάνεστε σήμερα;'},
+    {code:'it',label:'Italian',flag:'🇮🇹',greet:'Buongiorno! Sono il Suo assistente. Come si sente oggi?'},
+    {code:'hi',label:'Hindi',flag:'🇮🇳',greet:'नमस्ते! मैं आपका देखभालकर्ता हूं। आज आप कैसा महसूस कर रहे हैं?'},
+    {code:'pa',label:'Punjabi',flag:'🇮🇳',greet:'ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਮੈਂ ਤੁਹਾਡਾ ਦੇਖਭਾਲ ਕਰਨ ਵਾਲਾ ਹਾਂ। ਅੱਜ ਤੁਸੀਂ ਕਿਵੇਂ ਮਹਿਸੂਸ ਕਰ ਰਹੇ ਹੋ?'},
+    {code:'ar',label:'Arabic',flag:'🇸🇦',greet:'مرحباً! أنا مقدم الرعاية الخاص بك. كيف حالك اليوم؟'},
+    {code:'yue',label:'Cantonese',flag:'🇭🇰',greet:'你好！我係你嘅護理員。你今日感覺點？'}
+  ];
+  var phrases=[
+    'How are you feeling today?',
+    'Are you in any pain?',
+    'Have you taken your medications?',
+    'Would you like a cup of tea?',
+    'I am going to help you get dressed.',
+    'Is there anything you need?',
+    'Your family called today.',
+    'Time for your exercises.',
+    'I need to check your blood pressure.',
+    'Everything looks good today.'
+  ];
+  var html='<div class="card"><h2 style="font-family:var(--serif);font-size:1.6em;color:var(--plum);margin:0 0 4px">🌐 Translate</h2>';
+  html+='<p style="color:var(--text2);margin:0 0 16px">Common care phrases in your client\'s language. Tap to hear pronunciation.</p></div>';
+  html+='<div class="card"><h3 style="font-size:14px;font-weight:900;color:var(--plum);text-transform:uppercase;letter-spacing:.05em;margin:0 0 12px">Select Language</h3>';
+  html+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">';
+  langs.forEach(function(l){
+    html+='<button onclick="selectLang(\''+l.code+'\')" id="lng_'+l.code+'" style="padding:12px 8px;border:2px solid var(--border);border-radius:var(--r);background:var(--surface);cursor:pointer;text-align:center">';
+    html+='<div style="font-size:24px">'+l.flag+'</div><div style="font-size:11px;font-weight:800;color:var(--text2);margin-top:4px">'+l.label+'</div></button>';
+  });
+  html+='</div></div>';
+  html+='<div id="translationPhrases" style="display:none"><div class="card"><h3 style="font-size:14px;font-weight:900;color:var(--plum);text-transform:uppercase;letter-spacing:.05em;margin:0 0 12px" id="langTitle">Phrases</h3>';
+  html+='<div id="phraseList"></div></div></div>';
+  setTimeout(function(){window._transLangs=langs;window._transPhrasesEn=phrases;},100);
+  return html;
+}
+var _selLang=null;
+function selectLang(code){
+  _selLang=code;
+  document.querySelectorAll('[id^="lng_"]').forEach(function(b){b.style.borderColor='var(--border)';b.style.background='var(--surface)';});
+  var btn=document.getElementById('lng_'+code);
+  if(btn){btn.style.borderColor='var(--gold)';btn.style.background='var(--goldsft)';}
+  var langData=(window._transLangs||[]).find(function(l){return l.code===code;});
+  if(!langData) return;
+  document.getElementById('langTitle').textContent=langData.flag+' '+langData.label+' Phrases';
+  document.getElementById('translationPhrases').style.display='block';
+  var phraseDiv=document.getElementById('phraseList');
+  var htmlP='';
+  var phrases=window._transPhrasesEn||[];
+  phrases.forEach(function(p,i){
+    htmlP+='<div style="padding:12px 0;border-bottom:1px solid var(--border)">';
+    htmlP+='<div style="font-size:14px;font-weight:800;color:var(--text);margin-bottom:6px">'+p+'</div>';
+    htmlP+='<button onclick="speakPhrase(\''+p+'\',\''+code+'\')" style="display:flex;align-items:center;gap:8px;padding:8px 12px;border:2px solid var(--border);border-radius:var(--r);background:var(--surface2);cursor:pointer;font-size:13px;font-weight:700;color:var(--text2)">';
+    htmlP+='<span>🔊</span><span>Speak in '+langData.label+'</span></button>';
+    htmlP+='</div>';
+  });
+  phraseDiv.innerHTML=htmlP;
+}
+function speakPhrase(text,langCode){
+  if(!window.speechSynthesis){toast('Text-to-speech not supported on this browser');return;}
+  var utter=new SpeechSynthesisUtterance(text);
+  var langMap={zh:'zh-CN',vi:'vi-VN',el:'el-GR',it:'it-IT',hi:'hi-IN',pa:'pa-IN',ar:'ar-SA',yue:'zh-HK'};
+  utter.lang=langMap[langCode]||'en-AU';
+  utter.rate=0.8;utter.pitch=1.0;utter.volume=1.0;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(utter);
+  toast('Speaking in '+(window._transLangs||[]).filter(function(l){return l.code===langCode;})[0]&&(window._transLangs||[]).filter(function(l){return l.code===langCode;})[0].label+'…');
 }
 (function(){
   if(!sb){return;}

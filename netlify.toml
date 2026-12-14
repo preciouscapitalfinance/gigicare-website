@@ -44,6 +44,16 @@
   to = "/referral-portal.html"
   status = 301
 
+[[redirects]]
+  from = "/owner"
+  to = "/owner-portal.html"
+  status = 301
+
+[[redirects]]
+  from = "/care"
+  to = "/client-portal.html"
+  status = 301
+
 # Security headers
 [[headers]]
   for = "/*"
