@@ -704,11 +704,16 @@ async function doLogout() {
 }
 
 async function initApp(session) {
+  var user = session.user;
+  var meta = user.user_metadata || {};
+  if (meta.portal && meta.portal !== 'client') {
+    await sb.auth.signOut();
+    showLoginError('Access denied. This portal is for clients only.');
+    return;
+  }
   resetIdleTimer();
   document.getElementById('login').style.display = 'none';
   document.getElementById('app').classList.add('visible');
-  var user = session.user;
-  var meta = user.user_metadata || {};
   var name = meta.name || meta.full_name || user.email.split('@')[0];
   document.getElementById('user-name').textContent = name;
   await loadClientRecord(user.id);

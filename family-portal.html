@@ -453,7 +453,8 @@ function sbUserToFamily(user){
     hours:m.hours||0,
     carePlan:m.care_plan||'',
     primaryCarer:m.primary_carer||'Your Care Team',
-    phone:m.phone||''
+    phone:m.phone||'',
+    _portal:m.portal||''
   };
 }
 function doLogin(){
@@ -505,6 +506,12 @@ function doForgotPassword(){
   });
 }
 function loginAs(u){
+  if(u._portal&&u._portal!=='family'){
+    if(typeof sb!=='undefined'&&sb) sb.auth.signOut().catch(function(){});
+    var errEl=document.getElementById('lerr');
+    if(errEl){errEl.textContent='Access denied. This portal is for family members only.';}
+    return;
+  }
   // Normalise: support both old .client (string) and new .clients (array)
   if(!u.clients){u.clients=u.client?[u.client]:[];}
   if(!u.client&&u.clients.length)u.client=u.clients[0];

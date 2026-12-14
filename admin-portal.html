@@ -297,7 +297,20 @@ function showLogin() {
   document.getElementById('login-screen').style.display = 'flex';
 }
 
-function showApp() {
+async function showApp() {
+  if (sb) {
+    var gu = await sb.auth.getUser();
+    if (gu.data && gu.data.user) {
+      var pr = await sb.from('profiles').select('role').eq('id', gu.data.user.id).single();
+      if (pr.data && pr.data.role !== 'admin') {
+        await sb.auth.signOut();
+        var errEl = document.getElementById('login-err');
+        errEl.textContent = 'Access denied. This portal is for administrators only.';
+        errEl.hidden = false;
+        return;
+      }
+    }
+  }
   document.getElementById('login-screen').style.display = 'none';
   document.getElementById('app').hidden = false;
   ['mousemove','keydown','click','touchstart'].forEach(function(e) { document.addEventListener(e, resetIdle); });

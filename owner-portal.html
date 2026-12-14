@@ -216,7 +216,15 @@ var _idleTimer=null;
 function resetIdleTimer(){clearTimeout(_idleTimer);_idleTimer=setTimeout(function(){if(OW){toast('Session expired due to inactivity.');doLogout();}},1800000);}
 ['click','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,resetIdleTimer,true);});
 
-function bootOwner(user){
+async function bootOwner(user){
+  if(sb){
+    var pr=await sb.from('profiles').select('role').eq('id',user.id).single();
+    if(pr.data&&pr.data.role!=='owner'&&pr.data.role!=='admin'){
+      await sb.auth.signOut();
+      showErr('Access denied. This portal is for business owners only.');
+      return;
+    }
+  }
   OW={email:user.email,name:user.user_metadata&&user.user_metadata.full_name?user.user_metadata.full_name:user.email.split('@')[0]};
   resetIdleTimer();
   document.getElementById('auth').style.display='none';

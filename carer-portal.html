@@ -536,7 +536,8 @@ function sbUserToCarer(user){
     suburb:m.suburb||'',
     hourly:36.23,
     rating:m.rating||0,
-    quals:m.quals||''
+    quals:m.quals||'',
+    _portal:m.portal||''
   };
 }
 function doLogin(){
@@ -593,6 +594,12 @@ function logActivity(entry){
   try{var log=DB.get('gc_activityLog',[]);log.unshift(entry);if(log.length>500)log=log.slice(0,500);DB.set('gc_activityLog',log);}catch(e){}
 }
 function loginAs(u){
+  if(u._portal&&u._portal!=='carer'){
+    if(sb) sb.auth.signOut().catch(function(){});
+    var errEl=document.getElementById('lerr');
+    if(errEl){errEl.textContent='Access denied. This portal is for care workers only.';}
+    return;
+  }
   CU=u;
   logActivity({type:'login',portal:'carer',name:u.name,email:u.email,ts:Date.now()});
   SDB.log(u.email,'carer','login','session',{name:u.name});
