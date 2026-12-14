@@ -10,6 +10,79 @@
 create extension if not exists "uuid-ossp";
 
 -- ============================================================
+-- CLEAN SLATE — drop everything so re-runs always work cleanly
+-- (safe on a fresh project; on a live system remove this block)
+-- ============================================================
+
+-- Drop views first (they depend on tables)
+drop view if exists v_active_clients cascade;
+drop view if exists v_carer_compliance_status cascade;
+drop view if exists v_weekly_revenue cascade;
+drop view if exists v_invoice_aging cascade;
+
+-- Drop trigger + functions
+drop trigger if exists on_auth_user_created on auth.users;
+drop trigger if exists trg_clients_updated on clients;
+drop trigger if exists trg_carers_updated on carers;
+drop trigger if exists trg_shifts_updated on shifts;
+drop trigger if exists trg_invoices_updated on invoices;
+drop trigger if exists trg_incidents_updated on incidents;
+drop trigger if exists trg_complaints_updated on complaints;
+drop trigger if exists trg_service_requests_updated on service_requests;
+drop trigger if exists trg_enquiries_updated on enquiries;
+drop trigger if exists trg_legal_documents_updated on legal_documents;
+drop trigger if exists trg_compliance_updated on compliance;
+drop trigger if exists trg_carer_cert_check on carers;
+
+drop function if exists handle_new_user() cascade;
+drop function if exists update_updated_at() cascade;
+drop function if exists check_carer_cert_expiry() cascade;
+
+-- Drop tables — CASCADE handles FK dependencies automatically
+drop table if exists referral_client_updates cascade;
+drop table if exists care_plans cascade;
+drop table if exists referral_leads cascade;
+drop table if exists referral_partners cascade;
+drop table if exists payments cascade;
+drop table if exists owner_metrics_cache cascade;
+drop table if exists google_review_prompts cascade;
+drop table if exists client_matching_preferences cascade;
+drop table if exists carer_matching_profiles cascade;
+drop table if exists visit_summaries cascade;
+drop table if exists family_feedback cascade;
+drop table if exists carer_training cascade;
+drop table if exists quotes cascade;
+drop table if exists enquiries cascade;
+drop table if exists breach_register cascade;
+drop table if exists data_access_log cascade;
+drop table if exists open_disclosures cascade;
+drop table if exists policies cascade;
+drop table if exists insurance_records cascade;
+drop table if exists consent_records cascade;
+drop table if exists legal_documents cascade;
+drop table if exists audit_log cascade;
+drop table if exists app_data cascade;
+drop table if exists care_stories cascade;
+drop table if exists notifications cascade;
+drop table if exists messages cascade;
+drop table if exists compliance cascade;
+drop table if exists risk_assessments cascade;
+drop table if exists vitals cascade;
+drop table if exists medication_admin_log cascade;
+drop table if exists medications cascade;
+drop table if exists complaints cascade;
+drop table if exists incidents cascade;
+drop table if exists shift_notes cascade;
+drop table if exists invoices cascade;
+drop table if exists referrals cascade;
+drop table if exists service_requests cascade;
+drop table if exists timesheets cascade;
+drop table if exists shifts cascade;
+drop table if exists carers cascade;
+drop table if exists clients cascade;
+drop table if exists profiles cascade;
+
+-- ============================================================
 -- PROFILES TABLE (links Supabase Auth users to roles)
 -- ============================================================
 
