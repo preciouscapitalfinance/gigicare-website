@@ -10,6 +10,51 @@
 create extension if not exists "uuid-ossp";
 
 -- ============================================================
+-- PROFILES TABLE (links Supabase Auth users to roles)
+-- ============================================================
+
+create table if not exists profiles (
+  id         uuid primary key references auth.users(id) on delete cascade,
+  full_name  text,
+  role       text not null default 'carer'
+               check (role in ('admin','owner','carer','family','client','referral')),
+  phone      text,
+  created_at timestamptz default now(),
+  updated_at timestamptz default now()
+);
+
+alter table profiles enable row level security;
+
+create policy "Users read own profile" on profiles
+  for select using (auth.uid() = id);
+
+create policy "Admin owner read all profiles" on profiles
+  for all using ((auth.jwt() ->> 'role') in ('admin','owner'))
+  with check ((auth.jwt() ->> 'role') in ('admin','owner'));
+
+create policy "Users update own profile" on profiles
+  for update using (auth.uid() = id);
+
+-- Auto-create profile row when a new auth user is created
+create or replace function handle_new_user()
+returns trigger as $$
+begin
+  insert into profiles (id, full_name, role)
+  values (
+    new.id,
+    coalesce(new.raw_user_meta_data->>'full_name', new.email),
+    coalesce(new.raw_user_meta_data->>'portal', 'carer')
+  )
+  on conflict (id) do nothing;
+  return new;
+end;
+$$ language plpgsql security definer;
+
+create or replace trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute function handle_new_user();
+
+-- ============================================================
 -- CORE TABLES
 -- ============================================================
 
@@ -677,7 +722,7 @@ create table if not exists owner_metrics_cache (
 -- PERFORMANCE INDEXES
 -- ============================================================
 
-create index if not exists idx_shifts_date            on shifts(date);
+create index if not exists idx_shifts_date            on shifts(scheduled_start);
 create index if not exists idx_shifts_client          on shifts(client_id);
 create index if not exists idx_shifts_carer           on shifts(carer_id);
 create index if not exists idx_shifts_status          on shifts(status);
@@ -1252,7 +1297,7 @@ create or replace trigger trg_carer_cert_check
 create or replace view v_active_clients as
   select
     c.id,
-    c.name,
+    c.full_name,
     c.suburb,
     c.funding_type,
     c.status,
@@ -1260,18 +1305,18 @@ create or replace view v_active_clients as
     c.weekly_rate,
     c.risk_score,
     c.joined_date,
-    count(distinct s.id) filter (where s.date >= current_date - interval '30 days') as shifts_last_30d,
-    max(s.date) as last_shift_date
+    count(distinct s.id) filter (where s.scheduled_start >= current_date - interval '30 days') as shifts_last_30d,
+    max(s.scheduled_start) as last_shift_date
   from clients c
   left join shifts s on s.client_id = c.id
-  where c.status = 'Active'
+  where c.status = 'active'
   group by c.id;
 
 -- Carer compliance summary (shows days until expiry)
 create or replace view v_carer_compliance_status as
   select
     c.id,
-    c.name,
+    c.full_name,
     c.status,
     c.blocked,
     c.police_check_expiry,
@@ -1291,13 +1336,13 @@ create or replace view v_carer_compliance_status as
 -- Weekly revenue summary
 create or replace view v_weekly_revenue as
   select
-    date_trunc('week', i.issue_date)::date as week_start,
-    count(*)                                as invoice_count,
-    sum(i.total)                            as total_billed,
-    sum(case when i.status = 'Paid' then i.total else 0 end) as total_paid,
-    sum(case when i.status in ('Sent','Overdue') then i.total else 0 end) as total_outstanding
+    date_trunc('week', i.invoice_date)::date as week_start,
+    count(*)                                  as invoice_count,
+    sum(i.total_amount)                       as total_billed,
+    sum(case when i.status = 'paid' then i.total_amount else 0 end) as total_paid,
+    sum(case when i.status in ('sent','overdue') then i.total_amount else 0 end) as total_outstanding
   from invoices i
-  group by date_trunc('week', i.issue_date)
+  group by date_trunc('week', i.invoice_date)
   order by week_start desc;
 
 -- Outstanding invoices with aging
@@ -1305,10 +1350,10 @@ create or replace view v_invoice_aging as
   select
     i.id,
     i.invoice_number,
-    cl.name as client_name,
-    i.issue_date,
+    cl.full_name as client_name,
+    i.invoice_date,
     i.due_date,
-    i.total,
+    i.total_amount,
     i.status,
     (current_date - i.due_date) as days_overdue,
     case
@@ -1320,7 +1365,7 @@ create or replace view v_invoice_aging as
     end as aging_bucket
   from invoices i
   left join clients cl on cl.id = i.client_id
-  where i.status in ('Sent','Overdue')
+  where i.status in ('sent','overdue')
   order by i.due_date asc;
 
 -- ============================================================
