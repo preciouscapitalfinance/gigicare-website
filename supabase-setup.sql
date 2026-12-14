@@ -14,21 +14,17 @@ create extension if not exists "uuid-ossp";
 -- (safe on a fresh project; on a live system remove this block)
 -- ============================================================
 
--- Drop views first (they depend on tables)
+-- 1. Drop views
 drop view if exists v_active_clients cascade;
 drop view if exists v_carer_compliance_status cascade;
 drop view if exists v_weekly_revenue cascade;
 drop view if exists v_invoice_aging cascade;
 
--- Drop trigger on auth.users (can't be dropped via CASCADE on our tables)
+-- 2. Drop trigger on auth.users
 drop trigger if exists on_auth_user_created on auth.users;
 
--- Drop functions (CASCADE removes any dependent triggers on tables we're about to drop)
-drop function if exists handle_new_user() cascade;
-drop function if exists update_updated_at() cascade;
-drop function if exists check_carer_cert_expiry() cascade;
-
--- Drop tables — CASCADE handles FK dependencies automatically
+-- 3. Drop ALL tables (CASCADE removes their triggers + FK dependencies)
+--    Tables are listed child-first so CASCADE has nothing left to block
 drop table if exists referral_client_updates cascade;
 drop table if exists care_plans cascade;
 drop table if exists referral_leads cascade;
@@ -71,6 +67,11 @@ drop table if exists shifts cascade;
 drop table if exists carers cascade;
 drop table if exists clients cascade;
 drop table if exists profiles cascade;
+
+-- 4. Drop functions LAST — all triggers are already gone so no CASCADE needed
+drop function if exists handle_new_user();
+drop function if exists update_updated_at();
+drop function if exists check_carer_cert_expiry();
 
 -- ============================================================
 -- PROFILES TABLE (links Supabase Auth users to roles)
