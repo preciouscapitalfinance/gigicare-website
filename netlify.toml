@@ -23,6 +23,11 @@
   to = "/.netlify/functions/stripe-webhook"
   status = 200
 
+[[redirects]]
+  from = "/functions/chat"
+  to = "/.netlify/functions/chat"
+  status = 200
+
 # Friendly portal URLs
 [[redirects]]
   from = "/admin"
