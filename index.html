@@ -2002,18 +2002,118 @@ function saveEnquiry(data) {
 })();
 </script>
 <!-- ═══════════════════════════════════════════════════════
-     GIGI CARE AI CHAT WIDGET — Aria
+     GIGI CARE CALL BUTTON
      ═══════════════════════════════════════════════════════ -->
 <style>
-/* ── Widget variables ── */
-:root {
-  --gc-plum: #3f1d3d;
-  --gc-plum2: #5a2a55;
-  --gc-gold: #b8955a;
-  --gc-gold2: #c9a84c;
-  --gc-cream: #fffaf0;
-  --gc-bg: #ffffff;
-  --gc-surface: #faf7f5;
+/* ══════════════════════════════════
+   GIGI CARE — Floating Contact Bar
+   Call + Email buttons, bottom-right
+   ══════════════════════════════════ */
+#gc-contact-bar {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+/* Each button */
+.gc-fab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px 0 16px;
+  height: 52px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  font: 700 .88rem/1 "DM Sans", system-ui;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  box-shadow: 0 6px 24px rgba(63,29,61,.22);
+  transition: transform .22s cubic-bezier(.34,1.56,.64,1), box-shadow .22s, opacity .2s;
+  outline: none;
+}
+.gc-fab:hover  { transform: translateY(-2px) scale(1.04); box-shadow: 0 10px 32px rgba(63,29,61,.30); }
+.gc-fab:active { transform: scale(.97); }
+
+/* Call button — plum gradient */
+#gc-call {
+  background: linear-gradient(135deg, #5a2a55, #3f1d3d);
+  color: #fff;
+}
+/* Pulse ring on call button */
+#gc-call::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 2px solid rgba(90,42,85,.45);
+  animation: gc-ring 2.6s ease-out infinite;
+  pointer-events: none;
+}
+#gc-call { position: relative; }
+@keyframes gc-ring {
+  0%   { transform: scale(1); opacity: 1; }
+  70%  { transform: scale(1.08); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* Email button — gold/cream */
+#gc-email {
+  background: linear-gradient(135deg, #c9a84c, #b8955a);
+  color: #fff;
+}
+
+/* Icon circle */
+.gc-fab-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Label */
+.gc-fab-label { display: flex; flex-direction: column; gap: 1px; }
+.gc-fab-label span { font-weight: 700; font-size: .88rem; }
+.gc-fab-label small { font-weight: 400; font-size: .72rem; opacity: .82; }
+
+/* Tooltip on hover — shows number / email */
+.gc-fab[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: #fff;
+  color: #3f1d3d;
+  font: 600 .78rem/1 "DM Sans", system-ui;
+  padding: 6px 12px;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(63,29,61,.15);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s;
+  border: 1px solid #ede8e3;
+}
+.gc-fab[data-tip]:hover::after { opacity: 1; }
+
+@media (max-width: 480px) {
+  #gc-contact-bar { bottom: 18px; right: 16px; gap: 10px; }
+  .gc-fab { height: 48px; padding: 0 16px 0 12px; }
+  .gc-fab-label small { display: none; }
+  .gc-fab[data-tip]::after { display: none; }
+}
+</style>
   --gc-line: #ede8e3;
   --gc-text: #2a1f29;
   --gc-muted: #7a6878;
@@ -2379,359 +2479,34 @@ function saveEnquiry(data) {
 }
 </style>
 
-<!-- Launcher button -->
-<button id="gc-launcher" aria-label="Chat with Aria — Gigi Care AI advisor">
-  <span id="gc-badge" hidden aria-hidden="true">1</span>
-  <svg class="gc-ico-chat" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-  </svg>
-  <svg class="gc-ico-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round">
-    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-  </svg>
-</button>
+<!-- Floating Call + Email buttons -->
+<div id="gc-contact-bar" role="complementary" aria-label="Contact Gigi Care">
 
-<!-- Proactive bubble -->
-<div id="gc-proactive" hidden role="complementary" aria-label="Chat invitation">
-  <button id="gc-proactive-close" aria-label="Dismiss">×</button>
-  <strong>👋 Hi there!</strong>
-  Looking for care for a loved one? I can help you find the right support — no waiting, no pressure.
-</div>
-
-<!-- Chat panel -->
-<div id="gc-panel" role="dialog" aria-label="Chat with Aria" aria-modal="true">
-  <div id="gc-header">
-    <div class="gc-avatar" aria-hidden="true">🌸</div>
-    <div class="gc-hinfo">
-      <div class="gc-hname">Aria — Gigi Care Advisor</div>
-      <div class="gc-hstatus"><span aria-hidden="true"></span>Online now · Usually replies instantly</div>
-    </div>
-    <button id="gc-header-close" aria-label="Close chat">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+  <a id="gc-call" class="gc-fab" href="tel:+61390001234" aria-label="Call Gigi Care" data-tip="Call us now">
+    <div class="gc-fab-icon" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44 2 2 0 0 1 3.6 1.26h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.85a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
       </svg>
-    </button>
-  </div>
-
-  <div id="gc-messages" role="log" aria-live="polite" aria-label="Chat messages"></div>
-
-  <div id="gc-typing" hidden aria-label="Aria is typing" aria-live="polite">
-    <div class="gc-msg-avatar" aria-hidden="true">🌸</div>
-    <div class="gc-bubble">
-      <div class="gc-dot"></div><div class="gc-dot"></div><div class="gc-dot"></div>
     </div>
-  </div>
+    <div class="gc-fab-label">
+      <span>Call Us</span>
+      <small>Free consultation</small>
+    </div>
+  </a>
 
-  <div id="gc-quick" role="group" aria-label="Quick replies"></div>
-
-  <div id="gc-footer">
-    <textarea id="gc-input" placeholder="Type a message…" rows="1" aria-label="Your message" maxlength="1000"></textarea>
-    <button id="gc-send" aria-label="Send message" disabled>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+  <a id="gc-email" class="gc-fab" href="mailto:hello@gigicare.com.au?subject=Care%20Enquiry%20—%20Gigi%20Care" aria-label="Email Gigi Care" data-tip="hello@gigicare.com.au">
+    <div class="gc-fab-icon" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+        <polyline points="22,6 12,13 2,6"/>
       </svg>
-    </button>
-  </div>
-  <div id="gc-footer-note">Powered by AI · Your privacy is protected</div>
+    </div>
+    <div class="gc-fab-label">
+      <span>Email Us</span>
+      <small>hello@gigicare.com.au</small>
+    </div>
+  </a>
+
 </div>
-
-<script>
-(function () {
-  'use strict';
-
-  // ── State ──
-  var history = [];
-  var isOpen = false;
-  var isTyping = false;
-  var leadCaptured = false;
-  var proactiveShown = false;
-  var proactiveTimer = null;
-  var unreadCount = 0;
-
-  var QUICK_START = [
-    'What services do you offer?',
-    'How much does care cost?',
-    'Which suburbs do you cover?',
-    'Book a free consultation'
-  ];
-
-  // ── Elements ──
-  var launcher    = document.getElementById('gc-launcher');
-  var panel       = document.getElementById('gc-panel');
-  var msgs        = document.getElementById('gc-messages');
-  var typingEl    = document.getElementById('gc-typing');
-  var quickEl     = document.getElementById('gc-quick');
-  var inputEl     = document.getElementById('gc-input');
-  var sendBtn     = document.getElementById('gc-send');
-  var badge       = document.getElementById('gc-badge');
-  var proactive   = document.getElementById('gc-proactive');
-  var proClose    = document.getElementById('gc-proactive-close');
-  var headerClose = document.getElementById('gc-header-close');
-
-  // ── Helpers ──
-  function now() {
-    var d = new Date();
-    var h = d.getHours(), m = d.getMinutes();
-    var ampm = h >= 12 ? 'pm' : 'am';
-    h = h % 12 || 12;
-    return h + ':' + (m < 10 ? '0' + m : m) + ' ' + ampm;
-  }
-
-  function escHtml(s) {
-    return String(s)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
-  function formatText(s) {
-    return escHtml(s)
-      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-      .replace(/\n/g, '<br>');
-  }
-
-  function setBadge(n) {
-    unreadCount = n;
-    badge.textContent = n;
-    badge.hidden = n === 0;
-  }
-
-  // ── Open / close ──
-  function openChat() {
-    isOpen = true;
-    panel.classList.add('open');
-    launcher.classList.add('open');
-    launcher.setAttribute('aria-expanded', 'true');
-    setBadge(0);
-    proactive.hidden = true;
-    if (proactiveTimer) { clearTimeout(proactiveTimer); proactiveTimer = null; }
-    if (history.length === 0) { showWelcome(); }
-    setTimeout(function () { inputEl.focus(); }, 320);
-    scrollBottom();
-    try { localStorage.setItem('gc-opened', '1'); } catch (e) {}
-  }
-
-  function closeChat() {
-    isOpen = false;
-    panel.classList.remove('open');
-    launcher.classList.remove('open');
-    launcher.setAttribute('aria-expanded', 'false');
-  }
-
-  launcher.addEventListener('click', function () {
-    isOpen ? closeChat() : openChat();
-  });
-  headerClose.addEventListener('click', closeChat);
-
-  // Close on Escape
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && isOpen) closeChat();
-  });
-
-  // ── Proactive trigger ──
-  function maybeProactive() {
-    try { if (localStorage.getItem('gc-opened')) return; } catch (e) {}
-    if (proactiveShown || isOpen) return;
-    proactiveShown = true;
-    proactive.hidden = false;
-    setBadge(1);
-  }
-
-  proactiveTimer = setTimeout(maybeProactive, 45000);
-
-  proactive.addEventListener('click', function (e) {
-    if (e.target === proClose || proClose.contains(e.target)) {
-      proactive.hidden = true;
-      setBadge(0);
-      return;
-    }
-    proactive.hidden = true;
-    openChat();
-  });
-
-  proClose.addEventListener('click', function (e) {
-    e.stopPropagation();
-    proactive.hidden = true;
-    setBadge(0);
-  });
-
-  // ── Render message ──
-  function addMsg(role, text, skipHistory) {
-    if (!skipHistory) {
-      history.push({ role: role, content: text });
-    }
-
-    var wrap = document.createElement('div');
-    wrap.className = 'gc-msg ' + role;
-
-    var html = '';
-    if (role === 'assistant') {
-      html += '<div class="gc-msg-avatar" aria-hidden="true">🌸</div>';
-    }
-    html += '<div>';
-    html += '<div class="gc-bubble">' + formatText(text) + '</div>';
-    html += '<div class="gc-msg-time">' + now() + '</div>';
-    html += '</div>';
-
-    wrap.innerHTML = html;
-    msgs.appendChild(wrap);
-    scrollBottom();
-
-    if (role === 'assistant' && !isOpen) {
-      setBadge(unreadCount + 1);
-    }
-  }
-
-  function scrollBottom() {
-    msgs.scrollTop = msgs.scrollHeight;
-  }
-
-  // ── Quick replies ──
-  function showQuickReplies(items) {
-    quickEl.innerHTML = '';
-    if (!items || items.length === 0) return;
-    items.forEach(function (label) {
-      var btn = document.createElement('button');
-      btn.className = 'gc-qr';
-      btn.textContent = label;
-      btn.addEventListener('click', function () {
-        quickEl.innerHTML = '';
-        sendMessage(label);
-      });
-      quickEl.appendChild(btn);
-    });
-  }
-
-  // ── Welcome ──
-  function showWelcome() {
-    setTimeout(function () {
-      addMsg('assistant', 'Hello! I\'m **Aria**, your personal care advisor at Gigi Care. 🌸\n\nI\'m here to help you find the right home care for your loved one — with warmth, dignity, and no pressure.\n\nWhat can I help you with today?');
-      showQuickReplies(QUICK_START);
-    }, 400);
-  }
-
-  // ── Typing indicator ──
-  function showTyping() {
-    isTyping = true;
-    typingEl.hidden = false;
-    scrollBottom();
-  }
-  function hideTyping() {
-    isTyping = false;
-    typingEl.hidden = true;
-  }
-
-  // ── Send message ──
-  function sendMessage(text) {
-    text = (text || '').trim();
-    if (!text || isTyping) return;
-
-    quickEl.innerHTML = '';
-    addMsg('user', text);
-    inputEl.value = '';
-    inputEl.style.height = '';
-    sendBtn.disabled = true;
-    showTyping();
-
-    fetch('/functions/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages: history })
-    })
-    .then(function (r) {
-      if (!r.ok) throw new Error(r.status);
-      return r.json();
-    })
-    .then(function (data) {
-      hideTyping();
-      var reply = data.reply || 'I\'m sorry, something went wrong. Please try again or call us at the office.';
-      addMsg('assistant', reply);
-
-      // Detect if lead info collected — save to Supabase
-      checkAndSaveLead(reply);
-
-      // Smart follow-up chips
-      var chips = getSmartChips(reply);
-      if (chips.length > 0) showQuickReplies(chips);
-    })
-    .catch(function () {
-      hideTyping();
-      addMsg('assistant', 'I\'m having trouble connecting right now. Please email us at **hello@gigicare.com.au** or try again in a moment.');
-    });
-  }
-
-  // ── Smart chips based on reply content ──
-  function getSmartChips(reply) {
-    var r = reply.toLowerCase();
-    if (r.indexOf('consultation') !== -1 || r.indexOf('callback') !== -1 || r.indexOf('phone') !== -1) {
-      return ['Yes, please call me', 'Tell me more first', 'What\'s the cost?'];
-    }
-    if (r.indexOf('price') !== -1 || r.indexOf('cost') !== -1 || r.indexOf('rate') !== -1) {
-      return ['Book a free assessment', 'What\'s included?', 'Which suburbs?'];
-    }
-    if (r.indexOf('suburb') !== -1 || r.indexOf('area') !== -1 || r.indexOf('cover') !== -1) {
-      return ['Yes, I\'m in Melbourne', 'Book a consultation', 'Tell me about services'];
-    }
-    if (r.indexOf('personal care') !== -1 || r.indexOf('service') !== -1) {
-      return ['How much does it cost?', 'Book a free consultation', 'Who are your carers?'];
-    }
-    return [];
-  }
-
-  // ── Lead detection + Supabase save ──
-  function checkAndSaveLead(reply) {
-    if (leadCaptured) return;
-    var fullConvo = history.map(function (m) { return m.content; }).join(' ');
-    var phoneMatch = fullConvo.match(/(?:04|61\s*4|0\s*4)[\d\s]{8,10}/);
-    var emailMatch = fullConvo.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
-    if (!phoneMatch && !emailMatch) return;
-
-    // Extract name — look for "I'm X" or "my name is X" patterns
-    var nameMatch = fullConvo.match(/(?:i'?m|my name is|name'?s?)\s+([A-Z][a-z]+)/i);
-    var suburb = '';
-    var suburbMatch = fullConvo.match(/(?:in|from|at|live in)\s+([A-Z][a-z]+(?:\s[A-Z][a-z]+)?)/i);
-    if (suburbMatch) suburb = suburbMatch[1];
-
-    leadCaptured = true;
-
-    if (!_sb) return;
-    try {
-      _sb.from('enquiries').insert([{
-        name: nameMatch ? nameMatch[1] : 'Chat Lead',
-        phone: phoneMatch ? phoneMatch[0].replace(/\s/g, '') : '',
-        email: emailMatch ? emailMatch[0] : '',
-        suburb: suburb,
-        message: 'Lead captured via AI chat widget. Conversation: ' + history.slice(-6).map(function (m) { return m.role.toUpperCase() + ': ' + m.content; }).join(' | '),
-        source: 'ai_chat',
-        status: 'new'
-      }]).then(function () {});
-    } catch (e) {}
-  }
-
-  // ── Input handling ──
-  inputEl.addEventListener('input', function () {
-    sendBtn.disabled = inputEl.value.trim().length === 0;
-    // Auto-resize
-    inputEl.style.height = 'auto';
-    inputEl.style.height = Math.min(inputEl.scrollHeight, 100) + 'px';
-  });
-
-  inputEl.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      if (!sendBtn.disabled) sendMessage(inputEl.value);
-    }
-  });
-
-  sendBtn.addEventListener('click', function () {
-    sendMessage(inputEl.value);
-  });
-
-  // ── Init ──
-  launcher.setAttribute('aria-expanded', 'false');
-  launcher.setAttribute('aria-haspopup', 'dialog');
-
-})();
-</script>
 </body>
 </html>
